@@ -299,6 +299,45 @@
             <span class="hidden sm:inline">SOP</span>
           </button>
 
+          <!-- IKON KETERSEDIAAN STAF KEUANGAN (HOVER / KLIK -> PANEL NOTIFIKASI REAL-TIME) -->
+          <div id="staffNotifWrapper" class="relative" onmouseenter="handleStaffIconHover(true)" onmouseleave="handleStaffIconHover(false)">
+            <button
+              id="btnStaffNotif"
+              type="button"
+              onclick="toggleStaffNotifPin(event)"
+              title="Ketersediaan Staf Keuangan (Real-Time)"
+              aria-label="Ketersediaan Staf Keuangan"
+              class="relative p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl border border-brand-200 hover:bg-brand-50 text-brand-700 bg-white text-xs font-semibold flex items-center gap-1.5 transition active:scale-95"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+              <span id="staffAvailCountBadge" class="px-1.5 py-0.2 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold tabular-nums leading-tight">0</span>
+            </button>
+
+            <!-- PANEL NOTIFIKASI KETERSEDIAAN STAF REAL-TIME -->
+            <div id="staffNotifPopover" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-surface-card/95 backdrop-blur-md border border-brand-200 rounded-2xl shadow-2xl shadow-brand-200/50 z-50 overflow-hidden animate-fade-up">
+              <div class="px-4 py-3 bg-gradient-to-r from-brand-50 to-surface-card border-b border-brand-100 flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-display font-bold text-xs text-slate-800">Ketersediaan Staf Keuangan</h3>
+                  <p id="staffNotifClock" class="text-[10px] text-slate-500 tabular-nums mt-0.5">Real-Time • Pukul --:-- WIB</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-brand-100 text-brand-700 text-[10px] font-bold shrink-0">Live</span>
+              </div>
+
+              <!-- Ringkasan 5 Kriteria -->
+              <div id="staffCriteriaSummary" class="px-4 py-2 bg-surface-muted/40 border-b border-brand-100 flex flex-wrap gap-1.5 text-[10px]"></div>
+
+              <!-- Daftar Staf -->
+              <div id="staffNotifList" class="p-3 space-y-2 max-h-80 overflow-y-auto"></div>
+
+              <div class="px-4 py-2 bg-surface-muted/50 border-t border-brand-100 flex items-center justify-between text-[10px] text-slate-500">
+                <span>Sinkronisasi otomatis seluruh user</span>
+                <button id="btnPopoverManageStaff" type="button" onclick="jumpToStaffAdmin()" class="hidden text-brand-700 font-bold hover:underline">Kelola di Admin</button>
+              </div>
+            </div>
+          </div>
+
           <div class="h-5 w-px bg-brand-200 hidden sm:block"></div>
 
           <div class="text-right hidden md:block">
@@ -330,7 +369,7 @@
         <button onclick="switchMainTab('budget')" id="mainTab-budget" class="main-tab-btn px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-brand-700 whitespace-nowrap transition">
           Laporan Anggaran
         </button>
-        <button onclick="switchMainTab('admin')" id="mainTab-admin" class="main-tab-btn hidden px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-brand-700 whitespace-nowrap transition flex items-center gap-1.5">
+        <button onclick="switchMainTab('admin')" id="mainTab-admin" class="main-tab-btn hidden px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-brand-700 whitespace-nowrap transition items-center gap-1.5">
           <span>Panel Administrator</span>
           <span id="pendingBadge" class="hidden px-1.5 py-0.5 text-[10px] font-bold bg-brand-600 text-white rounded-full">0</span>
         </button>
@@ -340,7 +379,7 @@
     <!-- KONTEN UTAMA -->
     <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
 
-      <!-- TAB 1: HALAMAN AWAL (PELUNCUR APLIKASI + KETERSEDIAAN STAF) -->
+      <!-- TAB 1: HALAMAN AWAL (PELUNCUR APLIKASI) -->
       <section id="view-launcher" class="main-view animate-fade-up space-y-6">
         <div class="space-y-3.5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -364,25 +403,6 @@
           </div>
 
           <div id="appLauncherGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"></div>
-        </div>
-
-        <!-- Ketersediaan Staf Keuangan (3 Staf) -->
-        <div class="pt-4 border-t border-brand-200/70 space-y-3.5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <div class="flex items-center gap-2">
-                <h2 class="font-display text-base font-extrabold text-slate-800">Ketersediaan Staf Keuangan</h2>
-                <span class="px-2 py-0.5 rounded-full bg-brand-100 text-brand-700 text-[10px] font-bold">Live Status</span>
-              </div>
-              <p class="text-xs text-slate-500 mt-0.5">Informasi ketersediaan tim Keuangan untuk keperluan diskusi, koordinasi, atau konfirmasi.</p>
-            </div>
-            <button id="btnEditStaffAvail" onclick="openStaffAvailModal()" class="hidden px-3 py-1.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-xl shadow-xs transition active:scale-95 flex items-center gap-1.5 self-start sm:self-auto">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-              Ubah Status Staf
-            </button>
-          </div>
-
-          <div id="staffAvailabilityGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
         </div>
       </section>
 
@@ -529,10 +549,11 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 class="font-display text-xl font-extrabold text-slate-800">Panel Administrator</h2>
-            <p class="text-xs text-slate-500">Kelola akun, peluncur aplikasi, multi-broadcast per divisi, dan audit log.</p>
+            <p class="text-xs text-slate-500">Kelola akun, ketersediaan staf, peluncur aplikasi, multi-broadcast per divisi, dan audit log.</p>
           </div>
           <div class="flex flex-wrap items-center gap-1 bg-brand-100/70 p-1 rounded-xl border border-brand-200/70">
             <button onclick="switchAdminSubTab('users')" id="admBtn-users" class="adm-sub-btn px-3 py-1.5 text-xs font-bold bg-white text-brand-700 rounded-lg shadow-2xs transition">Akun &amp; Approval</button>
+            <button onclick="switchAdminSubTab('staff')" id="admBtn-staff" class="adm-sub-btn px-3 py-1.5 text-xs font-semibold text-slate-600 rounded-lg transition">Ketersediaan Staf</button>
             <button onclick="switchAdminSubTab('apps')" id="admBtn-apps" class="adm-sub-btn px-3 py-1.5 text-xs font-semibold text-slate-600 rounded-lg transition">Kelola Aplikasi</button>
             <button onclick="switchAdminSubTab('broadcast')" id="admBtn-broadcast" class="adm-sub-btn px-3 py-1.5 text-xs font-semibold text-slate-600 rounded-lg transition">Broadcast</button>
             <button onclick="switchAdminSubTab('audit')" id="admBtn-audit" class="adm-sub-btn px-3 py-1.5 text-xs font-semibold text-slate-600 rounded-lg transition">Audit Log</button>
@@ -559,6 +580,92 @@
               <tbody id="adminUsersTbody" class="divide-y divide-brand-100"></tbody>
             </table>
           </div>
+        </div>
+
+        <!-- SUB-MENU: KETERSEDIAAN STAF KEUANGAN (DI SAMPING KIRI KELOLA APLIKASI) -->
+        <div id="admView-staff" class="adm-view hidden space-y-4">
+          <div class="bg-surface-card border border-brand-200/70 rounded-2xl p-5 shadow-xs">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3.5">
+              <div>
+                <h3 id="staffFormTitle" class="text-sm font-bold text-slate-800">Atur Ketersediaan Staf Keuangan</h3>
+                <p class="text-[11px] text-slate-500">Tambahkan beberapa jadwal status sekaligus; di luar jam terjadwal status mengikuti status otomatis dan tersinkronisasi real-time ke seluruh user.</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-brand-100 text-brand-700 text-[10px] font-bold self-start sm:self-auto">Multi-Jadwal Real-Time</span>
+            </div>
+
+            <form id="staffManagerForm" onsubmit="saveStaffItem(event)" class="space-y-3.5 text-xs">
+              <input type="hidden" id="editStaffId" />
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Nama Staf</label>
+                  <input type="text" id="stfNameInput" required placeholder="Contoh: Rina Marlina" class="w-full px-3 py-2 bg-white border border-brand-200 rounded-xl focus:border-brand-500 outline-none" />
+                </div>
+
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Status Otomatis (Di Luar Jadwal)</label>
+                  <select id="stfDefaultStatusInput" required class="w-full px-3 py-2 bg-white border border-brand-200 rounded-xl focus:border-brand-500 outline-none">
+                    <option value="Available">Available</option>
+                    <option value="Busy">Busy</option>
+                    <option value="Meeting">Meeting</option>
+                    <option value="Cuti">Cuti</option>
+                    <option value="Day Off">Day Off</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-white border border-brand-200/80 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label class="font-semibold text-slate-600 text-xs">Cabang yang Ditangani <span class="text-slate-400 font-normal">(Bisa pilih lebih dari satu)</span></label>
+                  <div class="flex items-center gap-2 text-[11px]">
+                    <button type="button" onclick="toggleAllStaffBranches(true)" class="text-brand-700 font-semibold hover:underline">Pilih Semua</button>
+                    <span class="text-brand-200">•</span>
+                    <button type="button" onclick="toggleAllStaffBranches(false)" class="text-slate-500 font-semibold hover:underline">Reset</button>
+                  </div>
+                </div>
+                <div id="stfBranchesWrap" class="flex flex-wrap gap-2">
+                  <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-brand-200/80 bg-brand-50/40 hover:bg-brand-50 text-[11px] font-medium text-slate-700 cursor-pointer"><input type="checkbox" value="Pusat" class="stf-branch-chk accent-brand-600" checked /> Pusat</label>
+                  <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-brand-200/80 bg-brand-50/40 hover:bg-brand-50 text-[11px] font-medium text-slate-700 cursor-pointer"><input type="checkbox" value="Bogor" class="stf-branch-chk accent-brand-600" /> Bogor</label>
+                  <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-brand-200/80 bg-brand-50/40 hover:bg-brand-50 text-[11px] font-medium text-slate-700 cursor-pointer"><input type="checkbox" value="Yogya" class="stf-branch-chk accent-brand-600" /> Yogya</label>
+                  <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-brand-200/80 bg-brand-50/40 hover:bg-brand-50 text-[11px] font-medium text-slate-700 cursor-pointer"><input type="checkbox" value="Lampung" class="stf-branch-chk accent-brand-600" /> Lampung</label>
+                  <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-brand-200/80 bg-brand-50/40 hover:bg-brand-50 text-[11px] font-medium text-slate-700 cursor-pointer"><input type="checkbox" value="Medan" class="stf-branch-chk accent-brand-600" /> Medan</label>
+                  <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-brand-200/80 bg-brand-50/40 hover:bg-brand-50 text-[11px] font-medium text-slate-700 cursor-pointer"><input type="checkbox" value="Makassar" class="stf-branch-chk accent-brand-600" /> Makassar</label>
+                  <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-brand-200/80 bg-brand-50/40 hover:bg-brand-50 text-[11px] font-medium text-slate-700 cursor-pointer"><input type="checkbox" value="Bekasi" class="stf-branch-chk accent-brand-600" /> Bekasi</label>
+                  <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-brand-200/80 bg-brand-50/40 hover:bg-brand-50 text-[11px] font-medium text-slate-700 cursor-pointer"><input type="checkbox" value="Semarang" class="stf-branch-chk accent-brand-600" /> Semarang</label>
+                  <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-brand-200/80 bg-brand-50/40 hover:bg-brand-50 text-[11px] font-medium text-slate-700 cursor-pointer"><input type="checkbox" value="Surabaya" class="stf-branch-chk accent-brand-600" /> Surabaya</label>
+                  <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-brand-200/80 bg-brand-50/40 hover:bg-brand-50 text-[11px] font-medium text-slate-700 cursor-pointer"><input type="checkbox" value="Solo" class="stf-branch-chk accent-brand-600" /> Solo</label>
+                </div>
+              </div>
+
+              <!-- Daftar Jadwal Status Bertahap -->
+              <div class="p-3.5 rounded-xl bg-brand-50/60 border border-brand-200/70 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span class="font-bold text-slate-800 text-xs">Jadwal Status Harian (Opsional / Bisa Lebih dari 1)</span>
+                    <p class="text-[11px] text-slate-500">Contoh: Available 08.00–10.00, Meeting 10.00–12.00, Busy 13.00–13.30, sisanya otomatis mengikuti status di atas.</p>
+                  </div>
+                  <button type="button" onclick="addStaffSlotRow()" class="px-3 py-1.5 bg-white hover:bg-brand-50 border border-brand-200 text-brand-700 font-bold rounded-xl text-[11px] transition active:scale-95">
+                    + Tambah Jadwal Status
+                  </button>
+                </div>
+                <div id="stfSlotsContainer" class="space-y-2"></div>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-end">
+                <div class="lg:col-span-8">
+                  <label class="block font-semibold text-slate-600 mb-1">Catatan Umum <span class="text-slate-400 font-normal">(Opsional)</span></label>
+                  <input type="text" id="stfNoteInput" placeholder="Contoh: Koordinasi laporan & verifikasi via WhatsApp" class="w-full px-3 py-2 bg-white border border-brand-200 rounded-xl focus:border-brand-500 outline-none" />
+                </div>
+
+                <div class="lg:col-span-4 flex items-center gap-2">
+                  <button type="submit" class="flex-1 py-2 px-4 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl transition active:scale-95">Simpan &amp; Sinkronkan</button>
+                  <button type="button" onclick="resetStaffForm()" class="py-2 px-3.5 bg-brand-100 hover:bg-brand-200/70 text-brand-700 font-semibold rounded-xl transition">Reset</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <div id="adminStaffCardsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
         </div>
 
         <div id="admView-apps" class="adm-view hidden space-y-4">
@@ -655,25 +762,6 @@
     </main>
   </div>
 
-  <!-- MODAL: KELOLA KETERSEDIAAN STAF KEUANGAN -->
-  <div id="staffAvailModal" class="hidden fixed inset-0 bg-slate-900/30 backdrop-blur-xs z-50 flex items-center justify-center p-4 no-print">
-    <div class="bg-surface-card rounded-2xl max-w-2xl w-full p-6 shadow-xl border border-brand-200 animate-fade-up max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <h3 class="font-display font-bold text-base text-slate-800">Kelola Ketersediaan Staf Keuangan</h3>
-          <p class="text-[11px] text-slate-500">Akses penuh Divisi Keuangan • Perbarui status 3 staf agar tim lain mengetahui jadwal diskusi.</p>
-        </div>
-        <button onclick="closeModal('staffAvailModal')" class="p-1.5 rounded-lg hover:bg-brand-100 text-slate-500">✕</button>
-      </div>
-      <form onsubmit="saveStaffAvailability(event)" class="space-y-4 text-xs">
-        <div id="staffEditorRows" class="space-y-3"></div>
-        <div class="flex justify-end gap-2 pt-2 border-t border-brand-100">
-          <button type="button" onclick="closeModal('staffAvailModal')" class="px-4 py-2 text-slate-600 hover:bg-brand-100/60 rounded-xl font-semibold">Batal</button>
-          <button type="submit" class="px-5 py-2 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl transition active:scale-95">Simpan Status Staf</button>
-        </div>
-      </form>
-    </div>
-  </div>
 
   <!-- MODAL INPUT/EDIT LAPORAN KEUANGAN -->
   <div id="financeEditorModal" class="hidden fixed inset-0 bg-slate-900/30 backdrop-blur-xs z-50 flex items-center justify-center p-4 no-print">
@@ -850,11 +938,117 @@
       }
     ];
 
+    const STAFF_CRITERIA = ["Available", "Busy", "Meeting", "Cuti", "Day Off"];
+
     const DEFAULT_STAFF_AVAILABILITY = [
-      { id: "stf-1", name: "Staf Keuangan 1", role: "Akuntansi & Pelaporan", status: "Tersedia", note: "Siap diskusi & koordinasi laporan.", updatedAt: "Hari ini, 08:30" },
-      { id: "stf-2", name: "Staf Keuangan 2", role: "Treasury & Anggaran",   status: "Sibuk / Meeting", note: "Sedang rekonsiliasi bank hingga 14.00 WIB.", updatedAt: "Hari ini, 10:15" },
-      { id: "stf-3", name: "Staf Keuangan 3", role: "Pajak & Verifikasi",    status: "Tersedia", note: "Tersedia untuk verifikasi klaim & nota.", updatedAt: "Hari ini, 09:00" }
+      {
+        id: "stf-1",
+        name: "Staf Keuangan 1",
+        branches: ["Pusat"],
+        branch: "Pusat",
+        defaultStatus: "Available",
+        slots: [
+          { id: "sl-1", status: "Available", startTime: "08:00", endTime: "10:00", note: "Standby diskusi laporan" },
+          { id: "sl-2", status: "Meeting",   startTime: "10:00", endTime: "12:00", note: "Meeting evaluasi closing" },
+          { id: "sl-3", status: "Busy",      startTime: "13:00", endTime: "13:30", note: "Input jurnal harian" }
+        ],
+        note: "Siap koordinasi laporan keuangan.",
+        updatedAt: "Hari ini, 08:00"
+      },
+      {
+        id: "stf-2",
+        name: "Staf Keuangan 2",
+        branches: ["Pusat", "Bekasi"],
+        branch: "Pusat, Bekasi",
+        defaultStatus: "Available",
+        slots: [
+          { id: "sl-4", status: "Meeting", startTime: "08:00", endTime: "09:30", note: "Meeting pajak & akrual" },
+          { id: "sl-5", status: "Busy",    startTime: "09:30", endTime: "10:00", note: "Verifikasi nota manual cabang" },
+          { id: "sl-6", status: "Meeting", startTime: "13:00", endTime: "14:00", note: "Meeting rekonsiliasi bank" }
+        ],
+        note: "Hubungi via WhatsApp bila mendesak.",
+        updatedAt: "Hari ini, 08:00"
+      },
+      {
+        id: "stf-3",
+        name: "Staf Keuangan 3",
+        branches: ["Bogor", "Yogya"],
+        branch: "Bogor, Yogya",
+        defaultStatus: "Available",
+        slots: [
+          { id: "sl-7", status: "Busy", startTime: "09:00", endTime: "11:30", note: "Verifikasi klaim & nota cabang" }
+        ],
+        note: "Standby laporan cabang.",
+        updatedAt: "Hari ini, 08:30"
+      }
     ];
+
+    function normalizeStaffStatus(raw) {
+      if (STAFF_CRITERIA.includes(raw)) return raw;
+      if (raw === "Tersedia") return "Available";
+      if (raw === "Sibuk / Meeting") return "Meeting";
+      return "Available";
+    }
+
+    function normalizeStaffBranches(branchesInput, branchFallback) {
+      let arr = [];
+      if (Array.isArray(branchesInput)) {
+        arr = branchesInput.map(b => String(b || "").trim()).filter(Boolean);
+      } else if (typeof branchFallback === "string" && branchFallback.trim()) {
+        arr = branchFallback.split(",").map(b => b.trim()).filter(Boolean);
+      }
+      const unique = Array.from(new Set(arr));
+      return unique.length ? unique : ["Pusat"];
+    }
+
+    function formatStaffBranches(stf) {
+      const list = normalizeStaffBranches(stf?.branches, stf?.branch);
+      return list.join(", ");
+    }
+
+    function normalizeStaffList(list) {
+      if (!Array.isArray(list) || !list.length) return JSON.parse(JSON.stringify(DEFAULT_STAFF_AVAILABILITY));
+      return list.map((s, idx) => {
+        let slots = [];
+        if (Array.isArray(s.slots)) {
+          slots = s.slots
+            .filter(sl => sl && sl.startTime && sl.endTime)
+            .map((sl, sIdx) => ({
+              id: sl.id || ("sl-" + idx + "-" + sIdx),
+              status: normalizeStaffStatus(sl.status),
+              startTime: sl.startTime,
+              endTime: sl.endTime,
+              note: sl.note || ""
+            }))
+            .sort((a, b) => (a.startTime || "").localeCompare(b.startTime || ""));
+        } else if (s.startTime && s.endTime) {
+          slots = [{
+            id: "sl-" + idx + "-0",
+            status: normalizeStaffStatus(s.status),
+            startTime: s.startTime,
+            endTime: s.endTime,
+            note: ""
+          }];
+        }
+
+        const defaultStatus = s.defaultStatus
+          ? normalizeStaffStatus(s.defaultStatus)
+          : (!slots.length && s.status ? normalizeStaffStatus(s.status) : "Available");
+
+        const branches = normalizeStaffBranches(s.branches, s.branch);
+
+        return {
+          id: s.id || ("stf-" + (idx + 1)),
+          name: s.name || ("Staf Keuangan " + (idx + 1)),
+          branches,
+          branch: branches.join(", "),
+          defaultStatus,
+          slots,
+          note: s.note || "",
+          updatedAt: s.updatedAt || "-"
+        };
+      });
+    }
 
     let demoAccounts = [
       { nik: "ADMIN001", password: "admin123", namaLengkap: "Administrator Keuangan", divisi: "Keuangan", roleDiajukan: "Administrator", roleFinal: "Administrator", cabang: "Semua Cabang", statusAkun: "Aktif" },
@@ -893,9 +1087,10 @@
     let state = {
       user: null,
       reorderMode: false,
+      staffNotifPinned: false,
       apps: JSON.parse(localStorage.getItem("kilc_apps_v29") || "null") || [...DEFAULT_APPS],
       broadcasts: JSON.parse(localStorage.getItem("kilc_broadcasts_v29") || "null") || [...DEFAULT_BROADCASTS],
-      staffAvailability: JSON.parse(localStorage.getItem("kilc_staff_v29") || "null") || [...DEFAULT_STAFF_AVAILABILITY],
+      staffAvailability: normalizeStaffList(JSON.parse(localStorage.getItem("kilc_staff_v31") || localStorage.getItem("kilc_staff_v30") || localStorage.getItem("kilc_staff_v29") || "null")),
       financeData: [],
       budgetData: [],
       accounts: [],
@@ -904,6 +1099,8 @@
 
     let charts = { finance: null, budgetBar: null, budgetDoughnut: null };
     let idleTimer = null;
+    let staffClockTimer = null;
+    let staffHoverHideTimer = null;
 
     document.addEventListener("mousemove", (e) => {
       document.querySelectorAll(".spotlight-card").forEach(card => {
@@ -931,8 +1128,11 @@
           if (Array.isArray(json.broadcasts) && json.broadcasts.length) state.broadcasts = json.broadcasts;
           else if (json.broadcast) state.broadcasts = [{ id: "bc-1", text: json.broadcast, targetDivisions: [...ALL_DIVISIONS] }];
           if (Array.isArray(json.apps) && json.apps.length) state.apps = json.apps;
-          if (Array.isArray(json.staffAvailability) && json.staffAvailability.length) state.staffAvailability = json.staffAvailability;
+          if (Array.isArray(json.staffAvailability) && json.staffAvailability.length) {
+            state.staffAvailability = normalizeStaffList(json.staffAvailability);
+          }
           updateMarqueeUI();
+          if (state.user) renderStaffNotificationPanel();
         }
       } catch (e) {}
     }
@@ -1028,7 +1228,9 @@
           state.auditLogs = json.auditLogs || [];
           if (Array.isArray(json.apps) && json.apps.length) state.apps = json.apps;
           if (Array.isArray(json.broadcasts) && json.broadcasts.length) state.broadcasts = json.broadcasts;
-          if (Array.isArray(json.staffAvailability) && json.staffAvailability.length) state.staffAvailability = json.staffAvailability;
+          if (Array.isArray(json.staffAvailability) && json.staffAvailability.length) {
+            state.staffAvailability = normalizeStaffList(json.staffAvailability);
+          }
           enterDashboard();
         }
       } catch (err) {
@@ -1099,20 +1301,33 @@
       const isFinanceDiv = (u.divisi === "Keuangan");
       document.getElementById("btnEditFinance").classList.toggle("hidden", !isFinanceDiv);
       document.getElementById("btnEditBudget").classList.toggle("hidden", !isFinanceDiv);
-      document.getElementById("btnEditStaffAvail").classList.toggle("hidden", !isFinanceDiv);
 
       const admTab = document.getElementById("mainTab-admin");
+      const popoverManageBtn = document.getElementById("btnPopoverManageStaff");
       if (u.role === "Administrator") {
         admTab.classList.remove("hidden");
+        admTab.classList.add("flex");
+        popoverManageBtn.classList.remove("hidden");
         renderAdminView();
       } else {
         admTab.classList.add("hidden");
+        admTab.classList.remove("flex");
+        popoverManageBtn.classList.add("hidden");
+      }
+
+      // Selalu sinkronkan status staf terbaru saat portal dibuka
+      if (IS_DEMO_MODE) {
+        const storedStaff = localStorage.getItem("kilc_staff_v31") || localStorage.getItem("kilc_staff_v30");
+        if (storedStaff) state.staffAvailability = normalizeStaffList(JSON.parse(storedStaff));
       }
 
       state.reorderMode = false;
+      state.staffNotifPinned = false;
+      document.getElementById("staffNotifPopover").classList.add("hidden");
       updateMarqueeUI();
       renderAppLauncher();
-      renderStaffAvailability();
+      renderStaffNotificationPanel();
+      startStaffClockTicker();
       populateBranchFilters();
       renderFinanceView();
       renderBudgetView();
@@ -1124,7 +1339,10 @@
     function handleLogout() {
       state.user = null;
       state.reorderMode = false;
+      state.staffNotifPinned = false;
       clearTimeout(idleTimer);
+      clearInterval(staffClockTimer);
+      document.getElementById("staffNotifPopover").classList.add("hidden");
       document.getElementById("mainApp").classList.add("hidden");
       document.getElementById("authScreen").classList.remove("hidden");
       document.getElementById("loginPassword").value = "";
@@ -1244,99 +1462,213 @@
       }).join("") || `<p class="text-xs text-slate-500 col-span-full">Belum ada aplikasi untuk divisi ini.</p>`;
     }
 
-    function getStatusBadgeStyle(status) {
-      if (status === "Tersedia") return { dot: "bg-emerald-500", pill: "bg-emerald-50 text-emerald-700 border-emerald-200" };
-      if (status === "Sibuk / Meeting") return { dot: "bg-amber-500", pill: "bg-amber-50 text-amber-700 border-amber-200" };
-      if (status === "Cuti") return { dot: "bg-brand-600", pill: "bg-brand-50 text-brand-700 border-brand-200" };
-      if (status === "Day Off") return { dot: "bg-slate-400", pill: "bg-slate-100 text-slate-600 border-slate-200" };
-      return { dot: "bg-indigo-500", pill: "bg-indigo-50 text-indigo-700 border-indigo-200" };
+    // ===================================================================
+    // LOGIKA REAL-TIME 5 KRITERIA & NOTIFIKASI STAF KEUANGAN
+    // ===================================================================
+    function parseTimeToMinutes(hhmm) {
+      if (!hhmm || !hhmm.includes(":")) return null;
+      const [h, m] = hhmm.split(":").map(Number);
+      if (Number.isNaN(h) || Number.isNaN(m)) return null;
+      return h * 60 + m;
     }
 
-    function renderStaffAvailability() {
-      document.getElementById("staffAvailabilityGrid").innerHTML = state.staffAvailability.map(stf => {
-        const style = getStatusBadgeStyle(stf.status);
-        const initials = (stf.name || "SK").split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+    function escHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function formatWibTime(hhmm) {
+      if (!hhmm) return "";
+      return hhmm.replace(":", ".") + " WIB";
+    }
+
+    function evaluateStaffRealtime(stf, nowDate = new Date()) {
+      const nowMins = nowDate.getHours() * 60 + nowDate.getMinutes();
+      const validSlots = (Array.isArray(stf.slots) ? stf.slots : [])
+        .map(sl => ({
+          ...sl,
+          startMins: parseTimeToMinutes(sl.startTime),
+          endMins: parseTimeToMinutes(sl.endTime)
+        }))
+        .filter(sl => sl.startMins !== null && sl.endMins !== null && sl.endMins > sl.startMins)
+        .sort((a, b) => a.startMins - b.startMins);
+
+      const fallbackStatus = normalizeStaffStatus(stf.defaultStatus || "Available");
+      const activeSlot = validSlots.find(sl => nowMins >= sl.startMins && nowMins < sl.endMins) || null;
+      const nextSlot = validSlots.find(sl => sl.startMins > nowMins) || null;
+
+      let effectiveStatus = fallbackStatus;
+      let scheduleText = validSlots.length ? "" : "Sepanjang Hari";
+      let activeNote = stf.note || "";
+
+      if (activeSlot) {
+        effectiveStatus = activeSlot.status;
+        scheduleText = `Berlangsung · pukul ${formatWibTime(activeSlot.startTime)} s.d. ${formatWibTime(activeSlot.endTime)}`;
+        if (activeSlot.note) activeNote = activeSlot.note;
+      } else if (nextSlot) {
+        scheduleText = `Berikutnya ${nextSlot.status} · pukul ${formatWibTime(nextSlot.startTime)} s.d. ${formatWibTime(nextSlot.endTime)}`;
+      }
+
+      const slotStates = validSlots.map(sl => ({
+        ...sl,
+        isActive: activeSlot ? sl.id === activeSlot.id && sl.startMins === activeSlot.startMins : false,
+        isPast: nowMins >= sl.endMins
+      }));
+
+      return { effectiveStatus, scheduleText, activeNote, fallbackStatus, slotStates };
+    }
+
+    function getStatusBadgeStyle(status) {
+      if (status === "Available") return { dot: "bg-emerald-500", pill: "bg-emerald-50 text-emerald-700 border-emerald-200" };
+      if (status === "Busy")      return { dot: "bg-amber-500",   pill: "bg-amber-50 text-amber-700 border-amber-200" };
+      if (status === "Meeting")   return { dot: "bg-indigo-500",  pill: "bg-indigo-50 text-indigo-700 border-indigo-200" };
+      if (status === "Cuti")      return { dot: "bg-brand-600",   pill: "bg-brand-50 text-brand-700 border-brand-200" };
+      return { dot: "bg-slate-400", pill: "bg-slate-100 text-slate-600 border-slate-200" }; // Day Off
+    }
+
+    function startStaffClockTicker() {
+      clearInterval(staffClockTimer);
+      staffClockTimer = setInterval(() => {
+        if (state.user) {
+          renderStaffNotificationPanel();
+          const admStaffView = document.getElementById("admView-staff");
+          if (admStaffView && !admStaffView.classList.contains("hidden")) {
+            renderAdminStaffCards();
+          }
+        }
+      }, 10000);
+    }
+
+    function renderStaffNotificationPanel() {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      const clockStr = `${pad(now.getHours())}.${pad(now.getMinutes())} WIB`;
+      const clockEl = document.getElementById("staffNotifClock");
+      if (clockEl) clockEl.textContent = `Real-Time • Pukul ${clockStr}`;
+
+      const evaluated = state.staffAvailability.map(stf => ({
+        ...stf,
+        rt: evaluateStaffRealtime(stf, now)
+      }));
+
+      // Hitung jumlah tiap kriteria (5 kriteria)
+      const counts = { "Available": 0, "Busy": 0, "Meeting": 0, "Cuti": 0, "Day Off": 0 };
+      evaluated.forEach(item => {
+        if (counts[item.rt.effectiveStatus] !== undefined) {
+          counts[item.rt.effectiveStatus]++;
+        }
+      });
+
+      const badgeEl = document.getElementById("staffAvailCountBadge");
+      if (badgeEl) badgeEl.textContent = counts["Available"];
+
+      const summaryEl = document.getElementById("staffCriteriaSummary");
+      if (summaryEl) {
+        summaryEl.innerHTML = STAFF_CRITERIA.map(crit => {
+          const st = getStatusBadgeStyle(crit);
+          return `
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border ${st.pill} font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full ${st.dot}"></span>
+              <span>${crit}: <strong class="tabular-nums">${counts[crit]}</strong></span>
+            </span>
+          `;
+        }).join("");
+      }
+
+      const listEl = document.getElementById("staffNotifList");
+      if (!listEl) return;
+      if (!evaluated.length) {
+        listEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-4">Belum ada data ketersediaan staf keuangan.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = evaluated.map(stf => {
+        const style = getStatusBadgeStyle(stf.rt.effectiveStatus);
+        const initials = (stf.name || "SK").split(" ").filter(Boolean).map(w => w[0]).join("").slice(0, 2).toUpperCase() || "SK";
+        const slotsHtml = stf.rt.slotStates.length
+          ? `<div class="space-y-1 pt-1">
+              ${stf.rt.slotStates.map(sl => {
+                const slStyle = getStatusBadgeStyle(sl.status);
+                const rowCls = sl.isActive
+                  ? "bg-brand-50/90 border-brand-200 text-slate-800 font-semibold"
+                  : (sl.isPast ? "bg-surface-muted/30 border-transparent text-slate-400" : "bg-surface-muted/60 border-transparent text-slate-600");
+                return `
+                  <div class="flex items-center justify-between gap-2 px-2 py-1 rounded-lg border text-[10px] ${rowCls}">
+                    <span class="inline-flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 rounded-full ${slStyle.dot}"></span>
+                      <span>${escHtml(sl.status)}</span>
+                    </span>
+                    <span class="tabular-nums">${escHtml(formatWibTime(sl.startTime))} s.d. ${escHtml(formatWibTime(sl.endTime))}</span>
+                  </div>
+                `;
+              }).join("")}
+            </div>`
+          : "";
+
         return `
-          <div class="spotlight-card bg-surface-card border border-brand-200/80 rounded-2xl p-4 shadow-xs flex flex-col justify-between gap-3">
+          <div class="p-3 rounded-xl bg-white border border-brand-200/70 hover:border-brand-300 transition space-y-1.5">
             <div class="flex items-start justify-between gap-2">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-100 to-brand-200/70 text-brand-700 font-display font-bold text-xs flex items-center justify-center shrink-0 border border-brand-200">
-                  ${initials}
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-100 to-brand-200/70 text-brand-700 font-display font-bold text-[11px] flex items-center justify-center shrink-0 border border-brand-200">
+                  ${escHtml(initials)}
                 </div>
                 <div class="min-w-0">
-                  <h3 class="font-display font-bold text-xs text-slate-800 truncate">${stf.name}</h3>
-                  <p class="text-[11px] text-slate-500 truncate">${stf.role}</p>
+                  <div class="font-display font-bold text-xs text-slate-800 truncate">${escHtml(stf.name)}</div>
+                  <div class="text-[10px] text-slate-500 leading-snug">Cabang ${escHtml(formatStaffBranches(stf))}</div>
                 </div>
               </div>
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[10px] font-bold shrink-0 ${style.pill}">
+              <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border text-[10px] font-bold shrink-0 ${style.pill}">
                 <span class="w-1.5 h-1.5 rounded-full ${style.dot}"></span>
-                ${stf.status}
+                ${escHtml(stf.rt.effectiveStatus)}
               </span>
             </div>
-            <div class="px-3 py-2 rounded-xl bg-surface-muted/60 border border-brand-100 text-[11px] text-slate-600 leading-relaxed">
-              ${stf.note || "Tidak ada catatan tambahan."}
-            </div>
-            <div class="flex items-center justify-between text-[10px] text-slate-400">
-              <span>Divisi Keuangan</span>
-              <span>Diperbarui: ${stf.updatedAt || "-"}</span>
-            </div>
+            ${stf.rt.scheduleText ? `<div class="text-[10px] text-slate-600 bg-surface-muted/50 px-2.5 py-1 rounded-lg font-medium">${escHtml(stf.rt.scheduleText)}</div>` : ""}
+            ${slotsHtml}
+            ${stf.rt.activeNote ? `<p class="text-[11px] text-slate-600 leading-snug px-0.5">${escHtml(stf.rt.activeNote)}</p>` : ""}
           </div>
         `;
       }).join("");
     }
 
-    function openStaffAvailModal() {
-      const statuses = ["Tersedia", "Sibuk / Meeting", "Cuti", "Day Off", "Dinas Luar"];
-      document.getElementById("staffEditorRows").innerHTML = state.staffAvailability.map((stf, idx) => `
-        <div class="p-3.5 rounded-xl bg-brand-50/70 border border-brand-200/70 space-y-2.5" data-staff-idx="${idx}">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Staf #${idx + 1}</label>
-              <input type="text" class="stf-name w-full px-2.5 py-1.5 bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-500" value="${stf.name}" required />
-            </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Fokus / Bidang</label>
-              <input type="text" class="stf-role w-full px-2.5 py-1.5 bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-500" value="${stf.role}" required />
-            </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Status Saat Ini</label>
-              <select class="stf-status w-full px-2.5 py-1.5 bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-500">
-                ${statuses.map(s => `<option value="${s}" ${stf.status === s ? "selected" : ""}>${s}</option>`).join("")}
-              </select>
-            </div>
-          </div>
-          <div>
-            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Catatan Ketersediaan (Opsional)</label>
-            <input type="text" class="stf-note w-full px-2.5 py-1.5 bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-500" value="${stf.note || ""}" placeholder="Contoh: Tersedia diskusi s.d. 15.00 WIB" />
-          </div>
-        </div>
-      `).join("");
-      document.getElementById("staffAvailModal").classList.remove("hidden");
+    function handleStaffIconHover(entering) {
+      if (!state.user) return;
+      clearTimeout(staffHoverHideTimer);
+      const pop = document.getElementById("staffNotifPopover");
+      if (entering) {
+        renderStaffNotificationPanel();
+        pop.classList.remove("hidden");
+      } else if (!state.staffNotifPinned) {
+        staffHoverHideTimer = setTimeout(() => {
+          if (!state.staffNotifPinned) pop.classList.add("hidden");
+        }, 160);
+      }
     }
 
-    async function saveStaffAvailability(e) {
-      e.preventDefault();
-      const now = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-      const blocks = document.querySelectorAll("#staffEditorRows > div[data-staff-idx]");
-      state.staffAvailability = Array.from(blocks).map((el, i) => ({
-        id: state.staffAvailability[i]?.id || ("stf-" + (i + 1)),
-        name: el.querySelector(".stf-name").value.trim(),
-        role: el.querySelector(".stf-role").value.trim(),
-        status: el.querySelector(".stf-status").value,
-        note: el.querySelector(".stf-note").value.trim(),
-        updatedAt: `Hari ini, ${now}`
-      }));
-
-      localStorage.setItem("kilc_staff_v29", JSON.stringify(state.staffAvailability));
-      if (!IS_DEMO_MODE) {
-        await fetch(WEB_APP_URL, {
-          method: "POST",
-          body: JSON.stringify({ action: "saveStaffAvailability", nik: state.user.nik, sessionKey: state.user.sessionKey, staffAvailability: state.staffAvailability })
-        }).catch(() => {});
+    function toggleStaffNotifPin(e) {
+      if (e) e.stopPropagation();
+      const pop = document.getElementById("staffNotifPopover");
+      state.staffNotifPinned = !state.staffNotifPinned;
+      if (state.staffNotifPinned) {
+        renderStaffNotificationPanel();
+        pop.classList.remove("hidden");
+      } else {
+        pop.classList.add("hidden");
       }
-      renderStaffAvailability();
-      closeModal("staffAvailModal");
-      showToast("Status ketersediaan staf Keuangan diperbarui.", "success");
+    }
+
+    document.addEventListener("click", (e) => {
+      const wrap = document.getElementById("staffNotifWrapper");
+      const pop = document.getElementById("staffNotifPopover");
+      if (wrap && pop && !wrap.contains(e.target)) {
+        state.staffNotifPinned = false;
+        pop.classList.add("hidden");
+      }
+    });
+
+    function jumpToStaffAdmin() {
+      state.staffNotifPinned = false;
+      document.getElementById("staffNotifPopover").classList.add("hidden");
+      switchMainTab("admin");
+      switchAdminSubTab("staff");
     }
 
     function populateBranchFilters() {
@@ -1617,6 +1949,7 @@
       const act = document.getElementById(`admBtn-${sub}`);
       act.classList.add("bg-white", "text-brand-700", "shadow-2xs", "font-bold");
       act.classList.remove("text-slate-600", "font-semibold");
+      if (sub === "staff") renderAdminStaffCards();
     }
 
     function renderAdminView() {
@@ -1660,6 +1993,10 @@
         `;
       }).join("");
 
+      renderAdminStaffCards();
+      if (!document.getElementById("stfSlotsContainer")?.children.length) {
+        resetStaffForm();
+      }
       renderAdminAppsTable();
       renderBroadcastEditor();
 
@@ -1672,6 +2009,267 @@
           <td class="py-2.5 px-4 font-semibold">${l.Status || "-"}</td>
         </tr>
       `).join("");
+    }
+
+    function addStaffSlotRow(slot = null) {
+      const container = document.getElementById("stfSlotsContainer");
+      if (!container) return;
+
+      let defaultStart = slot?.startTime || "";
+      if (!slot && container.children.length > 0) {
+        const lastRow = container.children[container.children.length - 1];
+        const prevEnd = lastRow.querySelector(".stf-slot-end")?.value;
+        if (prevEnd) defaultStart = prevEnd;
+      }
+
+      const row = document.createElement("div");
+      row.className = "stf-slot-row grid grid-cols-1 sm:grid-cols-12 gap-2 items-end bg-white p-2.5 rounded-xl border border-brand-200/80";
+      row.innerHTML = `
+        <div class="sm:col-span-3">
+          <label class="block text-[10px] font-semibold text-slate-500 mb-1">Status</label>
+          <select class="stf-slot-status w-full px-2.5 py-1.5 bg-white border border-brand-200 rounded-lg text-xs focus:border-brand-500 outline-none">
+            ${STAFF_CRITERIA.map(c => `<option value="${c}" ${slot?.status === c ? "selected" : ""}>${c}</option>`).join("")}
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-[10px] font-semibold text-slate-500 mb-1">Jam Mulai (WIB)</label>
+          <input type="time" value="${escHtml(defaultStart)}" class="stf-slot-start w-full px-2.5 py-1.5 bg-white border border-brand-200 rounded-lg text-xs focus:border-brand-500 outline-none tabular-nums" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-[10px] font-semibold text-slate-500 mb-1">Jam Berakhir (WIB)</label>
+          <input type="time" value="${escHtml(slot?.endTime || "")}" class="stf-slot-end w-full px-2.5 py-1.5 bg-white border border-brand-200 rounded-lg text-xs focus:border-brand-500 outline-none tabular-nums" />
+        </div>
+        <div class="sm:col-span-4">
+          <label class="block text-[10px] font-semibold text-slate-500 mb-1">Catatan Slot <span class="text-slate-400 font-normal">(Opsional)</span></label>
+          <input type="text" value="${escHtml(slot?.note || "")}" placeholder="Contoh: Meeting rekonsiliasi" class="stf-slot-note w-full px-2.5 py-1.5 bg-white border border-brand-200 rounded-lg text-xs focus:border-brand-500 outline-none" />
+        </div>
+        <div class="sm:col-span-1 flex justify-end">
+          <button type="button" onclick="removeStaffSlotRow(this)" title="Hapus Jadwal" class="px-2.5 py-1.5 bg-brand-100 hover:bg-brand-200 text-brand-700 font-bold rounded-lg text-xs transition w-full sm:w-auto">Hapus</button>
+        </div>
+      `;
+      container.appendChild(row);
+    }
+
+    function removeStaffSlotRow(btn) {
+      const row = btn.closest(".stf-slot-row");
+      if (row) row.remove();
+    }
+
+    function toggleAllStaffBranches(selectAll) {
+      document.querySelectorAll(".stf-branch-chk").forEach(chk => {
+        chk.checked = selectAll ? true : (chk.value === "Pusat");
+      });
+    }
+
+    function renderAdminStaffCards() {
+      const grid = document.getElementById("adminStaffCardsGrid");
+      if (!grid) return;
+      const now = new Date();
+      grid.innerHTML = state.staffAvailability.map(stf => {
+        const rt = evaluateStaffRealtime(stf, now);
+        const style = getStatusBadgeStyle(rt.effectiveStatus);
+        const initials = (stf.name || "SK").split(" ").filter(Boolean).map(w => w[0]).join("").slice(0, 2).toUpperCase() || "SK";
+        const slotsListHtml = rt.slotStates.length
+          ? `<div class="space-y-1 pt-1">
+              ${rt.slotStates.map(sl => {
+                const slStyle = getStatusBadgeStyle(sl.status);
+                const cls = sl.isActive
+                  ? "bg-brand-50 border-brand-200 text-slate-800 font-semibold"
+                  : (sl.isPast ? "bg-white/60 border-brand-100/60 text-slate-400" : "bg-white border-brand-100 text-slate-600");
+                return `
+                  <div class="flex items-center justify-between gap-2 px-2.5 py-1 rounded-lg border text-[11px] ${cls}">
+                    <span class="inline-flex items-center gap-1.5 truncate">
+                      <span class="w-1.5 h-1.5 rounded-full ${slStyle.dot} shrink-0"></span>
+                      <span class="truncate">${escHtml(sl.status)}${sl.note ? " · " + escHtml(sl.note) : ""}</span>
+                    </span>
+                    <span class="tabular-nums shrink-0">${escHtml(formatWibTime(sl.startTime))} s.d. ${escHtml(formatWibTime(sl.endTime))}</span>
+                  </div>
+                `;
+              }).join("")}
+            </div>`
+          : "";
+
+        return `
+          <div class="spotlight-card bg-surface-card border border-brand-200/80 rounded-2xl p-4 shadow-xs flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-100 to-brand-200/70 text-brand-700 font-display font-bold text-xs flex items-center justify-center shrink-0 border border-brand-200">
+                    ${escHtml(initials)}
+                  </div>
+                  <div class="min-w-0">
+                    <h4 class="font-display font-bold text-xs text-slate-800 truncate">${escHtml(stf.name)}</h4>
+                    <p class="text-[11px] text-slate-500 leading-snug">Cabang ${escHtml(formatStaffBranches(stf))}</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[10px] font-bold shrink-0 ${style.pill}">
+                  <span class="w-1.5 h-1.5 rounded-full ${style.dot}"></span>
+                  ${escHtml(rt.effectiveStatus)}
+                </span>
+              </div>
+
+              <div class="px-3 py-2 rounded-xl bg-surface-muted/60 border border-brand-100 text-[11px] text-slate-600 space-y-1.5">
+                ${rt.scheduleText ? `<div class="font-semibold text-slate-700">${escHtml(rt.scheduleText)}</div>` : ""}
+                ${slotsListHtml}
+                <div class="text-[10px] text-slate-500">Di luar jadwal: <strong class="text-slate-700">${escHtml(rt.fallbackStatus)}</strong></div>
+                ${stf.note ? `<div class="text-slate-500">${escHtml(stf.note)}</div>` : ""}
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-brand-100 flex items-center justify-between text-[10px] text-slate-400">
+              <span>Update: ${escHtml(stf.updatedAt || "-")}</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="editStaffItem('${escHtml(stf.id)}')" class="px-2.5 py-1 bg-surface-muted hover:bg-brand-200/60 text-slate-700 rounded-lg text-[11px] font-semibold">Edit</button>
+                <button type="button" onclick="deleteStaffItem('${escHtml(stf.id)}')" class="px-2.5 py-1 bg-brand-100 hover:bg-brand-200 text-brand-700 rounded-lg text-[11px] font-semibold">Hapus</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("") || `<p class="text-xs text-slate-500 col-span-full">Belum ada data staf keuangan. Tambahkan melalui form di atas.</p>`;
+    }
+
+    async function saveStaffItem(e) {
+      e.preventDefault();
+      const id = document.getElementById("editStaffId").value || ("stf-" + Date.now());
+      const name = document.getElementById("stfNameInput").value.trim();
+      const branches = Array.from(document.querySelectorAll(".stf-branch-chk:checked")).map(c => c.value);
+      if (!branches.length) return showToast("Pilih minimal 1 cabang.", "error");
+      const defaultStatus = normalizeStaffStatus(document.getElementById("stfDefaultStatusInput").value);
+      const note = document.getElementById("stfNoteInput").value.trim();
+
+      const slotRows = Array.from(document.querySelectorAll("#stfSlotsContainer .stf-slot-row"));
+      const parsedSlots = [];
+
+      for (let i = 0; i < slotRows.length; i++) {
+        const row = slotRows[i];
+        const slotStatus = normalizeStaffStatus(row.querySelector(".stf-slot-status").value);
+        const startTime = row.querySelector(".stf-slot-start").value;
+        const endTime = row.querySelector(".stf-slot-end").value;
+        const slotNote = row.querySelector(".stf-slot-note").value.trim();
+
+        if (!startTime && !endTime) {
+          if (slotNote) {
+            return showToast(`Jadwal #${i + 1}: isi Jam Mulai dan Jam Berakhir atau hapus baris jika tidak dipakai.`, "error");
+          }
+          continue;
+        }
+        if (!startTime || !endTime) {
+          return showToast(`Jadwal #${i + 1}: isi kedua kolom Jam Mulai dan Jam Berakhir.`, "error");
+        }
+        const startMins = parseTimeToMinutes(startTime);
+        const endMins = parseTimeToMinutes(endTime);
+        if (endMins <= startMins) {
+          return showToast(`Jadwal #${i + 1}: Jam Berakhir harus lebih besar dari Jam Mulai.`, "error");
+        }
+
+        parsedSlots.push({
+          id: "sl-" + Date.now() + "-" + i,
+          status: slotStatus,
+          startTime,
+          endTime,
+          note: slotNote,
+          startMins,
+          endMins
+        });
+      }
+
+      parsedSlots.sort((a, b) => a.startMins - b.startMins);
+      for (let i = 1; i < parsedSlots.length; i++) {
+        if (parsedSlots[i].startMins < parsedSlots[i - 1].endMins) {
+          return showToast(
+            `Jadwal waktu bertabrakan (${formatWibTime(parsedSlots[i - 1].startTime)}–${formatWibTime(parsedSlots[i - 1].endTime)} dan ${formatWibTime(parsedSlots[i].startTime)}–${formatWibTime(parsedSlots[i].endTime)}).`,
+            "error"
+          );
+        }
+      }
+
+      const slots = parsedSlots.map(({ id: slId, status, startTime, endTime, note: slNote }) => ({
+        id: slId, status, startTime, endTime, note: slNote
+      }));
+
+      const nowTime = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+      const item = {
+        id,
+        name,
+        branches,
+        branch: branches.join(", "),
+        defaultStatus,
+        slots,
+        note,
+        updatedAt: `Hari ini, ${nowTime}`
+      };
+
+      const idx = state.staffAvailability.findIndex(s => s.id === id);
+      if (idx > -1) state.staffAvailability[idx] = item;
+      else state.staffAvailability.push(item);
+
+      await syncStaffAvailabilityToServer();
+      resetStaffForm();
+      renderAdminStaffCards();
+      renderStaffNotificationPanel();
+      showToast(`Jadwal status "${item.name}" disimpan & disinkronkan ke seluruh user.`, "success");
+    }
+
+    function editStaffItem(id) {
+      const stf = state.staffAvailability.find(s => s.id === id);
+      if (!stf) return;
+      document.getElementById("editStaffId").value = stf.id;
+      document.getElementById("stfNameInput").value = stf.name;
+      const selectedBranches = normalizeStaffBranches(stf.branches, stf.branch);
+      document.querySelectorAll(".stf-branch-chk").forEach(chk => {
+        chk.checked = selectedBranches.includes(chk.value);
+      });
+      document.getElementById("stfDefaultStatusInput").value = stf.defaultStatus || "Available";
+      document.getElementById("stfNoteInput").value = stf.note || "";
+      document.getElementById("staffFormTitle").textContent = "Edit Ketersediaan: " + stf.name;
+
+      const container = document.getElementById("stfSlotsContainer");
+      container.innerHTML = "";
+      if (Array.isArray(stf.slots) && stf.slots.length) {
+        stf.slots.forEach(sl => addStaffSlotRow(sl));
+      } else {
+        addStaffSlotRow();
+      }
+      document.getElementById("staffManagerForm").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    async function deleteStaffItem(id) {
+      if (!confirm("Hapus staf ini dari daftar ketersediaan?")) return;
+      state.staffAvailability = state.staffAvailability.filter(s => s.id !== id);
+      await syncStaffAvailabilityToServer();
+      renderAdminStaffCards();
+      renderStaffNotificationPanel();
+      showToast("Data staf dihapus & disinkronkan.", "info");
+    }
+
+    function resetStaffForm() {
+      document.getElementById("staffManagerForm").reset();
+      document.getElementById("editStaffId").value = "";
+      document.getElementById("stfDefaultStatusInput").value = "Available";
+      document.querySelectorAll(".stf-branch-chk").forEach(chk => {
+        chk.checked = (chk.value === "Pusat");
+      });
+      document.getElementById("staffFormTitle").textContent = "Atur Ketersediaan Staf Keuangan";
+      const container = document.getElementById("stfSlotsContainer");
+      if (container) {
+        container.innerHTML = "";
+        addStaffSlotRow();
+      }
+    }
+
+    async function syncStaffAvailabilityToServer() {
+      localStorage.setItem("kilc_staff_v31", JSON.stringify(state.staffAvailability));
+      if (!IS_DEMO_MODE) {
+        await fetch(WEB_APP_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "saveStaffAvailability",
+            nik: state.user.nik,
+            sessionKey: state.user.sessionKey,
+            staffAvailability: state.staffAvailability
+          })
+        }).catch(() => {});
+      }
     }
 
     function renderBroadcastEditor() {
