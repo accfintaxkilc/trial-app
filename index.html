@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KILC Finance Hub — Portal Keuangan Terpadu & Dashboard Eksekutif</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              900: '#0F172A',
+              800: '#1E3A8A',
+              700: '#1D4ED8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #09090B; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Animasi Transisi & Mikro-Interaksi */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .animate-toast { animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    /* Pola Grid Geometris Halus pada Panel Kanan */
+    .bg-grid-pattern {
+      background-image: linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* Sliding Pill Indicator Login/Daftar */
+    .pill-slider { transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* Cetak PDF A4 Executive Brief */
+    @media print {
+      body { background: #FFFFFF !important; }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      .print-card { box-shadow: none !important; border: 1px solid #D4D4D8 !important; break-inside: avoid; }
+      @page { size: A4 portrait; margin: 12mm; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-navy-800 selection:text-white">
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastContainer" class="fixed top-5 right-5 z-[100] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none no-print"></div>
+
+  <!-- ===================================================================== -->
+  <!-- BAGIAN 1: HALAMAN AWAL — GERBANG MASUK / DAFTAR (SPLIT-SCREEN SIM-BAER) -->
+  <!-- ===================================================================== -->
+  <div id="authScreen" class="min-h-screen flex flex-col lg:flex-row">
+    
+    <!-- PANEL KIRI: KOLOM LOGIN / SIGN UP -->
+    <div class="w-full lg:w-[46%] xl:w-[44%] bg-[#F8FAFC] flex flex-col justify-center px-6 py-10 sm:px-12 lg:px-14 relative order-2 lg:order-1">
+      <div class="w-full max-w-md mx-auto animate-fade-up">
+        
+        <!-- Mobile Compact Header -->
+        <div class="lg:hidden mb-6 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-navy-800 text-white flex items-center justify-center shadow-md">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M5 10v8m4-8v8m6-8v8m4-8v8M2 18h20M12 2L2 7h20L12 2z"/></svg>
+          </div>
+          <div>
+            <h1 class="font-display font-extrabold text-lg text-zinc-950 leading-tight">KILC Finance Hub</h1>
+            <p class="text-[11px] text-zinc-500">Portal Keuangan Terpadu</p>
+          </div>
+        </div>
+
+        <!-- Kartu Autentikasi -->
+        <div class="bg-white/95 backdrop-blur-md border border-zinc-200/90 rounded-2xl shadow-xl shadow-zinc-200/60 p-6 sm:p-8">
+          
+          <!-- Sliding Pill Tab: Masuk / Daftar -->
+          <div class="relative grid grid-cols-2 bg-zinc-100 p-1 rounded-xl mb-6 border border-zinc-200/70">
+            <div id="authPillSlider" class="pill-slider absolute top-1 left-1 w-[calc(50%-4px)] h-[calc(100%-8px)] bg-zinc-900 rounded-lg shadow-sm"></div>
+            <button type="button" onclick="switchAuthTab('login')" id="tabBtnLogin" class="relative z-10 py-2.5 text-xs font-bold tracking-wide text-white transition-colors duration-200 active:scale-95">
+              MASUK (LOGIN)
+            </button>
+            <button type="button" onclick="switchAuthTab('signup')" id="tabBtnSignup" class="relative z-10 py-2.5 text-xs font-bold tracking-wide text-zinc-600 hover:text-zinc-900 transition-colors duration-200 active:scale-95">
+              DAFTAR (SIGN UP)
+            </button>
+          </div>
+
+          <!-- FORM MASUK (LOGIN) -->
+          <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+            <div>
+              <h2 class="font-display text-xl font-bold text-zinc-950">Masuk ke Portal</h2>
+              <p class="text-xs text-zinc-500 mt-1">Gunakan NIK dan kata sandi internal Anda yang telah disetujui.</p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-zinc-700 mb-1.5">NIK (Nomor Induk Karyawan)</label>
+              <input type="text" id="loginNik" required placeholder="Contoh: ADMIN001" class="w-full px-3.5 py-2.5 text-sm bg-white border border-zinc-300 rounded-xl focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800 outline-none transition uppercase" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-zinc-700 mb-1.5">Kata Sandi</label>
+              <div class="relative">
+                <input type="password" id="loginPassword" required placeholder="Masukkan kata sandi" class="w-full pl-3.5 pr-10 py-2.5 text-sm bg-white border border-zinc-300 rounded-xl focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800 outline-none transition" />
+                <button type="button" onclick="togglePass('loginPassword', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div id="loginAlert" class="hidden text-xs px-3.5 py-2.5 rounded-xl border"></div>
+
+            <button type="submit" id="btnLoginSubmit" class="w-full py-3 bg-zinc-900 hover:bg-navy-800 text-white text-sm font-semibold rounded-xl shadow-md shadow-zinc-900/10 transition-all duration-200 active:scale-95 flex items-center justify-center gap-2">
+              <span>Masuk Sekarang</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </button>
+
+            <!-- Demo Quick Fill (Hanya tampil jika WEB_APP_URL belum diisi) -->
+            <div id="demoHintBox" class="hidden pt-3 border-t border-zinc-100">
+              <p class="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider mb-2">Mode Demo Cepat (Klik untuk Isi):</p>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" onclick="fillDemo('ADMIN001','admin123')" class="text-[11px] px-2.5 py-1.5 bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 rounded-lg text-zinc-700 font-medium transition active:scale-95 text-left">Keuangan (Admin)</button>
+                <button type="button" onclick="fillDemo('KCB001','kcb123')" class="text-[11px] px-2.5 py-1.5 bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 rounded-lg text-zinc-700 font-medium transition active:scale-95 text-left">Cabang (Bogor)</button>
+                <button type="button" onclick="fillDemo('BOT001','bot123')" class="text-[11px] px-2.5 py-1.5 bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 rounded-lg text-zinc-700 font-medium transition active:scale-95 text-left">Divisi BOT</button>
+                <button type="button" onclick="fillDemo('KMR001','kmr123')" class="text-[11px] px-2.5 py-1.5 bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 rounded-lg text-zinc-700 font-medium transition active:scale-95 text-left">Divisi Komersil</button>
+              </div>
+            </div>
+          </form>
+
+          <!-- FORM DAFTAR (SIGN UP) -->
+          <form id="signupForm" onsubmit="handleSignUp(event)" class="hidden space-y-3.5">
+            <div>
+              <h2 class="font-display text-xl font-bold text-zinc-950">Daftar Akun Staf Baru</h2>
+              <p class="text-xs text-zinc-500 mt-1">Akun baru memerlukan persetujuan Administrator sebelum aktif.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-zinc-700 mb-1">Nama Lengkap</label>
+                <input type="text" id="regNama" required placeholder="Nama sesuai data HR" class="w-full px-3 py-2 text-xs bg-white border border-zinc-300 rounded-xl focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-zinc-700 mb-1">NIK (ID Login)</label>
+                <input type="text" id="regNik" required placeholder="Contoh: 20260412" class="w-full px-3 py-2 text-xs bg-white border border-zinc-300 rounded-xl focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800 outline-none uppercase" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-zinc-700 mb-1">Divisi</label>
+                <select id="regDivisi" onchange="toggleBranchDropdown()" required class="w-full px-3 py-2 text-xs bg-white border border-zinc-300 rounded-xl focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800 outline-none">
+                  <option value="Cabang">Cabang</option>
+                  <option value="BOT">BOT</option>
+                  <option value="Keuangan">Keuangan</option>
+                  <option value="Komersil">Komersil</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-zinc-700 mb-1">Role / Jabatan</label>
+                <select id="regRole" onchange="toggleBranchDropdown()" required class="w-full px-3 py-2 text-xs bg-white border border-zinc-300 rounded-xl focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800 outline-none">
+                  <option value="Cabang">Cabang (Staf)</option>
+                  <option value="Kepala Cabang">Kepala Cabang</option>
+                  <option value="Manajemen">Manajemen</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Pilihan Unit Cabang (Muncul otomatis jika Divisi=Cabang atau Role=Cabang/Kepala Cabang) -->
+            <div id="regCabangWrap" class="animate-fade-up">
+              <label class="block text-xs font-semibold text-zinc-700 mb-1">Unit Cabang</label>
+              <select id="regCabang" class="w-full px-3 py-2 text-xs bg-white border border-zinc-300 rounded-xl focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800 outline-none">
+                <option value="Bogor">Bogor</option>
+                <option value="Yogya">Yogya</option>
+                <option value="Lampung">Lampung</option>
+                <option value="Medan">Medan</option>
+                <option value="Makassar">Makassar</option>
+                <option value="Bekasi">Bekasi</option>
+                <option value="Semarang">Semarang</option>
+                <option value="Surabaya">Surabaya</option>
+                <option value="Solo">Solo</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-zinc-700 mb-1">Password (Min. 6)</label>
+                <input type="password" id="regPass" required minlength="6" placeholder="••••••••" class="w-full px-3 py-2 text-xs bg-white border border-zinc-300 rounded-xl focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-zinc-700 mb-1">Konfirmasi Password</label>
+                <input type="password" id="regPassConfirm" required minlength="6" placeholder="••••••••" class="w-full px-3 py-2 text-xs bg-white border border-zinc-300 rounded-xl focus:ring-2 focus:ring-navy-800/20 focus:border-navy-800 outline-none" />
+              </div>
+            </div>
+
+            <div id="signupAlert" class="hidden text-xs px-3.5 py-2.5 rounded-xl border"></div>
+
+            <button type="submit" id="btnSignupSubmit" class="w-full py-2.5 bg-navy-800 hover:bg-zinc-900 text-white text-xs font-bold tracking-wide rounded-xl shadow-md transition-all duration-200 active:scale-95">
+              AJUKAN PENDAFTARAN AKUN
+            </button>
+          </form>
+        </div>
+
+        <p class="text-center text-[11px] text-zinc-400 mt-5">
+          &copy; 2026 PT Kampung Inggris Language Center (KILC). All rights reserved.
+        </p>
+      </div>
+    </div>
+
+    <!-- PANEL KANAN: LOGO, NAMA APLIKASI, & DESKRIPSI (GAYA KORPORAT SIM-BAER) -->
+    <div class="w-full lg:w-[54%] xl:w-[56%] bg-gradient-to-br from-[#0F172A] via-[#13224A] to-[#1E3A8A] text-white relative overflow-hidden flex flex-col justify-between p-8 sm:p-12 lg:p-16 order-1 lg:order-2">
+      <div class="absolute inset-0 bg-grid-pattern opacity-70 pointer-events-none"></div>
+      <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-xl">
+        <!-- Badge Kecil -->
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm text-[10px] sm:text-[11px] font-bold tracking-widest uppercase text-blue-100 mb-8">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          PORTAL INTERNAL • DIVISI AKUNTANSI, KEUANGAN, &amp; PAJAK
+        </div>
+
+        <!-- Logo & Nama Aplikasi -->
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-14 h-14 rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex items-center justify-center shadow-xl shrink-0">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M5 10v8m4-8v8m6-8v8m4-8v8M2 18h20M12 2L2 7h20L12 2z"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-white">KILC Finance Hub</h1>
+            <p class="text-sm sm:text-base text-blue-200 font-medium mt-0.5">Portal Keuangan Terpadu &amp; Dashboard Eksekutif</p>
+          </div>
+        </div>
+
+        <!-- Deskripsi Aplikasi -->
+        <p class="text-sm text-slate-200/90 leading-relaxed mb-8">
+          KILC Finance Hub merupakan portal internal resmi yang menyatukan seluruh ekosistem aplikasi operasional keuangan, pelaporan kinerja finansial manajemen, serta pemantauan realisasi anggaran pada seluruh unit Pusat maupun Cabang. Sistem ini dirancang untuk menghadirkan akses terpusat yang aman, terukur, dan akuntabel sesuai wewenang masing-masing divisi.
+        </p>
+
+        <!-- 3 Poin Ringkas Kapabilitas -->
+        <div class="space-y-3.5 mb-8">
+          <div class="flex items-start gap-3.5">
+            <div class="w-8 h-8 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-4 h-4 text-blue-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            </div>
+            <div>
+              <h3 class="text-xs font-bold text-white uppercase tracking-wide">Peluncur Aplikasi Terpadu</h3>
+              <p class="text-xs text-slate-300 mt-0.5">Akses satu pintu ke sistem operasional harian sesuai hak akses divisi.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5">
+            <div class="w-8 h-8 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-4 h-4 text-blue-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <div>
+              <h3 class="text-xs font-bold text-white uppercase tracking-wide">Pengendalian Akses Berjenjang</h3>
+              <p class="text-xs text-slate-300 mt-0.5">Otentikasi NIK berbasis divisi &amp; persetujuan Administrator Keuangan.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5">
+            <div class="w-8 h-8 rounded-lg bg-white/10 border border-white/15 flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-4 h-4 text-blue-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            </div>
+            <div>
+              <h3 class="text-xs font-bold text-white uppercase tracking-wide">Monitoring Keuangan &amp; Anggaran Real-Time</h3>
+              <p class="text-xs text-slate-300 mt-0.5">Ringkasan KPI, indikator BEP, dan serapan 4 pos anggaran.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Finance Broadcast Banner -->
+        <div class="p-3.5 rounded-xl bg-white/10 border border-white/15 backdrop-blur-sm">
+          <div class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-amber-300 mb-1">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"/></svg>
+            Finance Broadcast
+          </div>
+          <p id="authBroadcastText" class="text-xs text-slate-100 leading-relaxed">
+            Pengingat: Batas akhir cut-off akrual bulanan &amp; setor Berita Acara (SIM-BAER) maksimal H+5 hari kerja.
+          </p>
+        </div>
+      </div>
+
+      <!-- Catatan Keamanan Bawah -->
+      <div class="relative z-10 mt-8 pt-4 border-t border-white/10">
+        <p class="text-[11px] text-slate-300/80">
+          Akses sistem terbatas bagi personel internal PT Kampung Inggris Language Center (KILC) yang berwenang.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- BAGIAN 2: PORTAL UTAMA (SETELAH LOGIN)                                -->
+  <!-- ===================================================================== -->
+  <div id="mainApp" class="hidden min-h-screen flex flex-col">
+
+    <!-- Broadcast Bar Tipis -->
+    <div class="bg-navy-900 text-slate-200 text-xs py-2 px-4 no-print">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 truncate">
+          <span class="px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 text-[10px] font-bold uppercase shrink-0">Info</span>
+          <span id="topBroadcastText" class="truncate">Pengingat: Batas akhir cut-off akrual bulanan &amp; setor Berita Acara (SIM-BAER) maksimal H+5 hari kerja.</span>
+        </div>
+        <span class="text-[10px] text-slate-400 shrink-0 hidden sm:inline">Auto-logout: 20 mnt</span>
+      </div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-zinc-200 no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-navy-800 text-white flex items-center justify-center shadow-sm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M5 10v8m4-8v8m6-8v8m4-8v8M2 18h20M12 2L2 7h20L12 2z"/></svg>
+          </div>
+          <div>
+            <h1 class="font-display font-extrabold text-sm sm:text-base text-zinc-950 tracking-tight leading-none">KILC FINANCE HUB</h1>
+            <p class="text-[10px] text-zinc-500 mt-0.5 hidden sm:block">Portal Terpadu Akuntansi, Keuangan &amp; Pajak</p>
+          </div>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="toggleSopDrawer(true)" class="px-3 py-1.5 rounded-lg border border-zinc-200 hover:border-zinc-400 bg-white text-xs font-semibold text-zinc-700 flex items-center gap-1.5 transition active:scale-95">
+            <svg class="w-3.5 h-3.5 text-navy-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            <span class="hidden sm:inline">Pusat SOP</span>
+          </button>
+
+          <div class="h-6 w-px bg-zinc-200 hidden sm:block"></div>
+
+          <div class="text-right hidden md:block">
+            <div id="navUserName" class="text-xs font-bold text-zinc-900 leading-tight">-</div>
+            <div class="flex items-center justify-end gap-1 mt-0.5">
+              <span id="navUserDivisi" class="text-[10px] font-bold px-1.5 py-0.2 bg-navy-800/10 text-navy-800 rounded">-</span>
+              <span id="navUserRole" class="text-[10px] font-semibold text-zinc-500">-</span>
+            </div>
+          </div>
+
+          <button onclick="openChangePassModal()" title="Ganti Password" class="p-2 rounded-lg border border-zinc-200 hover:bg-zinc-100 text-zinc-600 transition active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+          </button>
+
+          <button onclick="handleLogout()" class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-rose-600 text-white text-xs font-semibold transition-colors duration-200 active:scale-95">
+            Keluar
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-1 overflow-x-auto border-t border-zinc-100">
+        <button onclick="switchMainTab('launcher')" id="mainTab-launcher" class="main-tab-btn px-4 py-3 text-xs font-bold border-b-2 border-navy-800 text-navy-800 whitespace-nowrap transition">
+          Peluncur Aplikasi
+        </button>
+        <button onclick="switchMainTab('finance')" id="mainTab-finance" class="main-tab-btn px-4 py-3 text-xs font-semibold border-b-2 border-transparent text-zinc-500 hover:text-zinc-900 whitespace-nowrap transition">
+          Resume Laporan Keuangan
+        </button>
+        <button onclick="switchMainTab('budget')" id="mainTab-budget" class="main-tab-btn px-4 py-3 text-xs font-semibold border-b-2 border-transparent text-zinc-500 hover:text-zinc-900 whitespace-nowrap transition">
+          Laporan Anggaran (4 Pos)
+        </button>
+        <button onclick="switchMainTab('admin')" id="mainTab-admin" class="main-tab-btn hidden px-4 py-3 text-xs font-semibold border-b-2 border-transparent text-zinc-500 hover:text-zinc-900 whitespace-nowrap transition flex items-center gap-1.5">
+          <span>Panel Administrator</span>
+          <span id="pendingBadge" class="hidden px-1.5 py-0.5 text-[10px] font-bold bg-rose-600 text-white rounded-full">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
+
+      <!-- =============================================================== -->
+      <!-- TAB 1: APP LAUNCHER (TERFILTER OTOMATIS SESUAI DIVISI)          -->
+      <!-- =============================================================== -->
+      <section id="view-launcher" class="main-view animate-fade-up space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-navy-800">Ekosistem Operasional</p>
+            <h2 class="font-display text-2xl font-extrabold text-zinc-950 mt-0.5">Peluncur Aplikasi Otomatis</h2>
+            <p id="launcherSubtitle" class="text-xs text-zinc-500 mt-1">Menampilkan aplikasi yang diotorisasi untuk divisi Anda.</p>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-zinc-200 text-xs text-zinc-600 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Cakupan: <strong id="launcherScopeLabel" class="text-zinc-900">-</strong>
+          </div>
+        </div>
+
+        <div id="appLauncherGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- TAB 2: RESUME LAPORAN KEUANGAN                                  -->
+      <!-- =============================================================== -->
+      <section id="view-finance" class="main-view hidden animate-fade-up space-y-6">
+        <!-- Kop Cetak PDF (Hanya tampil saat Print) -->
+        <div class="hidden print-only border-b-2 border-zinc-900 pb-3 mb-4">
+          <h1 class="font-display text-xl font-extrabold text-zinc-950">KILC FINANCE HUB — EXECUTIVE BRIEF</h1>
+          <p class="text-xs text-zinc-600">PT Kampung Inggris Language Center • Divisi Akuntansi, Keuangan &amp; Pajak</p>
+        </div>
+
+        <!-- Bar Filter & Aksi -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 no-print">
+          <div>
+            <h2 class="font-display text-2xl font-extrabold text-zinc-950">Resume Laporan Keuangan</h2>
+            <p class="text-xs text-zinc-500 mt-0.5">Data terakhir diperbarui: <span id="finLastUpdated" class="font-semibold text-zinc-700">-</span></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <select id="finBranchFilter" onchange="renderFinanceView()" class="px-3.5 py-2 text-xs font-semibold bg-white border border-zinc-300 rounded-xl focus:border-navy-800 outline-none shadow-sm"></select>
+            <select id="finPeriodFilter" onchange="renderFinanceView()" class="px-3.5 py-2 text-xs font-semibold bg-white border border-zinc-300 rounded-xl focus:border-navy-800 outline-none shadow-sm">
+              <option value="Desember 2026">Desember 2026</option>
+            </select>
+            <button onclick="window.print()" class="px-3.5 py-2 bg-zinc-900 hover:bg-navy-800 text-white text-xs font-semibold rounded-xl transition active:scale-95 flex items-center gap-1.5 shadow-sm">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+              Cetak Executive Brief (PDF A4)
+            </button>
+          </div>
+        </div>
+
+        <!-- Early Warning Alert & Closing Tracker (Khusus Semua Cabang) -->
+        <div id="managementWidgets" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-white border border-zinc-200 rounded-2xl p-5 shadow-sm print-card">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-600 animate-pulse"></span>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-900">Early Warning Alert</h3>
+            </div>
+            <div id="earlyWarningList" class="space-y-2 text-xs"></div>
+          </div>
+          <div class="bg-white border border-zinc-200 rounded-2xl p-5 shadow-sm print-card">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-900">Closing Tracker (Target H+5)</h3>
+              <span class="text-[10px] font-semibold text-zinc-500">9 Cabang</span>
+            </div>
+            <div id="closingTrackerGrid" class="grid grid-cols-3 gap-2 text-xs"></div>
+          </div>
+        </div>
+
+        <!-- 4 Kartu KPI Utama -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white border border-zinc-200 rounded-2xl p-5 shadow-sm print-card">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Total Pendapatan</p>
+            <p id="kpiRevenue" class="text-xl font-extrabold text-zinc-950 tabular-nums mt-1.5">Rp 0</p>
+            <p id="kpiRevSplit" class="text-[11px] text-zinc-500 mt-1.5 tabular-nums">Reguler: - | Rombongan: -</p>
+          </div>
+          <div class="bg-white border border-zinc-200 rounded-2xl p-5 shadow-sm print-card">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Total Beban Operasional</p>
+            <p id="kpiExpense" class="text-xl font-extrabold text-zinc-950 tabular-nums mt-1.5">Rp 0</p>
+            <p id="kpiExpRatio" class="text-[11px] text-zinc-500 mt-1.5 tabular-nums">Rasio Beban: 0%</p>
+          </div>
+          <div class="bg-white border border-zinc-200 rounded-2xl p-5 shadow-sm print-card">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Laba / Rugi Bersih</p>
+            <p id="kpiNet" class="text-xl font-extrabold tabular-nums mt-1.5">Rp 0</p>
+            <p id="kpiMargin" class="text-[11px] text-zinc-500 mt-1.5 tabular-nums">Margin: 0%</p>
+          </div>
+          <div class="bg-white border border-zinc-200 rounded-2xl p-5 shadow-sm print-card">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Status BEP &amp; Tren</p>
+            <div id="kpiBepBadge" class="mt-2 inline-block px-2.5 py-0.5 rounded-full text-xs font-bold">-</div>
+            <p id="kpiTrends" class="text-[11px] text-zinc-500 mt-2 tabular-nums">MoM: 0% • YoY: 0%</p>
+          </div>
+        </div>
+
+        <!-- Grafik & Catatan Analisa -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 bg-white border border-zinc-200 rounded-2xl p-5 shadow-sm print-card">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-900 mb-4">Perbandingan Pendapatan vs Beban vs Laba/Rugi</h3>
+            <div class="h-64">
+              <canvas id="financeChart"></canvas>
+            </div>
+          </div>
+          <div class="bg-white border border-zinc-200 rounded-2xl p-5 shadow-sm print-card flex flex-col justify-between">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-900 mb-3">Catatan Analisa &amp; Rekomendasi</h3>
+              <div class="space-y-3 text-xs">
+                <div class="p-3 rounded-xl bg-zinc-50 border border-zinc-200/80">
+                  <p class="font-bold text-zinc-800 mb-1">Analisa Kinerja</p>
+                  <p id="finAnalisaText" class="text-zinc-600 leading-relaxed">-</p>
+                </div>
+                <div class="p-3 rounded-xl bg-navy-800/5 border border-navy-800/15">
+                  <p class="font-bold text-navy-800 mb-1">Rekomendasi Perbaikan</p>
+                  <p id="finRekomendasiText" class="text-zinc-700 leading-relaxed">-</p>
+                </div>
+              </div>
+            </div>
+            <p class="text-[10px] text-zinc-400 mt-4">Ambang acuan BEP cabang: Rp 100.000.000 / bulan.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- TAB 3: LAPORAN ANGGARAN (4 POS)                                 -->
+      <!-- =============================================================== -->
+      <section id="view-budget" class="main-view hidden animate-fade-up space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="font-display text-2xl font-extrabold text-zinc-950">Laporan Anggaran Manajemen</h2>
+            <p class="text-xs text-zinc-500 mt-0.5">Monitoring 4 pos anggaran: Operasional, Member, Investasi, dan Marketing.</p>
+          </div>
+          <select id="budgetBranchFilter" onchange="renderBudgetView()" class="px-3.5 py-2 text-xs font-semibold bg-white border border-zinc-300 rounded-xl focus:border-navy-800 outline-none shadow-sm"></select>
+        </div>
+
+        <!-- 3 Metrik Ringkasan -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white border border-zinc-200 rounded-2xl p-5 shadow-sm">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Total Pagu Anggaran</p>
+            <p id="bgtTotalPagu" class="text-2xl font-extrabold text-zinc-950 tabular-nums mt-1.5">Rp 0</p>
+          </div>
+          <div class="bg-white border border-zinc-200 rounded-2xl p-5 shadow-sm">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Total Realisasi Terpakai</p>
+            <p id="bgtTotalUsed" class="text-2xl font-extrabold text-zinc-950 tabular-nums mt-1.5">Rp 0</p>
+            <p id="bgtUsedPct" class="text-[11px] text-zinc-500 mt-1 tabular-nums">Serapan: 0%</p>
+          </div>
+          <div class="bg-white border border-zinc-200 rounded-2xl p-5 shadow-sm">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Sisa Anggaran Tersedia</p>
+            <p id="bgtTotalRemain" class="text-2xl font-extrabold text-navy-800 tabular-nums mt-1.5">Rp 0</p>
+            <p id="bgtRemainPct" class="text-[11px] text-zinc-500 mt-1 tabular-nums">Sisa: 0%</p>
+          </div>
+        </div>
+
+        <!-- Grid 4 Kartu Pos Anggaran -->
+        <div id="budgetPosGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+        <!-- Grafik Bar & Doughnut -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 bg-white border border-zinc-200 rounded-2xl p-5 shadow-sm">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-900 mb-4">Pagu vs Terpakai vs Tersedia</h3>
+            <div class="h-64"><canvas id="budgetBarChart"></canvas></div>
+          </div>
+          <div class="bg-white border border-zinc-200 rounded-2xl p-5 shadow-sm">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-900 mb-4">Proporsi Sisa Anggaran</h3>
+            <div class="h-64 flex items-center justify-center"><canvas id="budgetDoughnutChart"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =============================================================== -->
+      <!-- TAB 4: PANEL ADMINISTRATOR                                      -->
+      <!-- =============================================================== -->
+      <section id="view-admin" class="main-view hidden animate-fade-up space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display text-2xl font-extrabold text-zinc-950">Panel Administrator</h2>
+            <p class="text-xs text-zinc-500 mt-0.5">Kelola persetujuan akun staf baru, pengaturan broadcast, dan jejak audit akses.</p>
+          </div>
+          <div class="flex items-center gap-1 bg-zinc-200/70 p-1 rounded-xl">
+            <button onclick="switchAdminSubTab('users')" id="admBtn-users" class="adm-sub-btn px-3 py-1.5 text-xs font-bold bg-white text-zinc-900 rounded-lg shadow-sm transition">Akun &amp; Approval</button>
+            <button onclick="switchAdminSubTab('broadcast')" id="admBtn-broadcast" class="adm-sub-btn px-3 py-1.5 text-xs font-semibold text-zinc-600 rounded-lg transition">Broadcast</button>
+            <button onclick="switchAdminSubTab('audit')" id="admBtn-audit" class="adm-sub-btn px-3 py-1.5 text-xs font-semibold text-zinc-600 rounded-lg transition">Audit Log</button>
+          </div>
+        </div>
+
+        <!-- Sub-Tab 1: Manajemen Akun -->
+        <div id="admView-users" class="adm-view bg-white border border-zinc-200 rounded-2xl shadow-sm overflow-hidden">
+          <div class="p-4 border-b border-zinc-200 flex items-center justify-between">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-900">Daftar Akun &amp; Permintaan Persetujuan</h3>
+            <span class="text-[11px] text-zinc-500">Admin dapat mengubah Divisi/Role/Cabang sebelum menyetujui</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-zinc-50 border-b border-zinc-200 text-[10px] font-bold uppercase text-zinc-500">
+                  <th class="py-3 px-4">NIK &amp; Nama</th>
+                  <th class="py-3 px-4">Divisi</th>
+                  <th class="py-3 px-4">Role Final</th>
+                  <th class="py-3 px-4">Cabang</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4 text-right">Aksi Admin</th>
+                </tr>
+              </thead>
+              <tbody id="adminUsersTbody" class="divide-y divide-zinc-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Sub-Tab 2: Broadcast -->
+        <div id="admView-broadcast" class="adm-view hidden bg-white border border-zinc-200 rounded-2xl p-6 shadow-sm max-w-2xl">
+          <h3 class="text-sm font-bold text-zinc-900 mb-1">Pengaturan Finance Broadcast Banner</h3>
+          <p class="text-xs text-zinc-500 mb-4">Teks ini tampil di halaman awal Login dan bilah atas dashboard seluruh pengguna.</p>
+          <textarea id="broadcastInput" rows="3" class="w-full p-3 text-xs border border-zinc-300 rounded-xl focus:border-navy-800 outline-none"></textarea>
+          <button onclick="saveBroadcast()" class="mt-3 px-4 py-2.5 bg-zinc-900 hover:bg-navy-800 text-white text-xs font-bold rounded-xl transition active:scale-95">
+            Simpan &amp; Siarkan Pengumuman
+          </button>
+        </div>
+
+        <!-- Sub-Tab 3: Audit Log -->
+        <div id="admView-audit" class="adm-view hidden bg-white border border-zinc-200 rounded-2xl shadow-sm overflow-hidden">
+          <div class="p-4 border-b border-zinc-200">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-900">Audit Log Akses Portal</h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-zinc-50 border-b border-zinc-200 text-[10px] font-bold uppercase text-zinc-500">
+                  <th class="py-3 px-4">Waktu</th>
+                  <th class="py-3 px-4">NIK &amp; Nama</th>
+                  <th class="py-3 px-4">Divisi / Role</th>
+                  <th class="py-3 px-4">Aktivitas</th>
+                  <th class="py-3 px-4">Status</th>
+                </tr>
+              </thead>
+              <tbody id="adminAuditTbody" class="divide-y divide-zinc-200"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- DRAWER: PUSAT SOP                                                     -->
+  <!-- ===================================================================== -->
+  <div id="sopDrawerBackdrop" onclick="toggleSopDrawer(false)" class="hidden fixed inset-0 bg-zinc-950/40 backdrop-blur-xs z-50 no-print"></div>
+  <aside id="sopDrawer" class="fixed top-0 right-0 h-full w-full max-w-sm bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col no-print">
+    <div class="p-5 border-b border-zinc-200 flex items-center justify-between">
+      <div>
+        <h3 class="font-display font-bold text-base text-zinc-950">Pusat SOP &amp; Panduan</h3>
+        <p class="text-[11px] text-zinc-500">Dokumen standar operasional resmi KILC</p>
+      </div>
+      <button onclick="toggleSopDrawer(false)" class="p-1.5 rounded-lg hover:bg-zinc-100 text-zinc-500">✕</button>
+    </div>
+    <div class="p-5 space-y-3 flex-1 overflow-y-auto text-xs">
+      <a href="https://accfintaxkilc.github.io/sim-baer/" target="_blank" class="block p-4 rounded-xl border border-zinc-200 hover:border-navy-800 hover:bg-zinc-50 transition">
+        <p class="font-bold text-zinc-900">SOP SIM-BAER</p>
+        <p class="text-zinc-500 mt-0.5">Panduan penyusunan Berita Acara Hasil Kerja (BAHK) &amp; Error Report bulanan.</p>
+      </a>
+      <a href="https://accfintaxkilc.github.io/nota-manual-cabang/" target="_blank" class="block p-4 rounded-xl border border-zinc-200 hover:border-navy-800 hover:bg-zinc-50 transition">
+        <p class="font-bold text-zinc-900">SOP Nota Manual Cabang</p>
+        <p class="text-zinc-500 mt-0.5">Ketentuan pengajuan nota manual, kuota 10x per cabang, &amp; verifikasi finance.</p>
+      </a>
+      <a href="#" onclick="showToast('Tautan PDF SOP Klaim dapat disesuaikan di kode.', 'info'); return false;" class="block p-4 rounded-xl border border-zinc-200 hover:border-navy-800 hover:bg-zinc-50 transition">
+        <p class="font-bold text-zinc-900">SOP Klaim Kelebihan Pembayaran</p>
+        <p class="text-zinc-500 mt-0.5">Prosedur pengajuan refund siswa, verifikasi mutasi, &amp; SLA 2x24 jam kerja.</p>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: GANTI PASSWORD MANDIRI                                         -->
+  <!-- ===================================================================== -->
+  <div id="changePassModal" class="hidden fixed inset-0 bg-zinc-950/50 backdrop-blur-xs z-50 flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-zinc-200 animate-fade-up">
+      <h3 class="font-display font-bold text-base text-zinc-950">Ganti Kata Sandi</h3>
+      <p class="text-xs text-zinc-500 mt-0.5">Perbarui kata sandi akun Anda secara berkala.</p>
+      <form onsubmit="handleChangePassword(event)" class="mt-4 space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">Password Lama</label>
+          <input type="password" id="oldPassInput" required class="w-full px-3 py-2 text-xs border border-zinc-300 rounded-xl outline-none focus:border-navy-800" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-zinc-700 mb-1">Password Baru (Min. 6)</label>
+          <input type="password" id="newPassInput" required minlength="6" class="w-full px-3 py-2 text-xs border border-zinc-300 rounded-xl outline-none focus:border-navy-800" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeChangePassModal()" class="px-3.5 py-2 text-xs font-semibold text-zinc-600 hover:bg-zinc-100 rounded-xl">Batal</button>
+          <button type="submit" class="px-4 py-2 bg-zinc-900 hover:bg-navy-800 text-white text-xs font-bold rounded-xl transition active:scale-95">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SCRIPT UTAMA APLIKASI                                                 -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. KONFIGURASI UTAMA (TEMPELKAN URL /exec GOOGLE APPS SCRIPT DI SINI)
+    // =========================================================================
+    const WEB_APP_URL = "TEMPEL_URL_EXEC_ANDA_DISINI";
+    const IS_DEMO_MODE = !WEB_APP_URL || WEB_APP_URL.includes("TEMPEL_URL");
+
+    // Daftar Aplikasi (TANPA Kwitansi Pembayaran)
+    const APP_CATALOG = [
+      {
+        id: "sim-baer",
+        name: "SIM-BAER",
+        category: "Internal • Pelaporan",
+        desc: "Penyusunan Berita Acara Hasil Kerja (BAHK) & Error Report lintas unit.",
+        url: "https://accfintaxkilc.github.io/sim-baer/",
+        icon: "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+      },
+      {
+        id: "nota-manual",
+        name: "Nota Manual Cabang",
+        category: "Internal • Operasional",
+        desc: "Pengajuan nota manual 9 cabang, kontrol kuota 10x, & cetak ber-watermark.",
+        url: "https://accfintaxkilc.github.io/nota-manual-cabang/",
+        icon: "M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+      },
+      {
+        id: "klaim-pembayaran",
+        name: "Klaim Kelebihan Pembayaran",
+        category: "Internal • Refund Siswa",
+        desc: "Formulir pengajuan & portal verifikasi pengembalian kelebihan bayar siswa.",
+        url: "https://accfintaxkilc.github.io/", // Ganti dengan URL repo Klaim Anda
+        icon: "M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"
+      },
+      {
+        id: "accurate",
+        name: "Accurate Online",
+        category: "Eksternal • Akuntansi Inti",
+        desc: "Sistem pembukuan akuntansi inti, jurnal, Neraca, dan Laba/Rugi.",
+        url: "https://accurate.id/",
+        icon: "M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"
+      },
+      {
+        id: "all-in-one",
+        name: "All-in-One System",
+        category: "Eksternal • Operasional",
+        desc: "Portal integrasi data siswa, pendaftaran program, & pencatatan pembayaran.",
+        url: "https://kampunginggrislc.com/", // Ganti dengan URL All-in-One internal
+        icon: "M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"
+      }
+    ];
+
+    // Matriks Akses Aplikasi per Divisi
+    const DIVISION_APPS = {
+      "Keuangan": ["sim-baer", "nota-manual", "klaim-pembayaran", "accurate", "all-in-one"],
+      "Cabang":   ["nota-manual", "klaim-pembayaran", "all-in-one"],
+      "BOT":      ["nota-manual", "all-in-one"],
+      "Komersil": ["all-in-one"]
+    };
+
+    const CABANG_LIST = ["Bogor", "Yogya", "Lampung", "Medan", "Makassar", "Bekasi", "Semarang", "Surabaya", "Solo"];
+
+    // =========================================================================
+    // 2. DATA SIMULASI (FALLBACK DEMO MODE)
+    // =========================================================================
+    let demoAccounts = [
+      { nik: "ADMIN001", password: "admin123", namaLengkap: "Administrator Keuangan", divisi: "Keuangan", roleDiajukan: "Administrator", roleFinal: "Administrator", cabang: "Semua Cabang", statusAkun: "Aktif" },
+      { nik: "BOT001",   password: "bot123",   namaLengkap: "Manajer BOT Pusat",      divisi: "BOT",      roleDiajukan: "Manajemen",     roleFinal: "Manajemen",     cabang: "Semua Cabang", statusAkun: "Aktif" },
+      { nik: "KMR001",   password: "kmr123",   namaLengkap: "Manajer Komersil",       divisi: "Komersil", roleDiajukan: "Manajemen",     roleFinal: "Manajemen",     cabang: "Semua Cabang", statusAkun: "Aktif" },
+      { nik: "KCB001",   password: "kcb123",   namaLengkap: "Kepala Cabang Bogor",    divisi: "Cabang",   roleDiajukan: "Kepala Cabang", roleFinal: "Kepala Cabang", cabang: "Bogor",        statusAkun: "Aktif" },
+      { nik: "STF009",   password: "stf123",   namaLengkap: "Siti Aminah (Baru)",     divisi: "Cabang",   roleDiajukan: "Cabang",        roleFinal: "Cabang",        cabang: "Yogya",        statusAkun: "Pending" }
+    ];
+
+    let demoAuditLogs = [
+      { Timestamp: "17/12/2026 09:15:00", NIK: "ADMIN001", Nama_Lengkap: "Administrator Keuangan", Role: "Keuangan / Administrator", Aktivitas: "Login Dashboard", Status: "Berhasil" },
+      { Timestamp: "17/12/2026 09:30:12", NIK: "STF009",   Nama_Lengkap: "Siti Aminah (Baru)",     Role: "Cabang / Cabang",          Aktivitas: "Pendaftaran Akun Baru", Status: "Pending" }
+    ];
+
+    const DEMO_FINANCE = [
+      { Periode: "Desember 2026", Cabang: "Bogor",    Pendapatan_Reguler: 92000000,  Pendapatan_Rombongan: 0,        Total_Beban: 88500000,  MoM_Persen: -18.5, YoY_Persen: -21.0, Status_Closing: "Selesai", Catatan_Analisa: "Pendapatan reguler turun dan belum ada segmen Rombongan.", Rekomendasi: "Evaluasi ROAS iklan dan disiplin akrual BPP listrik.", Update_Terakhir: "17/12/2026 09:00" },
+      { Periode: "Desember 2026", Cabang: "Yogya",    Pendapatan_Reguler: 115000000, Pendapatan_Rombongan: 65000000, Total_Beban: 144684000, MoM_Persen: 12.4,  YoY_Persen: 15.2,  Status_Closing: "Selesai", Catatan_Analisa: "Ditopang kolaborasi Rombongan serta efisiensi beban sewa.", Rekomendasi: "Pertahankan efisiensi dan perkuat basis reguler.", Update_Terakhir: "17/12/2026 09:00" },
+      { Periode: "Desember 2026", Cabang: "Lampung",  Pendapatan_Reguler: 74000000,  Pendapatan_Rombongan: 0,        Total_Beban: 91567600,  MoM_Persen: 4.1,   YoY_Persen: -6.5,  Status_Closing: "Proses",  Catatan_Analisa: "Program 2 Bulan stabil namun beban tetap masih tinggi.", Rekomendasi: "Review beban tetap dan dorong upselling durasi.", Update_Terakhir: "17/12/2026 09:00" },
+      { Periode: "Desember 2026", Cabang: "Medan",    Pendapatan_Reguler: 81000000,  Pendapatan_Rombongan: 0,        Total_Beban: 89200000,  MoM_Persen: -11.2, YoY_Persen: 5.4,   Status_Closing: "Selesai", Catatan_Analisa: "Tidak ada perpanjangan member pada periode berjalan.", Rekomendasi: "Fokus program retensi & renewal minimal H-14.", Update_Terakhir: "17/12/2026 09:00" },
+      { Periode: "Desember 2026", Cabang: "Makassar", Pendapatan_Reguler: 108000000, Pendapatan_Rombongan: 12000000, Total_Beban: 105252000, MoM_Persen: 3.8,   YoY_Persen: 2.1,   Status_Closing: "Selesai", Catatan_Analisa: "Efisiensi beban Asrama dan Teacher menaikkan margin.", Rekomendasi: "Buat promosi lokal untuk menembus stagnasi omzet.", Update_Terakhir: "17/12/2026 09:00" },
+      { Periode: "Desember 2026", Cabang: "Bekasi",   Pendapatan_Reguler: 89500000,  Pendapatan_Rombongan: 0,        Total_Beban: 96000000,  MoM_Persen: 6.5,   YoY_Persen: -2.0,  Status_Closing: "Proses",  Catatan_Analisa: "Omzet naik namun masih di bawah ambang BEP Rp100 juta.", Rekomendasi: "Dorong akuisisi siswa agar tembus BEP Rp100 juta.", Update_Terakhir: "17/12/2026 09:00" },
+      { Periode: "Desember 2026", Cabang: "Semarang", Pendapatan_Reguler: 98000000,  Pendapatan_Rombongan: 42000000, Total_Beban: 114800000, MoM_Persen: 5.2,   YoY_Persen: 8.9,   Status_Closing: "Selesai", Catatan_Analisa: "Margin surplus terjaga di kisaran 18% berkat tambahan pendapatan.", Rekomendasi: "Jaga tren reguler dan efisiensi biaya operasional.", Update_Terakhir: "17/12/2026 09:00" },
+      { Periode: "Desember 2026", Cabang: "Surabaya", Pendapatan_Reguler: 84000000,  Pendapatan_Rombongan: 0,        Total_Beban: 92500000,  MoM_Persen: -9.4,  YoY_Persen: -12.3, Status_Closing: "Belum",   Catatan_Analisa: "Pengendalian biaya berjalan namun omzet belum capai BEP.", Rekomendasi: "Fokus penuh pada top-line dan evaluasi promosi lokal.", Update_Terakhir: "17/12/2026 09:00" },
+      { Periode: "Desember 2026", Cabang: "Solo",     Pendapatan_Reguler: 122000000, Pendapatan_Rombongan: 88000000, Total_Beban: 111321000, MoM_Persen: 28.6,  YoY_Persen: 34.1,  Status_Closing: "Selesai", Catatan_Analisa: "Lonjakan Rombongan & reguler menghasilkan surplus 46,99%.", Rekomendasi: "Jadikan benchmark cabang lain & sisihkan cadangan.", Update_Terakhir: "17/12/2026 09:00" }
+    ];
+
+    const DEMO_BUDGET = [];
+    CABANG_LIST.forEach((cbg, idx) => {
+      const f = 1 + ((idx % 3) * 0.12);
+      DEMO_BUDGET.push({ Cabang: cbg, Pos_Anggaran: "Operasional", Pagu_Awal: Math.round(45000000 * f), Realisasi_Terpakai: Math.round(28000000 * f) });
+      DEMO_BUDGET.push({ Cabang: cbg, Pos_Anggaran: "Member",      Pagu_Awal: Math.round(30000000 * f), Realisasi_Terpakai: Math.round(13500000 * f) });
+      DEMO_BUDGET.push({ Cabang: cbg, Pos_Anggaran: "Investasi",   Pagu_Awal: Math.round(20000000 * f), Realisasi_Terpakai: Math.round(17200000 * f) });
+      DEMO_BUDGET.push({ Cabang: cbg, Pos_Anggaran: "Marketing",   Pagu_Awal: Math.round(25000000 * f), Realisasi_Terpakai: Math.round(16500000 * f) });
+    });
+
+    // =========================================================================
+    // 3. STATE APLIKASI & INISIALISASI
+    // =========================================================================
+    let state = {
+      user: null,
+      financeData: [],
+      budgetData: [],
+      accounts: [],
+      auditLogs: [],
+      broadcast: "Pengingat: Batas akhir cut-off akrual bulanan & setor Berita Acara (SIM-BAER) maksimal H+5 hari kerja."
+    };
+
+    let charts = { finance: null, budgetBar: null, budgetDoughnut: null };
+    let idleTimer = null;
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if (IS_DEMO_MODE) {
+        document.getElementById("demoHintBox").classList.remove("hidden");
+      } else {
+        fetchBroadcast();
+      }
+      toggleBranchDropdown();
+    });
+
+    async function fetchBroadcast() {
+      try {
+        const res = await fetch(WEB_APP_URL);
+        const json = await res.json();
+        if (json.status === "success" && json.broadcast) {
+          state.broadcast = json.broadcast;
+          updateBroadcastUI();
+        }
+      } catch (e) {}
+    }
+
+    function updateBroadcastUI() {
+      document.getElementById("authBroadcastText").textContent = state.broadcast;
+      document.getElementById("topBroadcastText").textContent = state.broadcast;
+      document.getElementById("broadcastInput").value = state.broadcast;
+    }
+
+    // =========================================================================
+    // 4. INTERAKSI HALAMAN AUTH (LOGIN / SIGN UP)
+    // =========================================================================
+    function switchAuthTab(mode) {
+      const slider = document.getElementById("authPillSlider");
+      const loginForm = document.getElementById("loginForm");
+      const signupForm = document.getElementById("signupForm");
+      const btnLogin = document.getElementById("tabBtnLogin");
+      const btnSignup = document.getElementById("tabBtnSignup");
+
+      if (mode === "login") {
+        slider.style.transform = "translateX(0%)";
+        btnLogin.classList.replace("text-zinc-600", "text-white");
+        btnSignup.classList.replace("text-white", "text-zinc-600");
+        loginForm.classList.remove("hidden");
+        signupForm.classList.add("hidden");
+      } else {
+        slider.style.transform = "translateX(100%)";
+        btnSignup.classList.replace("text-zinc-600", "text-white");
+        btnLogin.classList.replace("text-white", "text-zinc-600");
+        signupForm.classList.remove("hidden");
+        loginForm.classList.add("hidden");
+      }
+    }
+
+    function toggleBranchDropdown() {
+      const divisi = document.getElementById("regDivisi").value;
+      const role = document.getElementById("regRole").value;
+      const wrap = document.getElementById("regCabangWrap");
+      if (divisi === "Cabang" || role === "Cabang" || role === "Kepala Cabang") {
+        wrap.classList.remove("hidden");
+      } else {
+        wrap.classList.add("hidden");
+      }
+    }
+
+    function togglePass(id, btn) {
+      const inp = document.getElementById(id);
+      inp.type = inp.type === "password" ? "text" : "password";
+    }
+
+    function fillDemo(nik, pass) {
+      document.getElementById("loginNik").value = nik;
+      document.getElementById("loginPassword").value = pass;
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const nik = document.getElementById("loginNik").value.trim().toUpperCase();
+      const password = document.getElementById("loginPassword").value.trim();
+      const alertBox = document.getElementById("loginAlert");
+      const btn = document.getElementById("btnLoginSubmit");
+      alertBox.classList.add("hidden");
+      btn.disabled = true;
+      btn.innerHTML = `<span class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span> Memverifikasi...`;
+
+      try {
+        if (IS_DEMO_MODE) {
+          await new Promise(r => setTimeout(r, 400));
+          const acc = demoAccounts.find(a => a.nik === nik && a.password === password);
+          if (!acc) throw new Error("NIK atau Kata Sandi tidak sesuai.");
+          if (acc.statusAkun === "Pending") throw new Error("Akun Anda masih berstatus PENDING. Menunggu persetujuan Administrator.");
+          if (acc.statusAkun !== "Aktif") throw new Error("Akses akun Anda berstatus " + acc.statusAkun + ".");
+
+          state.user = { nik: acc.nik, namaLengkap: acc.namaLengkap, divisi: acc.divisi, role: acc.roleFinal, cabang: acc.cabang, sessionKey: "demo-token" };
+          state.financeData = acc.divisi === "Cabang" ? DEMO_FINANCE.filter(f => f.Cabang === acc.cabang) : DEMO_FINANCE;
+          state.budgetData = acc.divisi === "Cabang" ? DEMO_BUDGET.filter(b => b.Cabang === acc.cabang) : DEMO_BUDGET;
+          state.accounts = demoAccounts;
+          state.auditLogs = demoAuditLogs;
+          enterDashboard();
+        } else {
+          const res = await fetch(WEB_APP_URL, {
+            method: "POST",
+            body: JSON.stringify({ action: "login", nik, password })
+          });
+          const json = await res.json();
+          if (json.status !== "success") throw new Error(json.message || "Gagal masuk.");
+          state.user = json.user;
+          state.financeData = json.financeData || [];
+          state.budgetData = json.budgetData || [];
+          state.accounts = json.accounts || [];
+          state.auditLogs = json.auditLogs || [];
+          enterDashboard();
+        }
+      } catch (err) {
+        alertBox.textContent = err.message;
+        alertBox.className = "text-xs px-3.5 py-2.5 rounded-xl border bg-rose-50 border-rose-200 text-rose-700 font-medium";
+        alertBox.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<span>Masuk Sekarang</span><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>`;
+      }
+    }
+
+    async function handleSignUp(e) {
+      e.preventDefault();
+      const namaLengkap = document.getElementById("regNama").value.trim();
+      const nik = document.getElementById("regNik").value.trim().toUpperCase();
+      const divisi = document.getElementById("regDivisi").value;
+      const role = document.getElementById("regRole").value;
+      const cabang = (divisi === "Cabang" || role === "Cabang" || role === "Kepala Cabang")
+        ? document.getElementById("regCabang").value : "Semua Cabang";
+      const password = document.getElementById("regPass").value;
+      const confirm = document.getElementById("regPassConfirm").value;
+      const alertBox = document.getElementById("signupAlert");
+
+      alertBox.classList.add("hidden");
+      if (password !== confirm) {
+        alertBox.textContent = "Konfirmasi password tidak cocok.";
+        alertBox.className = "text-xs px-3.5 py-2.5 rounded-xl border bg-rose-50 border-rose-200 text-rose-700 font-medium";
+        alertBox.classList.remove("hidden");
+        return;
+      }
+
+      try {
+        if (IS_DEMO_MODE) {
+          if (demoAccounts.some(a => a.nik === nik)) throw new Error("NIK sudah terdaftar.");
+          demoAccounts.push({ nik, password, namaLengkap, divisi, roleDiajukan: role, roleFinal: role, cabang, statusAkun: "Pending" });
+          showToast("Pendaftaran berhasil! Menunggu persetujuan Administrator.", "success");
+          e.target.reset();
+          switchAuthTab("login");
+        } else {
+          const res = await fetch(WEB_APP_URL, {
+            method: "POST",
+            body: JSON.stringify({ action: "signup", namaLengkap, nik, divisi, role, cabang, password })
+          });
+          const json = await res.json();
+          if (json.status !== "success") throw new Error(json.message);
+          showToast(json.message, "success");
+          e.target.reset();
+          switchAuthTab("login");
+        }
+      } catch (err) {
+        alertBox.textContent = err.message;
+        alertBox.className = "text-xs px-3.5 py-2.5 rounded-xl border bg-rose-50 border-rose-200 text-rose-700 font-medium";
+        alertBox.classList.remove("hidden");
+      }
+    }
+
+    // =========================================================================
+    // 5. MASUK DASHBOARD & HAK AKSES DIVISI
+    // =========================================================================
+    function enterDashboard() {
+      document.getElementById("authScreen").classList.add("hidden");
+      document.getElementById("mainApp").classList.remove("hidden");
+
+      const u = state.user;
+      document.getElementById("navUserName").textContent = u.namaLengkap;
+      document.getElementById("navUserDivisi").textContent = u.divisi || "Keuangan";
+      document.getElementById("navUserRole").textContent = u.role;
+      document.getElementById("launcherScopeLabel").textContent = `${u.divisi || "Keuangan"} • ${u.cabang}`;
+
+      // Tampilkan tab Admin hanya untuk Administrator
+      const admTab = document.getElementById("mainTab-admin");
+      if (u.role === "Administrator") {
+        admTab.classList.remove("hidden");
+        renderAdminView();
+      } else {
+        admTab.classList.add("hidden");
+      }
+
+      updateBroadcastUI();
+      renderAppLauncher();
+      populateBranchFilters();
+      renderFinanceView();
+      renderBudgetView();
+      switchMainTab("launcher");
+      startIdleTimer();
+      showToast(`Selamat datang, ${u.namaLengkap}`, "success");
+    }
+
+    function handleLogout() {
+      state.user = null;
+      clearTimeout(idleTimer);
+      document.getElementById("mainApp").classList.add("hidden");
+      document.getElementById("authScreen").classList.remove("hidden");
+      document.getElementById("loginPassword").value = "";
+      showToast("Sesi Anda telah dikunci.", "info");
+    }
+
+    function startIdleTimer() {
+      const reset = () => {
+        clearTimeout(idleTimer);
+        if (state.user) {
+          idleTimer = setTimeout(() => {
+            showToast("Sesi berakhir otomatis karena tidak ada aktivitas (20 menit).", "info");
+            handleLogout();
+          }, 20 * 60 * 1000);
+        }
+      };
+      ["mousemove", "keydown", "click"].forEach(ev => window.addEventListener(ev, reset));
+      reset();
+    }
+
+    function switchMainTab(tab) {
+      document.querySelectorAll(".main-view").forEach(el => el.classList.add("hidden"));
+      document.getElementById(`view-${tab}`).classList.remove("hidden");
+
+      document.querySelectorAll(".main-tab-btn").forEach(btn => {
+        btn.classList.remove("border-navy-800", "text-navy-800", "font-bold");
+        btn.classList.add("border-transparent", "text-zinc-500", "font-semibold");
+      });
+      const activeBtn = document.getElementById(`mainTab-${tab}`);
+      activeBtn.classList.add("border-navy-800", "text-navy-800", "font-bold");
+      activeBtn.classList.remove("border-transparent", "text-zinc-500", "font-semibold");
+    }
+
+    // --- RENDER APP LAUNCHER SESUAI DIVISI ---
+    function renderAppLauncher() {
+      const divisi = state.user.divisi || "Keuangan";
+      const allowedIds = DIVISION_APPS[divisi] || DIVISION_APPS["Komersil"];
+      const apps = APP_CATALOG.filter(a => allowedIds.includes(a.id));
+
+      document.getElementById("launcherSubtitle").textContent =
+        `Divisi ${divisi} memiliki akses ke ${apps.length} aplikasi operasional berikut:`;
+
+      document.getElementById("appLauncherGrid").innerHTML = apps.map(app => `
+        <a href="${app.url}" target="_blank" rel="noopener noreferrer"
+           class="group bg-white border border-zinc-200 hover:border-navy-800 rounded-2xl p-5 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-200 active:scale-[0.98] flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="w-11 h-11 rounded-xl bg-zinc-100 group-hover:bg-navy-800 text-zinc-800 group-hover:text-white flex items-center justify-center transition-all duration-200 group-hover:scale-105">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${app.icon}"/></svg>
+              </div>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-zinc-100 text-zinc-600">${app.category}</span>
+            </div>
+            <h3 class="font-display font-bold text-base text-zinc-950 group-hover:text-navy-800 transition-colors">${app.name}</h3>
+            <p class="text-xs text-zinc-500 mt-1.5 leading-relaxed">${app.desc}</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-zinc-100 flex items-center justify-between text-xs font-bold text-zinc-800 group-hover:text-navy-800">
+            <span>Buka Aplikasi</span>
+            <svg class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </div>
+        </a>
+      `).join("");
+    }
+
+    // =========================================================================
+    // 6. RESUME LAPORAN KEUANGAN
+    // =========================================================================
+    function populateBranchFilters() {
+      const isSingleBranch = state.user.divisi === "Cabang" && state.user.cabang !== "Semua Cabang";
+      const options = isSingleBranch
+        ? `<option value="${state.user.cabang}">${state.user.cabang}</option>`
+        : `<option value="ALL">Semua Cabang (Konsolidasi)</option>` + CABANG_LIST.map(c => `<option value="${c}">${c}</option>`).join("");
+
+      const f1 = document.getElementById("finBranchFilter");
+      const f2 = document.getElementById("budgetBranchFilter");
+      f1.innerHTML = options;
+      f2.innerHTML = options;
+      f1.disabled = isSingleBranch;
+      f2.disabled = isSingleBranch;
+    }
+
+    function renderFinanceView() {
+      const selected = document.getElementById("finBranchFilter").value;
+      const rows = selected === "ALL" ? state.financeData : state.financeData.filter(r => r.Cabang === selected);
+      if (!rows.length) return;
+
+      const reg = rows.reduce((s, r) => s + Number(r.Pendapatan_Reguler || 0), 0);
+      const rom = rows.reduce((s, r) => s + Number(r.Pendapatan_Rombongan || 0), 0);
+      const rev = reg + rom;
+      const exp = rows.reduce((s, r) => s + Number(r.Total_Beban || 0), 0);
+      const net = rev - exp;
+      const margin = rev > 0 ? ((net / rev) * 100).toFixed(2) : "0.00";
+      const expRatio = rev > 0 ? ((exp / rev) * 100).toFixed(1) : "0.0";
+      const avgMoM = (rows.reduce((s, r) => s + Number(r.MoM_Persen || 0), 0) / rows.length).toFixed(1);
+      const avgYoY = (rows.reduce((s, r) => s + Number(r.YoY_Persen || 0), 0) / rows.length).toFixed(1);
+
+      document.getElementById("finLastUpdated").textContent = rows[0].Update_Terakhir || "Terbaru";
+      document.getElementById("kpiRevenue").textContent = fmtRp(rev);
+      document.getElementById("kpiRevSplit").textContent = `Reguler: ${fmtShort(reg)} | Rombongan: ${fmtShort(rom)}`;
+      document.getElementById("kpiExpense").textContent = fmtRp(exp);
+      document.getElementById("kpiExpRatio").textContent = `Rasio Beban: ${expRatio}% dari pendapatan`;
+
+      const kpiNet = document.getElementById("kpiNet");
+      kpiNet.textContent = fmtRp(net);
+      kpiNet.className = `text-xl font-extrabold tabular-nums mt-1.5 ${net >= 0 ? "text-emerald-700" : "text-rose-600"}`;
+      document.getElementById("kpiMargin").textContent = `Margin ${net >= 0 ? "Surplus" : "Defisit"}: ${margin}%`;
+
+      const bepTarget = selected === "ALL" ? 100000000 * rows.length : 100000000;
+      const isBep = rev >= bepTarget;
+      const bepEl = document.getElementById("kpiBepBadge");
+      bepEl.textContent = isBep ? "DI ATAS BEP" : "DI BAWAH BEP";
+      bepEl.className = `mt-2 inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isBep ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-700"}`;
+      document.getElementById("kpiTrends").textContent = `MoM: ${avgMoM}% • YoY: ${avgYoY}%`;
+
+      document.getElementById("finAnalisaText").textContent = selected === "ALL"
+        ? `Konsolidasi ${rows.length} cabang mencatat total pendapatan ${fmtRp(rev)} dengan laba bersih ${fmtRp(net)} (${margin}%).`
+        : rows[0].Catatan_Analisa;
+      document.getElementById("finRekomendasiText").textContent = selected === "ALL"
+        ? "Prioritaskan pendampingan cabang di bawah ambang BEP Rp100 juta serta percepat disiplin akrual BPP & closing H+5."
+        : rows[0].Rekomendasi;
+
+      // Early Warning & Closing Tracker (Khusus Semua Cabang)
+      const mgmtWrap = document.getElementById("managementWidgets");
+      if (state.user.divisi !== "Cabang") {
+        mgmtWrap.classList.remove("hidden");
+        const alerts = [];
+        state.financeData.forEach(r => {
+          const totalRev = Number(r.Pendapatan_Reguler) + Number(r.Pendapatan_Rombongan);
+          if (totalRev < 100000000) alerts.push(`<strong>${r.Cabang}</strong>: Omzet (${fmtShort(totalRev)}) masih di bawah ambang BEP Rp100 jt.`);
+        });
+        state.budgetData.forEach(b => {
+          const remPct = ((b.Pagu_Awal - b.Realisasi_Terpakai) / b.Pagu_Awal) * 100;
+          if (remPct < 20) alerts.push(`<strong>${b.Cabang} (${b.Pos_Anggaran})</strong>: Sisa anggaran KRITIS (${remPct.toFixed(0)}%).`);
+        });
+        document.getElementById("earlyWarningList").innerHTML = alerts.slice(0, 5).map(a =>
+          `<div class="px-3 py-2 rounded-lg bg-rose-50 border border-rose-100 text-rose-800">${a}</div>`
+        ).join("") || `<p class="text-emerald-700">Seluruh cabang dalam kondisi aman.</p>`;
+
+        document.getElementById("closingTrackerGrid").innerHTML = state.financeData.map(r => {
+          const dot = r.Status_Closing === "Selesai" ? "bg-emerald-500" : r.Status_Closing === "Proses" ? "bg-amber-400" : "bg-rose-500";
+          return `<div class="px-2.5 py-2 rounded-lg bg-zinc-50 border border-zinc-200/80 flex items-center justify-between">
+            <span class="font-semibold text-zinc-800 truncate">${r.Cabang}</span>
+            <span class="w-2.5 h-2.5 rounded-full ${dot} shrink-0" title="${r.Status_Closing}"></span>
+          </div>`;
+        }).join("");
+      } else {
+        mgmtWrap.classList.add("hidden");
+      }
+
+      // Render Chart.js
+      if (charts.finance) charts.finance.destroy();
+      const ctx = document.getElementById("financeChart").getContext("2d");
+      charts.finance = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: rows.map(r => r.Cabang),
+          datasets: [
+            { label: "Pendapatan", data: rows.map(r => Number(r.Pendapatan_Reguler) + Number(r.Pendapatan_Rombongan)), backgroundColor: "#1E3A8A", borderRadius: 6 },
+            { label: "Beban", data: rows.map(r => Number(r.Total_Beban)), backgroundColor: "#52525B", borderRadius: 6 },
+            { label: "Laba/Rugi", data: rows.map(r => (Number(r.Pendapatan_Reguler) + Number(r.Pendapatan_Rombongan)) - Number(r.Total_Beban)), backgroundColor: "#18181B", borderRadius: 6 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } } }
+      });
+    }
+
+    // =========================================================================
+    // 7. LAPORAN ANGGARAN (4 POS)
+    // =========================================================================
+    function renderBudgetView() {
+      const selected = document.getElementById("budgetBranchFilter").value;
+      const rows = selected === "ALL" ? state.budgetData : state.budgetData.filter(b => b.Cabang === selected);
+      const posNames = ["Operasional", "Member", "Investasi", "Marketing"];
+
+      const grouped = posNames.map(pos => {
+        const items = rows.filter(r => r.Pos_Anggaran === pos);
+        const pagu = items.reduce((s, i) => s + Number(i.Pagu_Awal || 0), 0);
+        const used = items.reduce((s, i) => s + Number(i.Realisasi_Terpakai || 0), 0);
+        const remain = pagu - used;
+        const remainPct = pagu > 0 ? (remain / pagu) * 100 : 0;
+        return { pos, pagu, used, remain, remainPct };
+      });
+
+      const totPagu = grouped.reduce((s, g) => s + g.pagu, 0);
+      const totUsed = grouped.reduce((s, g) => s + g.used, 0);
+      const totRem = totPagu - totUsed;
+
+      document.getElementById("bgtTotalPagu").textContent = fmtRp(totPagu);
+      document.getElementById("bgtTotalUsed").textContent = fmtRp(totUsed);
+      document.getElementById("bgtUsedPct").textContent = `Serapan: ${totPagu ? ((totUsed/totPagu)*100).toFixed(1) : 0}%`;
+      document.getElementById("bgtTotalRemain").textContent = fmtRp(totRem);
+      document.getElementById("bgtRemainPct").textContent = `Sisa: ${totPagu ? ((totRem/totPagu)*100).toFixed(1) : 0}%`;
+
+      document.getElementById("budgetPosGrid").innerHTML = grouped.map(g => {
+        const status = g.remainPct > 50 ? { lbl: "AMAN", cls: "bg-emerald-100 text-emerald-800" }
+                     : g.remainPct >= 20 ? { lbl: "WASPADA", cls: "bg-amber-100 text-amber-800" }
+                     : { lbl: "KRITIS", cls: "bg-rose-100 text-rose-700" };
+        const usedPct = g.pagu > 0 ? Math.min(100, (g.used / g.pagu) * 100) : 0;
+
+        return `
+          <div class="bg-white border border-zinc-200 rounded-2xl p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold text-zinc-900">${g.pos}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${status.cls}">${status.lbl}</span>
+            </div>
+            <p class="text-[11px] text-zinc-500">Sisa Tersedia</p>
+            <p class="text-lg font-extrabold text-zinc-950 tabular-nums">${fmtRp(g.remain)}</p>
+            <div class="w-full h-1.5 bg-zinc-100 rounded-full overflow-hidden my-3">
+              <div class="h-full bg-navy-800 rounded-full transition-all duration-500" style="width:${usedPct}%"></div>
+            </div>
+            <div class="flex justify-between text-[11px] text-zinc-500 tabular-nums">
+              <span>Pagu: ${fmtShort(g.pagu)}</span>
+              <span>Pakai: ${fmtShort(g.used)}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      if (charts.budgetBar) charts.budgetBar.destroy();
+      charts.budgetBar = new Chart(document.getElementById("budgetBarChart").getContext("2d"), {
+        type: "bar",
+        data: {
+          labels: grouped.map(g => g.pos),
+          datasets: [
+            { label: "Pagu", data: grouped.map(g => g.pagu), backgroundColor: "#D4D4D8", borderRadius: 6 },
+            { label: "Terpakai", data: grouped.map(g => g.used), backgroundColor: "#18181B", borderRadius: 6 },
+            { label: "Tersedia", data: grouped.map(g => g.remain), backgroundColor: "#1E3A8A", borderRadius: 6 }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } } }
+      });
+
+      if (charts.budgetDoughnut) charts.budgetDoughnut.destroy();
+      charts.budgetDoughnut = new Chart(document.getElementById("budgetDoughnutChart").getContext("2d"), {
+        type: "doughnut",
+        data: {
+          labels: grouped.map(g => g.pos),
+          datasets: [{ data: grouped.map(g => Math.max(0, g.remain)), backgroundColor: ["#1E3A8A", "#18181B", "#52525B", "#A1A1AA"] }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } } }
+      });
+    }
+
+    // =========================================================================
+    // 8. PANEL ADMINISTRATOR
+    // =========================================================================
+    function switchAdminSubTab(sub) {
+      document.querySelectorAll(".adm-view").forEach(v => v.classList.add("hidden"));
+      document.getElementById(`admView-${sub}`).classList.remove("hidden");
+      document.querySelectorAll(".adm-sub-btn").forEach(b => {
+        b.classList.remove("bg-white", "text-zinc-900", "shadow-sm", "font-bold");
+        b.classList.add("text-zinc-600", "font-semibold");
+      });
+      const act = document.getElementById(`admBtn-${sub}`);
+      act.classList.add("bg-white", "text-zinc-900", "shadow-sm", "font-bold");
+      act.classList.remove("text-zinc-600", "font-semibold");
+    }
+
+    function renderAdminView() {
+      const pendingCount = state.accounts.filter(a => a.statusAkun === "Pending").length;
+      const badge = document.getElementById("pendingBadge");
+      if (pendingCount > 0) {
+        badge.textContent = pendingCount;
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+
+      document.getElementById("adminUsersTbody").innerHTML = state.accounts.map(acc => {
+        const stCls = acc.statusAkun === "Aktif" ? "bg-emerald-100 text-emerald-800"
+                    : acc.statusAkun === "Pending" ? "bg-amber-100 text-amber-800" : "bg-rose-100 text-rose-700";
+        return `
+          <tr class="hover:bg-zinc-50">
+            <td class="py-3 px-4">
+              <div class="font-bold text-zinc-900">${acc.namaLengkap}</div>
+              <div class="text-[11px] text-zinc-500 font-mono">${acc.nik}</div>
+            </td>
+            <td class="py-3 px-4">
+              <select id="admDiv-${acc.nik}" class="px-2 py-1 border border-zinc-300 rounded-lg text-xs bg-white">
+                ${["Keuangan","Cabang","BOT","Komersil"].map(d => `<option value="${d}" ${acc.divisi===d?"selected":""}>${d}</option>`).join("")}
+              </select>
+            </td>
+            <td class="py-3 px-4">
+              <select id="admRole-${acc.nik}" class="px-2 py-1 border border-zinc-300 rounded-lg text-xs bg-white">
+                ${["Administrator","Manajemen","Kepala Cabang","Cabang"].map(r => `<option value="${r}" ${acc.roleFinal===r?"selected":""}>${r}</option>`).join("")}
+              </select>
+            </td>
+            <td class="py-3 px-4">
+              <select id="admCbg-${acc.nik}" class="px-2 py-1 border border-zinc-300 rounded-lg text-xs bg-white">
+                <option value="Semua Cabang" ${acc.cabang==="Semua Cabang"?"selected":""}>Semua Cabang</option>
+                ${CABANG_LIST.map(c => `<option value="${c}" ${acc.cabang===c?"selected":""}>${c}</option>`).join("")}
+              </select>
+            </td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${stCls}">${acc.statusAkun}</span></td>
+            <td class="py-3 px-4 text-right space-x-1 whitespace-nowrap">
+              <button onclick="adminUpdateAccount('${acc.nik}','Aktif')" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-[11px] font-semibold active:scale-95">Setujui</button>
+              <button onclick="adminUpdateAccount('${acc.nik}','Nonaktif')" class="px-2.5 py-1 bg-zinc-200 hover:bg-zinc-300 text-zinc-800 rounded-lg text-[11px] font-semibold active:scale-95">Nonaktif</button>
+              <button onclick="adminResetPass('${acc.nik}')" class="px-2.5 py-1 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg text-[11px] font-semibold active:scale-95">Reset Pass</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      document.getElementById("adminAuditTbody").innerHTML = state.auditLogs.map(l => `
+        <tr>
+          <td class="py-2.5 px-4 text-zinc-500 tabular-nums">${l.Timestamp || "-"}</td>
+          <td class="py-2.5 px-4 font-semibold text-zinc-900">${l.NIK} — ${l.Nama_Lengkap}</td>
+          <td class="py-2.5 px-4 text-zinc-600">${l.Role || "-"}</td>
+          <td class="py-2.5 px-4 text-zinc-700">${l.Aktivitas || "-"}</td>
+          <td class="py-2.5 px-4 font-semibold">${l.Status || "-"}</td>
+        </tr>
+      `).join("");
+    }
+
+    async function adminUpdateAccount(targetNik, statusAkun) {
+      const divisi = document.getElementById(`admDiv-${targetNik}`).value;
+      const roleFinal = document.getElementById(`admRole-${targetNik}`).value;
+      const cabang = document.getElementById(`admCbg-${targetNik}`).value;
+
+      if (IS_DEMO_MODE) {
+        const idx = demoAccounts.findIndex(a => a.nik === targetNik);
+        if (idx > -1) {
+          demoAccounts[idx] = { ...demoAccounts[idx], divisi, roleFinal, cabang, statusAkun };
+          state.accounts = demoAccounts;
+          renderAdminView();
+          showToast(`Akun ${targetNik} diperbarui menjadi ${statusAkun}.`, "success");
+        }
+        return;
+      }
+      const res = await fetch(WEB_APP_URL, {
+        method: "POST",
+        body: JSON.stringify({ action: "adminUpdateUser", adminNik: state.user.nik, sessionKey: state.user.sessionKey, targetNik, divisi, roleFinal, cabang, statusAkun })
+      });
+      const json = await res.json();
+      if (json.status === "success") {
+        state.accounts = json.accounts;
+        renderAdminView();
+        showToast(json.message, "success");
+      } else showToast(json.message, "error");
+    }
+
+    async function adminResetPass(targetNik) {
+      if (!confirm(`Reset password untuk NIK ${targetNik} menjadi "kilc1234"?`)) return;
+      if (IS_DEMO_MODE) {
+        const idx = demoAccounts.findIndex(a => a.nik === targetNik);
+        if (idx > -1) demoAccounts[idx].password = "kilc1234";
+        showToast(`Password ${targetNik} direset menjadi kilc1234.`, "success");
+        return;
+      }
+      const res = await fetch(WEB_APP_URL, {
+        method: "POST",
+        body: JSON.stringify({ action: "adminResetPassword", adminNik: state.user.nik, sessionKey: state.user.sessionKey, targetNik })
+      });
+      const json = await res.json();
+      showToast(json.message, json.status === "success" ? "success" : "error");
+    }
+
+    async function saveBroadcast() {
+      const broadcastText = document.getElementById("broadcastInput").value.trim();
+      state.broadcast = broadcastText;
+      updateBroadcastUI();
+      if (!IS_DEMO_MODE) {
+        await fetch(WEB_APP_URL, {
+          method: "POST",
+          body: JSON.stringify({ action: "updateBroadcast", adminNik: state.user.nik, sessionKey: state.user.sessionKey, broadcastText })
+        });
+      }
+      showToast("Finance Broadcast Banner berhasil diperbarui.", "success");
+    }
+
+    // =========================================================================
+    // 9. UTILITAS (DRAWER, MODAL PASSWORD, TOAST, FORMAT RUPIAH)
+    // =========================================================================
+    function toggleSopDrawer(open) {
+      const d = document.getElementById("sopDrawer");
+      const b = document.getElementById("sopDrawerBackdrop");
+      if (open) { b.classList.remove("hidden"); d.classList.remove("translate-x-full"); }
+      else { b.classList.add("hidden"); d.classList.add("translate-x-full"); }
+    }
+
+    function openChangePassModal() { document.getElementById("changePassModal").classList.remove("hidden"); }
+    function closeChangePassModal() { document.getElementById("changePassModal").classList.add("hidden"); }
+
+    async function handleChangePassword(e) {
+      e.preventDefault();
+      const oldPassword = document.getElementById("oldPassInput").value;
+      const newPassword = document.getElementById("newPassInput").value;
+      if (IS_DEMO_MODE) {
+        const acc = demoAccounts.find(a => a.nik === state.user.nik);
+        if (!acc || acc.password !== oldPassword) return showToast("Password lama salah.", "error");
+        acc.password = newPassword;
+        closeChangePassModal();
+        e.target.reset();
+        return showToast("Password berhasil diperbarui.", "success");
+      }
+      const res = await fetch(WEB_APP_URL, {
+        method: "POST",
+        body: JSON.stringify({ action: "changePassword", nik: state.user.nik, sessionKey: state.user.sessionKey, oldPassword, newPassword })
+      });
+      const json = await res.json();
+      if (json.status === "success") {
+        state.user.sessionKey = json.newSessionKey;
+        closeChangePassModal();
+        e.target.reset();
+        showToast(json.message, "success");
+      } else showToast(json.message, "error");
+    }
+
+    function showToast(msg, type = "info") {
+      const colors = type === "success" ? "bg-zinc-900 text-white border-emerald-500/40"
+                   : type === "error"   ? "bg-rose-600 text-white border-rose-400"
+                   : "bg-navy-900 text-white border-blue-400/30";
+      const el = document.createElement("div");
+      el.className = `animate-toast pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs font-medium ${colors}`;
+      el.textContent = msg;
+      document.getElementById("toastContainer").appendChild(el);
+      setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity 0.3s"; setTimeout(() => el.remove(), 300); }, 3500);
+    }
+
+    function fmtRp(n) { return "Rp " + Math.round(Number(n || 0)).toLocaleString("id-ID"); }
+    function fmtShort(n) {
+      const v = Number(n || 0);
+      if (Math.abs(v) >= 1e9) return "Rp " + (v / 1e9).toFixed(2) + " M";
+      if (Math.abs(v) >= 1e6) return "Rp " + (v / 1e6).toFixed(1) + " jt";
+      return fmtRp(v);
+    }
+  </script>
+</body>
+</html>
