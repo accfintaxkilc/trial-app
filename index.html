@@ -140,8 +140,8 @@
           </div>
         </div>
 
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          Satu pintu akses untuk peluncur aplikasi operasional harian, resume kinerja keuangan manajemen, serta pemantauan anggaran seluruh unit Pusat &amp; Cabang secara aman dan terukur.
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed text-justify">
+          Satu pintu akses untuk peluncur aplikasi operasional harian, resume kinerja keuangan manajemen, serta pemantauan anggaran seluruh Cabang secara aman dan terukur.
         </p>
 
         <div class="flex flex-wrap gap-1.5">
@@ -150,8 +150,12 @@
           <span class="px-2.5 py-1 rounded-lg bg-surface-card border border-brand-200/80 text-[11px] font-medium text-slate-700 shadow-2xs">Monitoring Real-Time</span>
         </div>
 
-        <p class="text-[11px] text-slate-500 pt-2">
-          PT Kampung Inggris Language Center (KILC)
+        <p class="text-[11px] text-slate-500 pt-2 flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.5 9.35a3.75 3.75 0 100 5.3"/>
+          </svg>
+          <span>PT Kampung Inggris Language Center</span>
         </p>
       </div>
 
@@ -369,6 +373,9 @@
         <button onclick="switchMainTab('budget')" id="mainTab-budget" class="main-tab-btn px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-brand-700 whitespace-nowrap transition">
           Laporan Anggaran
         </button>
+        <button onclick="switchMainTab('tax')" id="mainTab-tax" class="main-tab-btn px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-brand-700 whitespace-nowrap transition">
+          Kalkulasi Data
+        </button>
         <button onclick="switchMainTab('admin')" id="mainTab-admin" class="main-tab-btn hidden px-3.5 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-500 hover:text-brand-700 whitespace-nowrap transition items-center gap-1.5">
           <span>Panel Administrator</span>
           <span id="pendingBadge" class="hidden px-1.5 py-0.5 text-[10px] font-bold bg-brand-600 text-white rounded-full">0</span>
@@ -413,23 +420,36 @@
           <p class="text-xs text-slate-500">PT Kampung Inggris Language Center • Divisi Akuntansi, Keuangan &amp; Pajak</p>
         </div>
 
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 no-print">
-          <div>
-            <h2 class="font-display text-xl font-extrabold text-slate-800">Resume Laporan Keuangan</h2>
-            <p class="text-xs text-slate-500">Pembaruan terakhir: <span id="finLastUpdated" class="font-semibold text-slate-700">-</span></p>
+        <div class="flex flex-col gap-3 no-print">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display text-xl font-extrabold text-slate-800">Resume Laporan Keuangan</h2>
+              <p class="text-xs text-slate-500">Periode: <span id="finActivePeriodBadge" class="font-bold text-brand-700">Desember 2026</span> • Pembaruan terakhir: <span id="finLastUpdated" class="font-semibold text-slate-700">-</span></p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="finBranchFilter" onchange="renderFinanceView()" class="px-3 py-1.5 text-xs font-semibold bg-surface-card border border-brand-200 rounded-xl focus:border-brand-600 outline-none"></select>
+              <button id="btnEditFinance" onclick="openFinanceEditor()" class="hidden px-3 py-1.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-xl transition active:scale-95 flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                Input / Edit
+              </button>
+              <button onclick="window.print()" class="px-3 py-1.5 bg-brand-100/80 hover:bg-brand-200/70 text-brand-700 border border-brand-200 text-xs font-semibold rounded-xl transition active:scale-95">
+                Cetak PDF A4
+              </button>
+            </div>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <select id="finBranchFilter" onchange="renderFinanceView()" class="px-3 py-1.5 text-xs font-semibold bg-surface-card border border-brand-200 rounded-xl focus:border-brand-600 outline-none"></select>
-            <select id="finPeriodFilter" onchange="renderFinanceView()" class="px-3 py-1.5 text-xs font-semibold bg-surface-card border border-brand-200 rounded-xl focus:border-brand-600 outline-none">
-              <option value="Desember 2026">Desember 2026</option>
-            </select>
-            <button id="btnEditFinance" onclick="openFinanceEditor()" class="hidden px-3 py-1.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-xl transition active:scale-95 flex items-center gap-1.5">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-              Input / Edit
-            </button>
-            <button onclick="window.print()" class="px-3 py-1.5 bg-brand-100/80 hover:bg-brand-200/70 text-brand-700 border border-brand-200 text-xs font-semibold rounded-xl transition active:scale-95">
-              Cetak PDF A4
-            </button>
+
+          <div class="bg-surface-card border border-brand-200/70 rounded-2xl p-2.5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-1 bg-brand-100/60 p-1 rounded-xl border border-brand-200/60 self-start">
+              <button type="button" onclick="setFinancePeriodMode('bulanan')" id="finMode-bulanan" class="fin-mode-btn px-3 py-1.5 text-[11px] font-bold bg-white text-brand-700 rounded-lg shadow-2xs transition">Bulanan</button>
+              <button type="button" onclick="setFinancePeriodMode('kuartal')" id="finMode-kuartal" class="fin-mode-btn px-3 py-1.5 text-[11px] font-semibold text-slate-600 hover:text-brand-700 rounded-lg transition">Kuartal</button>
+              <button type="button" onclick="setFinancePeriodMode('semester')" id="finMode-semester" class="fin-mode-btn px-3 py-1.5 text-[11px] font-semibold text-slate-600 hover:text-brand-700 rounded-lg transition">Semester</button>
+              <button type="button" onclick="setFinancePeriodMode('tahunan')" id="finMode-tahunan" class="fin-mode-btn px-3 py-1.5 text-[11px] font-semibold text-slate-600 hover:text-brand-700 rounded-lg transition">Tahunan</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="finPeriodFilter" onchange="onFinancePeriodValueChange()" class="px-3 py-1.5 text-xs font-semibold bg-white border border-brand-200 rounded-xl focus:border-brand-600 outline-none"></select>
+              <select id="finYearFilter" onchange="onFinanceYearChange()" class="px-3 py-1.5 text-xs font-semibold bg-white border border-brand-200 rounded-xl focus:border-brand-600 outline-none tabular-nums"></select>
+              <span id="finMonthCountHint" class="text-[11px] font-semibold text-slate-500 bg-surface-muted/70 border border-brand-100 px-2.5 py-1 rounded-lg tabular-nums">1 Bulan</span>
+            </div>
           </div>
         </div>
 
@@ -492,24 +512,73 @@
                 </div>
               </div>
             </div>
-            <p class="text-[10px] text-slate-400 mt-3">Ambang BEP cabang: Rp 100.000.000 / bulan.</p>
+            <p id="finBepFootNote" class="text-[10px] text-slate-400 mt-3">Ambang BEP cabang: Rp 100.000.000 / bulan.</p>
+          </div>
+        </div>
+
+        <!-- REKAP LAPORAN PERIODIK (BULANAN / KUARTAL / SEMESTER / TAHUNAN) -->
+        <div class="bg-surface-card border border-brand-200/70 rounded-2xl shadow-xs overflow-hidden print-card">
+          <div class="p-4 sm:p-5 border-b border-brand-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800">Rekap Laporan Keuangan Periodik</h3>
+              <p id="finRecapSubtitle" class="text-[11px] text-slate-500 mt-0.5">Ringkasan otomatis pendapatan, beban, laba/rugi &amp; status BEP per periode.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1 bg-brand-100/60 p-1 rounded-xl border border-brand-200/60 no-print self-start sm:self-auto">
+              <button type="button" onclick="setFinanceRecapTab('bulanan')" id="finRecapTab-bulanan" class="fin-recap-btn px-2.5 py-1 text-[11px] font-bold bg-white text-brand-700 rounded-lg shadow-2xs transition">Per Bulan</button>
+              <button type="button" onclick="setFinanceRecapTab('kuartal')" id="finRecapTab-kuartal" class="fin-recap-btn px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:text-brand-700 rounded-lg transition">Per Kuartal</button>
+              <button type="button" onclick="setFinanceRecapTab('semester')" id="finRecapTab-semester" class="fin-recap-btn px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:text-brand-700 rounded-lg transition">Per Semester</button>
+              <button type="button" onclick="setFinanceRecapTab('tahunan')" id="finRecapTab-tahunan" class="fin-recap-btn px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:text-brand-700 rounded-lg transition">Tahunan</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-brand-100/35 border-b border-brand-200/60 text-[10px] font-bold uppercase text-slate-500">
+                  <th class="py-2.5 px-4 whitespace-nowrap">Periode</th>
+                  <th class="py-2.5 px-4 text-right whitespace-nowrap">Total Pendapatan</th>
+                  <th class="py-2.5 px-4 text-right whitespace-nowrap">Total Beban</th>
+                  <th class="py-2.5 px-4 text-right whitespace-nowrap">Laba / Rugi</th>
+                  <th class="py-2.5 px-4 text-right whitespace-nowrap">Margin</th>
+                  <th class="py-2.5 px-4 text-center whitespace-nowrap">Status BEP</th>
+                  <th class="py-2.5 px-4 text-right whitespace-nowrap no-print">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="finRecapTbody" class="divide-y divide-brand-100"></tbody>
+              <tfoot id="finRecapTfoot" class="bg-brand-50/70 border-t border-brand-200/80 font-bold text-slate-800"></tfoot>
+            </table>
           </div>
         </div>
       </section>
 
       <!-- TAB 3: LAPORAN ANGGARAN -->
       <section id="view-budget" class="main-view hidden animate-fade-up space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h2 class="font-display text-xl font-extrabold text-slate-800">Laporan Anggaran Manajemen</h2>
-            <p id="budgetSubtitle" class="text-xs text-slate-500">Monitoring pos anggaran: Operasional, Member, Investasi, dan Marketing.</p>
+        <div class="flex flex-col gap-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display text-xl font-extrabold text-slate-800">Laporan Anggaran Manajemen</h2>
+              <p id="budgetSubtitle" class="text-xs text-slate-500">Monitoring pos anggaran: Operasional, Member, Investasi, dan Marketing.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="budgetBranchFilter" onchange="renderBudgetView()" class="px-3 py-1.5 text-xs font-semibold bg-surface-card border border-brand-200 rounded-xl focus:border-brand-600 outline-none"></select>
+              <button id="btnEditBudget" onclick="openBudgetEditor()" class="hidden px-3 py-1.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-xl transition active:scale-95 flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                Input / Edit Anggaran
+              </button>
+            </div>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <select id="budgetBranchFilter" onchange="renderBudgetView()" class="px-3 py-1.5 text-xs font-semibold bg-surface-card border border-brand-200 rounded-xl focus:border-brand-600 outline-none"></select>
-            <button id="btnEditBudget" onclick="openBudgetEditor()" class="hidden px-3 py-1.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-xl transition active:scale-95 flex items-center gap-1.5">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-              Input / Edit Anggaran
-            </button>
+
+          <div class="bg-surface-card border border-brand-200/70 rounded-2xl p-2.5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 no-print">
+            <div class="flex flex-wrap items-center gap-1 bg-brand-100/60 p-1 rounded-xl border border-brand-200/60 self-start">
+              <button type="button" onclick="setBudgetPeriodMode('bulanan')" id="bgtMode-bulanan" class="bgt-mode-btn px-3 py-1.5 text-[11px] font-bold bg-white text-brand-700 rounded-lg shadow-2xs transition">Bulanan</button>
+              <button type="button" onclick="setBudgetPeriodMode('kuartal')" id="bgtMode-kuartal" class="bgt-mode-btn px-3 py-1.5 text-[11px] font-semibold text-slate-600 hover:text-brand-700 rounded-lg transition">Kuartal</button>
+              <button type="button" onclick="setBudgetPeriodMode('semester')" id="bgtMode-semester" class="bgt-mode-btn px-3 py-1.5 text-[11px] font-semibold text-slate-600 hover:text-brand-700 rounded-lg transition">Semester</button>
+              <button type="button" onclick="setBudgetPeriodMode('tahunan')" id="bgtMode-tahunan" class="bgt-mode-btn px-3 py-1.5 text-[11px] font-semibold text-slate-600 hover:text-brand-700 rounded-lg transition">Tahunan</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="budgetPeriodFilter" onchange="onBudgetPeriodValueChange()" class="px-3 py-1.5 text-xs font-semibold bg-white border border-brand-200 rounded-xl focus:border-brand-600 outline-none"></select>
+              <select id="budgetYearFilter" onchange="onBudgetYearChange()" class="px-3 py-1.5 text-xs font-semibold bg-white border border-brand-200 rounded-xl focus:border-brand-600 outline-none tabular-nums"></select>
+              <span id="bgtActivePeriodBadge" class="text-[11px] font-bold text-brand-700 bg-brand-50 border border-brand-200 px-2.5 py-1 rounded-lg">Desember 2026</span>
+            </div>
           </div>
         </div>
 
@@ -542,9 +611,241 @@
             <div class="h-60 flex items-center justify-center"><canvas id="budgetDoughnutChart"></canvas></div>
           </div>
         </div>
+
+        <!-- REKAP & EDITOR ANGGARAN PER BULAN (12 BULAN) -->
+        <div class="bg-surface-card border border-brand-200/70 rounded-2xl p-5 shadow-xs space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800">Rekap &amp; Kontrol Anggaran 12 Bulan</h3>
+                <span id="bgtYearlySummaryPill" class="px-2.5 py-0.5 rounded-full bg-brand-100 text-brand-700 text-[10px] font-bold tabular-nums">Tahun 2026</span>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-0.5">Klik kartu bulan untuk memfilter kalkulasi di atas secara otomatis, atau gunakan tombol edit untuk memperbarui pagu &amp; realisasi bulan tertentu.</p>
+            </div>
+            <button type="button" id="btnQuickAddBudgetMonth" onclick="openBudgetEditor(undefined, 'batch')" class="hidden px-3 py-1.5 bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-xs font-bold rounded-xl transition active:scale-95 shrink-0 no-print">
+              + Input / Edit Bulan
+            </button>
+          </div>
+
+          <div id="budgetMonthlyStrip" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5"></div>
+        </div>
+
+        <!-- TABEL REKAP ANGGARAN PERIODIK -->
+        <div class="bg-surface-card border border-brand-200/70 rounded-2xl shadow-xs overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-brand-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800">Rekap Laporan Anggaran Periodik</h3>
+              <p id="bgtRecapSubtitle" class="text-[11px] text-slate-500 mt-0.5">Rekap otomatis per bulan, kuartal, semester &amp; tahunan.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1 bg-brand-100/60 p-1 rounded-xl border border-brand-200/60 no-print self-start sm:self-auto">
+              <button type="button" onclick="setBudgetRecapTab('bulanan')" id="bgtRecapTab-bulanan" class="bgt-recap-btn px-2.5 py-1 text-[11px] font-bold bg-white text-brand-700 rounded-lg shadow-2xs transition">Per Bulan</button>
+              <button type="button" onclick="setBudgetRecapTab('kuartal')" id="bgtRecapTab-kuartal" class="bgt-recap-btn px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:text-brand-700 rounded-lg transition">Per Kuartal</button>
+              <button type="button" onclick="setBudgetRecapTab('semester')" id="bgtRecapTab-semester" class="bgt-recap-btn px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:text-brand-700 rounded-lg transition">Per Semester</button>
+              <button type="button" onclick="setBudgetRecapTab('tahunan')" id="bgtRecapTab-tahunan" class="bgt-recap-btn px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:text-brand-700 rounded-lg transition">Tahunan</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-brand-100/35 border-b border-brand-200/60 text-[10px] font-bold uppercase text-slate-500">
+                  <th class="py-2.5 px-4 whitespace-nowrap">Periode</th>
+                  <th class="py-2.5 px-4 text-right whitespace-nowrap">Pagu Anggaran</th>
+                  <th class="py-2.5 px-4 text-right whitespace-nowrap">Realisasi Terpakai</th>
+                  <th class="py-2.5 px-4 text-right whitespace-nowrap">Sisa Tersedia</th>
+                  <th class="py-2.5 px-4 whitespace-nowrap min-w-[120px]">Serapan</th>
+                  <th class="py-2.5 px-4 text-center whitespace-nowrap">Status</th>
+                  <th class="py-2.5 px-4 text-right whitespace-nowrap no-print">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="bgtRecapTbody" class="divide-y divide-brand-100"></tbody>
+              <tfoot id="bgtRecapTfoot" class="bg-brand-50/70 border-t border-brand-200/80 font-bold text-slate-800"></tfoot>
+            </table>
+          </div>
+        </div>
       </section>
 
-      <!-- TAB 4: PANEL ADMINISTRATOR -->
+      <!-- TAB 4: KALKULASI DATA (KONTROL CABANG / DEADLINE / KALKULASI PAJAK & OMZET) -->
+      <section id="view-tax" class="main-view hidden animate-fade-up space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 id="taxViewTitle" class="font-display text-xl font-extrabold text-slate-800">Kalkulasi Data</h2>
+            <p id="taxViewSubtitle" class="text-xs text-slate-500">Pemantauan jadwal kepatuhan cabang, kalkulasi pajak, dan kalkulasi omzet.</p>
+          </div>
+          <div id="taxChecklistControls" class="flex items-center gap-2">
+            <select id="taxBranchSelect" onchange="renderTaxChecklist()" class="px-3 py-1.5 text-xs font-semibold bg-surface-card border border-brand-200 rounded-xl focus:border-brand-600 outline-none"></select>
+            <button type="button" onclick="resetTaxChecklistMonth()" class="px-3 py-1.5 bg-brand-100/80 hover:bg-brand-200/70 text-brand-700 border border-brand-200 text-xs font-semibold rounded-xl transition active:scale-95">
+              Reset Checklist
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <!-- KIRI (USER CABANG): KALENDER KEPATUHAN & CLOSING BULANAN -->
+          <div id="taxDeadlineCard" class="lg:col-span-7 spotlight-card bg-surface-card border border-brand-200/70 rounded-2xl p-5 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800">Kalender Kepatuhan &amp; Closing Bulanan</h3>
+                <p id="taxMonthLabel" class="text-[11px] text-slate-500 mt-0.5">-</p>
+              </div>
+              <span id="taxProgressBadge" class="px-2.5 py-1 rounded-full bg-brand-100 text-brand-700 text-[11px] font-bold tabular-nums">0/6 Selesai</span>
+            </div>
+
+            <div class="w-full h-2 bg-brand-100 rounded-full overflow-hidden">
+              <div id="taxProgressBar" class="h-full bg-brand-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <div id="taxChecklistContainer" class="space-y-2"></div>
+          </div>
+
+          <!-- KIRI (USER KEUANGAN): CONTROLLER KALENDER KEPATUHAN & CLOSING CABANG -->
+          <div id="taxControllerCard" class="hidden lg:col-span-7 space-y-4">
+            <div class="spotlight-card bg-surface-card border border-brand-200/70 rounded-2xl p-5 shadow-xs space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 id="ctrlFormTitle" class="text-xs font-bold uppercase tracking-wider text-slate-800">Pengaturan Kalender Kepatuhan &amp; Closing Cabang</h3>
+                  <p class="text-[11px] text-slate-500 mt-0.5">Ubah jadwal kepatuhan bulanan di sini agar otomatis diterapkan pada seluruh user cabang.</p>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-brand-100 text-brand-700 text-[10px] font-bold">Controller Keuangan</span>
+              </div>
+
+              <form id="complianceItemForm" onsubmit="saveComplianceItem(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 text-xs">
+                <input type="hidden" id="editCompId" />
+                <div class="sm:col-span-2">
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-1">Tanggal (1–31)</label>
+                  <input type="number" id="compDayInput" min="1" max="31" required placeholder="5" class="w-full px-2.5 py-1.5 bg-white border border-brand-200 rounded-xl focus:border-brand-500 outline-none tabular-nums" />
+                </div>
+                <div class="sm:col-span-4">
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-1">Judul Tugas / Kepatuhan</label>
+                  <input type="text" id="compTitleInput" required placeholder="Contoh: Closing Laporan (H+5)" class="w-full px-2.5 py-1.5 bg-white border border-brand-200 rounded-xl focus:border-brand-500 outline-none" />
+                </div>
+                <div class="sm:col-span-6">
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-1">Keterangan Singkat</label>
+                  <input type="text" id="compDescInput" required placeholder="Contoh: Validasi jurnal &amp; rekonsiliasi cabang" class="w-full px-2.5 py-1.5 bg-white border border-brand-200 rounded-xl focus:border-brand-500 outline-none" />
+                </div>
+                <div class="sm:col-span-12 flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <button type="button" onclick="resetComplianceDefaults()" class="text-[11px] text-slate-500 hover:text-brand-700 font-semibold hover:underline">Kembalikan Jadwal Default</button>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="resetComplianceForm()" class="px-3 py-1.5 bg-brand-100 hover:bg-brand-200/70 text-brand-700 font-semibold rounded-xl transition">Batal</button>
+                    <button type="submit" class="px-4 py-1.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl transition active:scale-95">Simpan &amp; Terapkan ke Cabang</button>
+                  </div>
+                </div>
+              </form>
+
+              <div id="ctrlComplianceList" class="space-y-1.5 pt-2 border-t border-brand-100 max-h-60 overflow-y-auto"></div>
+            </div>
+
+            <div class="spotlight-card bg-surface-card border border-brand-200/70 rounded-2xl p-5 shadow-xs space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800">Kontrol Progress Kepatuhan 9 Cabang</h3>
+                  <p id="ctrlMonthSub" class="text-[11px] text-slate-500 mt-0.5">Klik cabang untuk memeriksa atau menyesuaikan status kepatuhan cabang.</p>
+                </div>
+                <select id="ctrlBranchInspect" onchange="renderControllerBranchDetail()" class="px-2.5 py-1.5 text-xs font-semibold bg-white border border-brand-200 rounded-xl outline-none"></select>
+              </div>
+              <div id="ctrlBranchGrid" class="grid grid-cols-3 sm:grid-cols-3 gap-2"></div>
+              <div id="ctrlBranchDetailList" class="space-y-1.5 pt-2 border-t border-brand-100"></div>
+            </div>
+          </div>
+
+          <!-- KANAN: KALKULASI PAJAK & KALKULASI OMZET -->
+          <div id="taxToolsColumn" class="lg:col-span-5 space-y-4">
+            <div id="taxCalcCard" class="spotlight-card bg-surface-card border border-brand-200/70 rounded-2xl p-5 shadow-xs space-y-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800">Kalkulasi Pajak</h3>
+                <button type="button" onclick="copyTaxSummary()" class="px-2.5 py-1 bg-brand-50 hover:bg-brand-100 border border-brand-200 text-brand-700 text-[11px] font-semibold rounded-lg transition active:scale-95">
+                  Salin Ringkasan
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                <div class="sm:col-span-2">
+                  <label class="block font-semibold text-slate-600 mb-1">Nominal Transaksi (Rp)</label>
+                  <input type="text" inputmode="numeric" id="taxAmountInput" value="10.000.000" oninput="handleRupiahInput(this, calculateTaxPreview)" class="rupiah-input w-full px-3 py-2 bg-white border border-brand-200 rounded-xl focus:border-brand-500 outline-none tabular-nums font-semibold text-right" />
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Jenis Pajak</label>
+                  <select id="taxTypeSelect" onchange="calculateTaxPreview()" class="w-full px-2.5 py-2 bg-white border border-brand-200 rounded-xl focus:border-brand-500 outline-none">
+                    <option value="pph23">PPh Pasal 23 — Jasa (2%)</option>
+                    <option value="pph4_2">PPh Pasal 4(2) — Sewa (10%)</option>
+                    <option value="ppn11">PPN (11%)</option>
+                    <option value="ppn_pph23">PPN (11%) + PPh 23 (2%)</option>
+                    <option value="ppn_pph4_2">PPN (11%) + PPh 4(2) (10%)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-600 mb-1">Dasar Hitung</label>
+                  <select id="taxModeSelect" onchange="calculateTaxPreview()" class="w-full px-2.5 py-2 bg-white border border-brand-200 rounded-xl focus:border-brand-500 outline-none">
+                    <option value="dpp">Dari DPP (Sebelum Pajak)</option>
+                    <option value="grossup">Gross-Up (Terima Bersih = Nominal)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-surface-muted/70 border border-brand-100 space-y-1.5 text-xs">
+                <div class="flex items-center justify-between gap-2 text-slate-600">
+                  <span>Dasar Pengenaan Pajak (DPP)</span>
+                  <strong id="taxOutDpp" class="text-slate-800"></strong>
+                </div>
+                <div class="flex items-center justify-between gap-2 text-slate-600">
+                  <span>PPN (11%)</span>
+                  <strong id="taxOutPpn" class="text-slate-800"></strong>
+                </div>
+                <div class="flex items-center justify-between gap-2 text-slate-600">
+                  <span id="taxOutPphLabel">Potongan PPh</span>
+                  <strong id="taxOutPph" class="text-brand-600"></strong>
+                </div>
+                <div class="pt-1.5 border-t border-brand-200/70 flex items-center justify-between gap-2 font-bold text-slate-800">
+                  <span>Total Transfer Bersih</span>
+                  <span id="taxOutNet" class="text-sm text-brand-700"></span>
+                </div>
+              </div>
+
+              <div id="taxExplainBox" class="p-3 rounded-xl bg-brand-50/60 border border-brand-200/70 text-[11px] text-slate-600 leading-relaxed"></div>
+            </div>
+
+            <div id="bepSimCard" class="spotlight-card bg-surface-card border border-brand-200/70 rounded-2xl p-5 shadow-xs space-y-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800">Kalkulasi Omzet</h3>
+                <select id="bepSimBranch" onchange="loadBranchToBepSim()" class="px-2.5 py-1 text-[11px] font-semibold bg-white border border-brand-200 rounded-lg outline-none"></select>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-1">Omzet Saat Ini (Rp)</label>
+                  <input type="text" inputmode="numeric" id="bepSimRev" value="92.000.000" oninput="handleRupiahInput(this, calculateBepSim)" class="rupiah-input w-full px-2.5 py-1.5 bg-white border border-brand-200 rounded-xl focus:border-brand-500 outline-none tabular-nums text-right" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-1">Total Beban (Rp)</label>
+                  <input type="text" inputmode="numeric" id="bepSimExp" value="88.500.000" oninput="handleRupiahInput(this, calculateBepSim)" class="rupiah-input w-full px-2.5 py-1.5 bg-white border border-brand-200 rounded-xl focus:border-brand-500 outline-none tabular-nums text-right" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-1">Target Margin (%)</label>
+                  <input type="number" id="bepSimMargin" min="0" max="80" step="1" value="15" oninput="calculateBepSim()" class="w-full px-2.5 py-1.5 bg-white border border-brand-200 rounded-xl focus:border-brand-500 outline-none tabular-nums text-right" />
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-brand-50/70 border border-brand-200/70 space-y-1.5 text-xs">
+                <div class="flex items-center justify-between gap-2 text-slate-600">
+                  <span>Surplus / Defisit Operasional</span>
+                  <strong id="bepOutNet"></strong>
+                </div>
+                <div class="flex items-center justify-between gap-2 text-slate-600">
+                  <span>Selisih vs BEP Rp 100 Jt</span>
+                  <strong id="bepOutGap100"></strong>
+                </div>
+                <div class="pt-1.5 border-t border-brand-200/70 flex items-center justify-between gap-2 font-bold text-slate-800">
+                  <span>Target Omzet (Sesuai Margin)</span>
+                  <span id="bepOutTarget" class="text-sm text-brand-700"></span>
+                </div>
+              </div>
+
+              <div id="bepExplainBox" class="p-3 rounded-xl bg-surface-muted/70 border border-brand-100 text-[11px] text-slate-600 leading-relaxed"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: PANEL ADMINISTRATOR -->
       <section id="view-admin" class="main-view hidden animate-fade-up space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
@@ -771,11 +1072,21 @@
         <button onclick="closeModal('financeEditorModal')" class="p-1 rounded-lg hover:bg-brand-100 text-slate-500">✕</button>
       </div>
       <form onsubmit="saveFinanceRecord(event)" class="space-y-3 text-xs">
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label class="block font-semibold text-slate-600 mb-1">Cabang</label>
             <select id="edFinCabang" onchange="loadFinanceIntoEditor()" class="w-full px-3 py-2 border border-brand-200 rounded-xl bg-white outline-none focus:border-brand-500"></select>
           </div>
+          <div>
+            <label class="block font-semibold text-slate-600 mb-1">Bulan</label>
+            <select id="edFinMonth" onchange="loadFinanceIntoEditor()" class="w-full px-3 py-2 border border-brand-200 rounded-xl bg-white outline-none focus:border-brand-500"></select>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-600 mb-1">Tahun</label>
+            <select id="edFinYear" onchange="loadFinanceIntoEditor()" class="w-full px-3 py-2 border border-brand-200 rounded-xl bg-white outline-none focus:border-brand-500 tabular-nums"></select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block font-semibold text-slate-600 mb-1">Status Closing (H+5)</label>
             <select id="edFinClosing" class="w-full px-3 py-2 border border-brand-200 rounded-xl bg-white outline-none focus:border-brand-500">
@@ -784,19 +1095,24 @@
               <option value="Belum">Belum</option>
             </select>
           </div>
+          <div class="flex items-end">
+            <div class="w-full px-3 py-2 rounded-xl bg-brand-50/70 border border-brand-200/70 text-[11px] text-brand-700 font-semibold">
+              Tersimpan otomatis ke rekap Bulanan, Kuartal, Semester &amp; Tahunan.
+            </div>
+          </div>
         </div>
         <div class="grid grid-cols-3 gap-3">
           <div>
             <label class="block font-semibold text-slate-600 mb-1">Pendapatan Reguler</label>
-            <input type="number" id="edFinReg" required class="w-full px-3 py-2 bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-500" />
+            <input type="text" inputmode="numeric" id="edFinReg" required oninput="handleRupiahInput(this)" class="rupiah-input w-full px-3 py-2 bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-500 tabular-nums text-right" />
           </div>
           <div>
             <label class="block font-semibold text-slate-600 mb-1">Pendapatan Rombongan</label>
-            <input type="number" id="edFinRom" required class="w-full px-3 py-2 bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-500" />
+            <input type="text" inputmode="numeric" id="edFinRom" required oninput="handleRupiahInput(this)" class="rupiah-input w-full px-3 py-2 bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-500 tabular-nums text-right" />
           </div>
           <div>
             <label class="block font-semibold text-slate-600 mb-1">Total Beban</label>
-            <input type="number" id="edFinBeban" required class="w-full px-3 py-2 bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-500" />
+            <input type="text" inputmode="numeric" id="edFinBeban" required oninput="handleRupiahInput(this)" class="rupiah-input w-full px-3 py-2 bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-500 tabular-nums text-right" />
           </div>
         </div>
         <div class="grid grid-cols-2 gap-3">
@@ -827,17 +1143,43 @@
 
   <!-- MODAL INPUT/EDIT ANGGARAN -->
   <div id="budgetEditorModal" class="hidden fixed inset-0 bg-slate-900/30 backdrop-blur-xs z-50 flex items-center justify-center p-4 no-print">
-    <div class="bg-surface-card rounded-2xl max-w-lg w-full p-6 shadow-xl border border-brand-200 animate-fade-up">
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="font-display font-bold text-base text-slate-800">Input / Edit Anggaran</h3>
+    <div class="bg-surface-card rounded-2xl max-w-2xl w-full p-6 shadow-xl border border-brand-200 animate-fade-up max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3.5">
+        <div>
+          <h3 class="font-display font-bold text-base text-slate-800">Input / Edit Anggaran Bulanan</h3>
+          <p class="text-[11px] text-slate-500">Perubahan langsung terkalkulasi ke rekap Bulanan, Kuartal, Semester &amp; Tahunan.</p>
+        </div>
         <button onclick="closeModal('budgetEditorModal')" class="p-1 rounded-lg hover:bg-brand-100 text-slate-500">✕</button>
       </div>
-      <form onsubmit="saveBudgetRecord(event)" class="space-y-3 text-xs">
-        <div class="grid grid-cols-2 gap-3">
+
+      <form onsubmit="saveBudgetRecord(event)" class="space-y-3.5 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-brand-100">
+          <div class="inline-flex items-center gap-1 bg-brand-100/60 p-1 rounded-xl border border-brand-200/60">
+            <button type="button" id="bgtEditMode-single" onclick="setBudgetEditMode('single')" class="px-3 py-1 text-[11px] font-bold bg-white text-brand-700 rounded-lg shadow-2xs transition">Edit 1 Pos</button>
+            <button type="button" id="bgtEditMode-batch" onclick="setBudgetEditMode('batch')" class="px-3 py-1 text-[11px] font-semibold text-slate-600 hover:text-brand-700 rounded-lg transition">Edit 4 Pos Sekaligus</button>
+          </div>
+          <button type="button" onclick="copyBudgetFromPrevMonth()" class="px-2.5 py-1.5 bg-brand-50 hover:bg-brand-100 border border-brand-200 text-brand-700 text-[11px] font-semibold rounded-xl transition active:scale-95">
+            Salin Pagu Bulan Sebelumnya
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label class="block font-semibold text-slate-600 mb-1">Cabang</label>
             <select id="edBgtCabang" onchange="loadBudgetIntoEditor()" class="w-full px-3 py-2 border border-brand-200 rounded-xl bg-white outline-none focus:border-brand-500"></select>
           </div>
+          <div>
+            <label class="block font-semibold text-slate-600 mb-1">Bulan</label>
+            <select id="edBgtMonth" onchange="loadBudgetIntoEditor()" class="w-full px-3 py-2 border border-brand-200 rounded-xl bg-white outline-none focus:border-brand-500"></select>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-600 mb-1">Tahun</label>
+            <select id="edBgtYear" onchange="loadBudgetIntoEditor()" class="w-full px-3 py-2 border border-brand-200 rounded-xl bg-white outline-none focus:border-brand-500 tabular-nums"></select>
+          </div>
+        </div>
+
+        <!-- MODE 1: EDIT 1 POS -->
+        <div id="bgtEditorSingleWrap" class="space-y-3">
           <div>
             <label class="block font-semibold text-slate-600 mb-1">Pos Anggaran</label>
             <select id="edBgtPos" onchange="loadBudgetIntoEditor()" class="w-full px-3 py-2 border border-brand-200 rounded-xl bg-white outline-none focus:border-brand-500">
@@ -847,20 +1189,50 @@
               <option value="Marketing">Marketing</option>
             </select>
           </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Pagu Awal (Rp)</label>
+              <input type="text" inputmode="numeric" id="edBgtPagu" oninput="handleRupiahInput(this, updateBudgetEditorPreview)" class="rupiah-input w-full px-3 py-2 bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-500 tabular-nums text-right" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Realisasi Terpakai (Rp)</label>
+              <input type="text" inputmode="numeric" id="edBgtUsed" oninput="handleRupiahInput(this, updateBudgetEditorPreview)" class="rupiah-input w-full px-3 py-2 bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-500 tabular-nums text-right" />
+            </div>
+          </div>
         </div>
-        <div class="grid grid-cols-2 gap-3">
+
+        <!-- MODE 2: EDIT 4 POS SEKALIGUS -->
+        <div id="bgtEditorBatchWrap" class="hidden space-y-2">
+          <div class="grid grid-cols-12 gap-2 px-2 text-[10px] font-bold uppercase text-slate-500">
+            <span class="col-span-4">Pos Anggaran</span>
+            <span class="col-span-4 text-right">Pagu Awal (Rp)</span>
+            <span class="col-span-4 text-right">Realisasi (Rp)</span>
+          </div>
+          <div id="bgtEditorBatchRows" class="space-y-2"></div>
+        </div>
+
+        <!-- LIVE AUTO-CALC PREVIEW -->
+        <div id="bgtEditorLivePreview" class="p-3.5 rounded-xl bg-brand-50/70 border border-brand-200/70 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
           <div>
-            <label class="block font-semibold text-slate-600 mb-1">Pagu Awal (Rp)</label>
-            <input type="number" id="edBgtPagu" required class="w-full px-3 py-2 bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-500" />
+            <p class="text-[10px] uppercase font-bold text-slate-500">Total Pagu</p>
+            <div id="bgtPrevPagu" class="font-bold text-slate-800 mt-0.5 tabular-nums"></div>
           </div>
           <div>
-            <label class="block font-semibold text-slate-600 mb-1">Realisasi Terpakai (Rp)</label>
-            <input type="number" id="edBgtUsed" required class="w-full px-3 py-2 bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-500" />
+            <p class="text-[10px] uppercase font-bold text-slate-500">Total Realisasi</p>
+            <div id="bgtPrevUsed" class="font-bold text-brand-700 mt-0.5 tabular-nums"></div>
+          </div>
+          <div>
+            <div class="flex items-center justify-between gap-1">
+              <p class="text-[10px] uppercase font-bold text-slate-500">Sisa &amp; Status</p>
+              <span id="bgtPrevBadge" class="px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-emerald-100 text-emerald-800">AMAN</span>
+            </div>
+            <div id="bgtPrevRemain" class="font-bold text-emerald-700 mt-0.5 tabular-nums"></div>
           </div>
         </div>
+
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeModal('budgetEditorModal')" class="px-4 py-2 text-slate-600 hover:bg-brand-100/60 rounded-xl font-semibold">Batal</button>
-          <button type="submit" class="px-5 py-2 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl transition active:scale-95">Simpan</button>
+          <button type="submit" class="px-5 py-2 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl transition active:scale-95">Simpan Perubahan</button>
         </div>
       </form>
     </div>
@@ -1063,7 +1435,128 @@
       { Timestamp: "17/12/2026 09:30:12", NIK: "STF009",   Nama_Lengkap: "Siti Aminah (Baru)",     Role: "Cabang / Cabang",          Aktivitas: "Pendaftaran Akun Baru", Status: "Pending" }
     ];
 
-    let DEMO_FINANCE = [
+    const MONTH_NAMES = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+    const MONTH_SHORT = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+    const DEFAULT_YEAR = 2026;
+    const ALL_BUDGET_POS = ["Operasional", "Member", "Investasi", "Marketing"];
+    const QUARTER_DEFS = [
+      { key: "Q1", label: "Kuartal 1 (Jan–Mar)", short: "Q1", months: [0, 1, 2] },
+      { key: "Q2", label: "Kuartal 2 (Apr–Jun)", short: "Q2", months: [3, 4, 5] },
+      { key: "Q3", label: "Kuartal 3 (Jul–Sep)", short: "Q3", months: [6, 7, 8] },
+      { key: "Q4", label: "Kuartal 4 (Okt–Des)", short: "Q4", months: [9, 10, 11] }
+    ];
+    const SEMESTER_DEFS = [
+      { key: "S1", label: "Semester 1 (Jan–Jun)", short: "S1", months: [0, 1, 2, 3, 4, 5] },
+      { key: "S2", label: "Semester 2 (Jul–Des)", short: "S2", months: [6, 7, 8, 9, 10, 11] }
+    ];
+
+    function formatPeriodLabel(monthIdx, year = DEFAULT_YEAR) {
+      const m = Math.min(11, Math.max(0, Number(monthIdx)));
+      return `${MONTH_NAMES[m]} ${Number(year) || DEFAULT_YEAR}`;
+    }
+
+    function parsePeriodInfo(rawPeriode, fallbackMonth = 11, fallbackYear = DEFAULT_YEAR) {
+      if (typeof rawPeriode === "string" && rawPeriode.trim()) {
+        const s = rawPeriode.trim();
+        const ym = s.match(/^(\d{4})-(\d{1,2})$/);
+        if (ym) {
+          const y = Number(ym[1]);
+          const m = Math.min(11, Math.max(0, Number(ym[2]) - 1));
+          return { monthIdx: m, year: y, Periode: formatPeriodLabel(m, y) };
+        }
+        const mIdx = MONTH_NAMES.findIndex(mn => s.toLowerCase().includes(mn.toLowerCase()));
+        const yMatch = s.match(/\b(20\d{2})\b/);
+        if (mIdx > -1) {
+          const y = yMatch ? Number(yMatch[1]) : fallbackYear;
+          return { monthIdx: mIdx, year: y, Periode: formatPeriodLabel(mIdx, y) };
+        }
+      }
+      const m = Math.min(11, Math.max(0, Number(fallbackMonth)));
+      const y = Number(fallbackYear) || DEFAULT_YEAR;
+      return { monthIdx: m, year: y, Periode: formatPeriodLabel(m, y) };
+    }
+
+    function getPeriodMonths(mode, value) {
+      if (mode === "bulanan") return [Math.min(11, Math.max(0, Number(value)))];
+      if (mode === "kuartal") return (QUARTER_DEFS.find(q => q.key === value) || QUARTER_DEFS[3]).months;
+      if (mode === "semester") return (SEMESTER_DEFS.find(s => s.key === value) || SEMESTER_DEFS[1]).months;
+      return [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+    }
+
+    function getPeriodDisplayLabel(mode, value, year) {
+      if (mode === "bulanan") return formatPeriodLabel(value, year);
+      if (mode === "kuartal") {
+        const q = QUARTER_DEFS.find(item => item.key === value) || QUARTER_DEFS[3];
+        return `${q.label} ${year}`;
+      }
+      if (mode === "semester") {
+        const s = SEMESTER_DEFS.find(item => item.key === value) || SEMESTER_DEFS[1];
+        return `${s.label} ${year}`;
+      }
+      return `Tahunan ${year} (Jan–Des)`;
+    }
+
+    function getAvailableYears(includeExtra = false) {
+      const set = new Set([DEFAULT_YEAR]);
+      (state.financeData || []).forEach(r => { if (r.Tahun) set.add(Number(r.Tahun)); });
+      (state.budgetData || []).forEach(b => { if (b.Tahun) set.add(Number(b.Tahun)); });
+      if (includeExtra) {
+        set.add(DEFAULT_YEAR - 1);
+        set.add(DEFAULT_YEAR + 1);
+      }
+      return Array.from(set).filter(Boolean).sort((a, b) => a - b);
+    }
+
+    function normalizeFinanceRecords(list) {
+      return (Array.isArray(list) ? list : []).map(r => {
+        const info = parsePeriodInfo(
+          r.Periode,
+          r.Bulan !== undefined ? r.Bulan : 11,
+          r.Tahun !== undefined ? r.Tahun : DEFAULT_YEAR
+        );
+        return {
+          ...r,
+          Bulan: info.monthIdx,
+          Tahun: info.year,
+          Periode: info.Periode,
+          Pendapatan_Reguler: Number(r.Pendapatan_Reguler || 0),
+          Pendapatan_Rombongan: Number(r.Pendapatan_Rombongan || 0),
+          Total_Beban: Number(r.Total_Beban || 0),
+          MoM_Persen: Number(r.MoM_Persen || 0),
+          YoY_Persen: Number(r.YoY_Persen || 0),
+          Status_Closing: r.Status_Closing || "Proses",
+          Catatan_Analisa: r.Catatan_Analisa || "",
+          Rekomendasi: r.Rekomendasi || "",
+          Update_Terakhir: r.Update_Terakhir || "Terbaru"
+        };
+      });
+    }
+
+    function normalizeBudgetRecords(list) {
+      return (Array.isArray(list) ? list : []).map(b => {
+        const info = parsePeriodInfo(
+          b.Periode,
+          b.Bulan !== undefined ? b.Bulan : 11,
+          b.Tahun !== undefined ? b.Tahun : DEFAULT_YEAR
+        );
+        return {
+          ...b,
+          Bulan: info.monthIdx,
+          Tahun: info.year,
+          Periode: info.Periode,
+          Pagu_Awal: Number(b.Pagu_Awal || 0),
+          Realisasi_Terpakai: Number(b.Realisasi_Terpakai || 0)
+        };
+      });
+    }
+
+    function getLatestFinanceRowForBranch(branch) {
+      const matches = (state.financeData || []).filter(r => r.Cabang === branch);
+      if (!matches.length) return null;
+      return matches.sort((a, b) => (b.Tahun * 12 + b.Bulan) - (a.Tahun * 12 + a.Bulan))[0];
+    }
+
+    const DEMO_FINANCE_BASE_DEC = [
       { Periode: "Desember 2026", Cabang: "Bogor",    Pendapatan_Reguler: 92000000,  Pendapatan_Rombongan: 0,        Total_Beban: 88500000,  MoM_Persen: -18.5, YoY_Persen: -21.0, Status_Closing: "Selesai", Catatan_Analisa: "Pendapatan reguler turun dan belum ada segmen Rombongan.", Rekomendasi: "Evaluasi ROAS iklan dan disiplin akrual BPP listrik.", Update_Terakhir: "17/12/2026 09:00" },
       { Periode: "Desember 2026", Cabang: "Yogya",    Pendapatan_Reguler: 115000000, Pendapatan_Rombongan: 65000000, Total_Beban: 144684000, MoM_Persen: 12.4,  YoY_Persen: 15.2,  Status_Closing: "Selesai", Catatan_Analisa: "Ditopang kolaborasi Rombongan serta efisiensi beban sewa.", Rekomendasi: "Pertahankan efisiensi dan perkuat basis reguler.", Update_Terakhir: "17/12/2026 09:00" },
       { Periode: "Desember 2026", Cabang: "Lampung",  Pendapatan_Reguler: 74000000,  Pendapatan_Rombongan: 0,        Total_Beban: 91567600,  MoM_Persen: 4.1,   YoY_Persen: -6.5,  Status_Closing: "Proses",  Catatan_Analisa: "Program 2 Bulan stabil namun beban tetap masih tinggi.", Rekomendasi: "Review beban tetap dan dorong upselling durasi.", Update_Terakhir: "17/12/2026 09:00" },
@@ -1075,14 +1568,103 @@
       { Periode: "Desember 2026", Cabang: "Solo",     Pendapatan_Reguler: 122000000, Pendapatan_Rombongan: 88000000, Total_Beban: 111321000, MoM_Persen: 28.6,  YoY_Persen: 34.1,  Status_Closing: "Selesai", Catatan_Analisa: "Lonjakan Rombongan & reguler menghasilkan surplus 46,99%.", Rekomendasi: "Jadikan benchmark cabang lain & sisihkan cadangan.", Update_Terakhir: "17/12/2026 09:00" }
     ];
 
-    let DEMO_BUDGET = [];
-    CABANG_LIST.forEach((cbg, idx) => {
-      const f = 1 + ((idx % 3) * 0.12);
-      DEMO_BUDGET.push({ Cabang: cbg, Pos_Anggaran: "Operasional", Pagu_Awal: Math.round(45000000 * f), Realisasi_Terpakai: Math.round(28000000 * f) });
-      DEMO_BUDGET.push({ Cabang: cbg, Pos_Anggaran: "Member",      Pagu_Awal: Math.round(30000000 * f), Realisasi_Terpakai: Math.round(13500000 * f) });
-      DEMO_BUDGET.push({ Cabang: cbg, Pos_Anggaran: "Investasi",   Pagu_Awal: Math.round(20000000 * f), Realisasi_Terpakai: Math.round(17200000 * f) });
-      DEMO_BUDGET.push({ Cabang: cbg, Pos_Anggaran: "Marketing",   Pagu_Awal: Math.round(25000000 * f), Realisasi_Terpakai: Math.round(16500000 * f) });
-    });
+    function buildDemoFinanceAllMonths() {
+      const seasonFactors = [0.84, 0.87, 0.92, 0.95, 0.98, 1.06, 1.12, 1.04, 0.96, 0.93, 0.97, 1.00];
+      const expFactors    = [0.91, 0.92, 0.95, 0.96, 0.97, 1.01, 1.05, 1.02, 0.98, 0.96, 0.99, 1.00];
+      const rows = [];
+      for (let m = 0; m < 12; m++) {
+        DEMO_FINANCE_BASE_DEC.forEach((base, idx) => {
+          if (m === 11) {
+            rows.push({ ...base, Bulan: 11, Tahun: DEFAULT_YEAR, Periode: formatPeriodLabel(11, DEFAULT_YEAR) });
+          } else {
+            const branchWave = 1 + (Math.sin((m + 1) * 0.9 + idx * 0.7) * 0.06);
+            const reg = Math.round((base.Pendapatan_Reguler * seasonFactors[m] * branchWave) / 100000) * 100000;
+            const romBase = base.Pendapatan_Rombongan > 0 ? base.Pendapatan_Rombongan : ((m === 5 || m === 6) && idx % 2 === 0 ? 18000000 : 0);
+            const rom = Math.round((romBase * seasonFactors[m]) / 100000) * 100000;
+            const exp = Math.round((base.Total_Beban * expFactors[m] * (0.98 + (idx % 3) * 0.015)) / 100000) * 100000;
+            const mom = Number(((seasonFactors[m] - (m > 0 ? seasonFactors[m - 1] : 0.85)) * 100 + Math.sin(idx + m) * 3.5).toFixed(1));
+            const yoy = Number((base.YoY_Persen * 0.7 + Math.cos(idx + m) * 4.5).toFixed(1));
+            rows.push({
+              Periode: formatPeriodLabel(m, DEFAULT_YEAR),
+              Bulan: m,
+              Tahun: DEFAULT_YEAR,
+              Cabang: base.Cabang,
+              Pendapatan_Reguler: reg,
+              Pendapatan_Rombongan: rom,
+              Total_Beban: exp,
+              MoM_Persen: mom,
+              YoY_Persen: yoy,
+              Status_Closing: "Selesai",
+              Catatan_Analisa: `Realisasi ${MONTH_NAMES[m]} ${DEFAULT_YEAR} cabang ${base.Cabang}: ${base.Catatan_Analisa}`,
+              Rekomendasi: base.Rekomendasi,
+              Update_Terakhir: `05/${String(m + 1).padStart(2, "0")}/${DEFAULT_YEAR} 14:00`
+            });
+          }
+        });
+      }
+      return rows;
+    }
+
+    function buildDemoBudgetAllMonths() {
+      const usageFactors = [0.42, 0.56, 0.64, 0.49, 0.73, 0.84, 0.68, 0.53, 0.78, 0.62, 0.71, 1.00];
+      const paguFactors  = [0.95, 0.95, 1.00, 1.00, 1.00, 1.05, 1.10, 1.05, 1.00, 1.00, 1.00, 1.00];
+      const rows = [];
+      for (let m = 0; m < 12; m++) {
+        CABANG_LIST.forEach((cbg, idx) => {
+          const f = 1 + ((idx % 3) * 0.12);
+          const posDefaults = [
+            { pos: "Operasional", pagu: 45000000 * f, used: 28000000 * f },
+            { pos: "Member",      pagu: 30000000 * f, used: 13500000 * f },
+            { pos: "Investasi",   pagu: 20000000 * f, used: 17200000 * f },
+            { pos: "Marketing",   pagu: 25000000 * f, used: 16500000 * f }
+          ];
+          posDefaults.forEach((d, pIdx) => {
+            if (m === 11) {
+              rows.push({
+                Cabang: cbg, Pos_Anggaran: d.pos, Bulan: 11, Tahun: DEFAULT_YEAR, Periode: formatPeriodLabel(11, DEFAULT_YEAR),
+                Pagu_Awal: Math.round(d.pagu), Realisasi_Terpakai: Math.round(d.used)
+              });
+            } else {
+              const pagu = Math.round((d.pagu * paguFactors[m]) / 100000) * 100000;
+              const ratio = Math.min(0.95, Math.max(0.28, usageFactors[m] + (Math.sin(m + idx + pIdx) * 0.08)));
+              const used = Math.round((pagu * ratio) / 100000) * 100000;
+              rows.push({
+                Cabang: cbg, Pos_Anggaran: d.pos, Bulan: m, Tahun: DEFAULT_YEAR, Periode: formatPeriodLabel(m, DEFAULT_YEAR),
+                Pagu_Awal: pagu, Realisasi_Terpakai: used
+              });
+            }
+          });
+        });
+      }
+      return rows;
+    }
+
+    function loadDemoFinance() {
+      try {
+        const stored = JSON.parse(localStorage.getItem("kilc_finance_records_v1") || "null");
+        if (Array.isArray(stored) && stored.length) return normalizeFinanceRecords(stored);
+      } catch (e) {}
+      return buildDemoFinanceAllMonths();
+    }
+
+    function saveDemoFinance(list) {
+      try { localStorage.setItem("kilc_finance_records_v1", JSON.stringify(list)); } catch (e) {}
+    }
+
+    function loadDemoBudget() {
+      try {
+        const stored = JSON.parse(localStorage.getItem("kilc_budget_records_v1") || "null");
+        if (Array.isArray(stored) && stored.length) return normalizeBudgetRecords(stored);
+      } catch (e) {}
+      return buildDemoBudgetAllMonths();
+    }
+
+    function saveDemoBudget(list) {
+      try { localStorage.setItem("kilc_budget_records_v1", JSON.stringify(list)); } catch (e) {}
+    }
+
+    let DEMO_FINANCE = loadDemoFinance();
+    let DEMO_BUDGET = loadDemoBudget();
 
     let state = {
       user: null,
@@ -1094,7 +1676,20 @@
       financeData: [],
       budgetData: [],
       accounts: [],
-      auditLogs: []
+      auditLogs: [],
+      finPeriodMode: "bulanan",
+      finMonth: 11,
+      finQuarter: "Q4",
+      finSemester: "S2",
+      finYear: DEFAULT_YEAR,
+      finRecapTab: "bulanan",
+      bgtPeriodMode: "bulanan",
+      bgtMonth: 11,
+      bgtQuarter: "Q4",
+      bgtSemester: "S2",
+      bgtYear: DEFAULT_YEAR,
+      bgtRecapTab: "bulanan",
+      bgtEditMode: "single"
     };
 
     let charts = { finance: null, budgetBar: null, budgetDoughnut: null };
@@ -1130,6 +1725,9 @@
           if (Array.isArray(json.apps) && json.apps.length) state.apps = json.apps;
           if (Array.isArray(json.staffAvailability) && json.staffAvailability.length) {
             state.staffAvailability = normalizeStaffList(json.staffAvailability);
+          }
+          if (Array.isArray(json.complianceItems) && json.complianceItems.length) {
+            localStorage.setItem("kilc_compliance_items_v1", JSON.stringify(json.complianceItems));
           }
           updateMarqueeUI();
           if (state.user) renderStaffNotificationPanel();
@@ -1208,6 +1806,8 @@
           if (acc.statusAkun === "Pending") throw new Error("Akun masih PENDING. Menunggu persetujuan Admin.");
           if (acc.statusAkun !== "Aktif") throw new Error("Akses akun berstatus " + acc.statusAkun + ".");
 
+          DEMO_FINANCE = loadDemoFinance();
+          DEMO_BUDGET = loadDemoBudget();
           state.user = { nik: acc.nik, namaLengkap: acc.namaLengkap, divisi: acc.divisi, role: acc.roleFinal, cabang: acc.cabang, sessionKey: "demo-token" };
           state.financeData = acc.divisi === "Cabang" ? DEMO_FINANCE.filter(f => f.Cabang === acc.cabang) : DEMO_FINANCE;
           state.budgetData = acc.divisi === "Cabang" ? DEMO_BUDGET.filter(b => b.Cabang === acc.cabang) : DEMO_BUDGET;
@@ -1222,14 +1822,17 @@
           const json = await res.json();
           if (json.status !== "success") throw new Error(json.message || "Gagal masuk.");
           state.user = json.user;
-          state.financeData = json.financeData || [];
-          state.budgetData = json.budgetData || [];
+          state.financeData = normalizeFinanceRecords(json.financeData || []);
+          state.budgetData = normalizeBudgetRecords(json.budgetData || []);
           state.accounts = json.accounts || [];
           state.auditLogs = json.auditLogs || [];
           if (Array.isArray(json.apps) && json.apps.length) state.apps = json.apps;
           if (Array.isArray(json.broadcasts) && json.broadcasts.length) state.broadcasts = json.broadcasts;
           if (Array.isArray(json.staffAvailability) && json.staffAvailability.length) {
             state.staffAvailability = normalizeStaffList(json.staffAvailability);
+          }
+          if (Array.isArray(json.complianceItems) && json.complianceItems.length) {
+            localStorage.setItem("kilc_compliance_items_v1", JSON.stringify(json.complianceItems));
           }
           enterDashboard();
         }
@@ -1301,6 +1904,8 @@
       const isFinanceDiv = (u.divisi === "Keuangan");
       document.getElementById("btnEditFinance").classList.toggle("hidden", !isFinanceDiv);
       document.getElementById("btnEditBudget").classList.toggle("hidden", !isFinanceDiv);
+      const btnQuickAdd = document.getElementById("btnQuickAddBudgetMonth");
+      if (btnQuickAdd) btnQuickAdd.classList.toggle("hidden", !isFinanceDiv);
 
       const admTab = document.getElementById("mainTab-admin");
       const popoverManageBtn = document.getElementById("btnPopoverManageStaff");
@@ -1329,6 +1934,9 @@
       renderStaffNotificationPanel();
       startStaffClockTicker();
       populateBranchFilters();
+      syncFinancePeriodControls();
+      syncBudgetPeriodControls();
+      initTaxAndBepHub();
       renderFinanceView();
       renderBudgetView();
       switchMainTab("launcher");
@@ -1685,21 +2293,185 @@
       const branchOpts = CABANG_LIST.map(c => `<option value="${c}">${c}</option>`).join("");
       document.getElementById("edFinCabang").innerHTML = branchOpts;
       document.getElementById("edBgtCabang").innerHTML = branchOpts;
+
+      const monthOpts = MONTH_NAMES.map((m, i) => `<option value="${i}">${m}</option>`).join("");
+      const edFinMonth = document.getElementById("edFinMonth");
+      const edBgtMonth = document.getElementById("edBgtMonth");
+      if (edFinMonth) edFinMonth.innerHTML = monthOpts;
+      if (edBgtMonth) edBgtMonth.innerHTML = monthOpts;
+
+      const yearOpts = getAvailableYears(true).map(y => `<option value="${y}">${y}</option>`).join("");
+      const edFinYear = document.getElementById("edFinYear");
+      const edBgtYear = document.getElementById("edBgtYear");
+      if (edFinYear) edFinYear.innerHTML = yearOpts;
+      if (edBgtYear) edBgtYear.innerHTML = yearOpts;
     }
 
-    function openFinanceEditor() {
+    // ===================================================================
+    // KONTROL PERIODE & REKAP LAPORAN KEUANGAN (BULANAN / KUARTAL / SEMESTER / TAHUNAN)
+    // ===================================================================
+    function syncFinancePeriodControls() {
+      document.querySelectorAll(".fin-mode-btn").forEach(btn => {
+        const active = btn.id === `finMode-${state.finPeriodMode}`;
+        btn.className = active
+          ? "fin-mode-btn px-3 py-1.5 text-[11px] font-bold bg-white text-brand-700 rounded-lg shadow-2xs transition"
+          : "fin-mode-btn px-3 py-1.5 text-[11px] font-semibold text-slate-600 hover:text-brand-700 rounded-lg transition";
+      });
+
+      const periodEl = document.getElementById("finPeriodFilter");
+      const yearEl = document.getElementById("finYearFilter");
+      if (yearEl) {
+        const years = getAvailableYears(false);
+        if (!years.includes(Number(state.finYear))) years.push(Number(state.finYear));
+        years.sort((a, b) => a - b);
+        yearEl.innerHTML = years.map(y => `<option value="${y}">${y}</option>`).join("");
+        yearEl.value = String(state.finYear);
+      }
+      if (periodEl) {
+        if (state.finPeriodMode === "bulanan") {
+          periodEl.classList.remove("hidden");
+          periodEl.innerHTML = MONTH_NAMES.map((m, i) => `<option value="${i}">${m}</option>`).join("");
+          periodEl.value = String(state.finMonth);
+        } else if (state.finPeriodMode === "kuartal") {
+          periodEl.classList.remove("hidden");
+          periodEl.innerHTML = QUARTER_DEFS.map(q => `<option value="${q.key}">${q.label}</option>`).join("");
+          periodEl.value = state.finQuarter;
+        } else if (state.finPeriodMode === "semester") {
+          periodEl.classList.remove("hidden");
+          periodEl.innerHTML = SEMESTER_DEFS.map(s => `<option value="${s.key}">${s.label}</option>`).join("");
+          periodEl.value = state.finSemester;
+        } else {
+          periodEl.classList.add("hidden");
+          periodEl.innerHTML = `<option value="ALL">Jan–Des</option>`;
+        }
+      }
+    }
+
+    function setFinancePeriodMode(mode) {
+      state.finPeriodMode = mode;
+      state.finRecapTab = mode;
+      syncFinancePeriodControls();
+      renderFinanceView();
+    }
+
+    function onFinancePeriodValueChange() {
+      const val = document.getElementById("finPeriodFilter")?.value;
+      if (state.finPeriodMode === "bulanan") state.finMonth = Number(val);
+      else if (state.finPeriodMode === "kuartal") state.finQuarter = val;
+      else if (state.finPeriodMode === "semester") state.finSemester = val;
+      renderFinanceView();
+    }
+
+    function onFinanceYearChange() {
+      state.finYear = Number(document.getElementById("finYearFilter")?.value || DEFAULT_YEAR);
+      renderFinanceView();
+    }
+
+    function setFinanceRecapTab(tab) {
+      state.finRecapTab = tab;
+      document.querySelectorAll(".fin-recap-btn").forEach(btn => {
+        const active = btn.id === `finRecapTab-${tab}`;
+        btn.className = active
+          ? "fin-recap-btn px-2.5 py-1 text-[11px] font-bold bg-white text-brand-700 rounded-lg shadow-2xs transition"
+          : "fin-recap-btn px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:text-brand-700 rounded-lg transition";
+      });
+      renderFinanceRecapTable();
+    }
+
+    function jumpFinanceToPeriod(mode, val, year) {
+      state.finPeriodMode = mode;
+      state.finYear = Number(year || state.finYear);
+      if (mode === "bulanan") state.finMonth = Number(val);
+      else if (mode === "kuartal") state.finQuarter = val;
+      else if (mode === "semester") state.finSemester = val;
+      syncFinancePeriodControls();
+      renderFinanceView();
+    }
+
+    function getActiveFinancePeriodValue() {
+      if (state.finPeriodMode === "bulanan") return state.finMonth;
+      if (state.finPeriodMode === "kuartal") return state.finQuarter;
+      if (state.finPeriodMode === "semester") return state.finSemester;
+      return "ALL";
+    }
+
+    function aggregateFinanceByBranch(rows) {
+      const map = new Map();
+      rows.forEach(r => {
+        if (!map.has(r.Cabang)) {
+          map.set(r.Cabang, {
+            Cabang: r.Cabang,
+            Pendapatan_Reguler: 0,
+            Pendapatan_Rombongan: 0,
+            Total_Beban: 0,
+            momSum: 0,
+            yoySum: 0,
+            count: 0,
+            latestKey: -1,
+            Status_Closing: r.Status_Closing || "Proses",
+            Catatan_Analisa: r.Catatan_Analisa || "",
+            Rekomendasi: r.Rekomendasi || "",
+            Update_Terakhir: r.Update_Terakhir || "-"
+          });
+        }
+        const agg = map.get(r.Cabang);
+        agg.Pendapatan_Reguler += Number(r.Pendapatan_Reguler || 0);
+        agg.Pendapatan_Rombongan += Number(r.Pendapatan_Rombongan || 0);
+        agg.Total_Beban += Number(r.Total_Beban || 0);
+        agg.momSum += Number(r.MoM_Persen || 0);
+        agg.yoySum += Number(r.YoY_Persen || 0);
+        agg.count += 1;
+        const sortKey = (Number(r.Tahun || DEFAULT_YEAR) * 12) + Number(r.Bulan || 0);
+        if (sortKey >= agg.latestKey) {
+          agg.latestKey = sortKey;
+          agg.Status_Closing = r.Status_Closing || "Proses";
+          agg.Catatan_Analisa = r.Catatan_Analisa || "";
+          agg.Rekomendasi = r.Rekomendasi || "";
+          agg.Update_Terakhir = r.Update_Terakhir || "-";
+        }
+      });
+
+      return Array.from(map.values())
+        .map(a => ({
+          ...a,
+          MoM_Persen: a.count ? a.momSum / a.count : 0,
+          YoY_Persen: a.count ? a.yoySum / a.count : 0
+        }))
+        .sort((a, b) => {
+          const ia = CABANG_LIST.indexOf(a.Cabang);
+          const ib = CABANG_LIST.indexOf(b.Cabang);
+          return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+        });
+    }
+
+    function openFinanceEditor(monthOverride, yearOverride) {
       const sel = document.getElementById("finBranchFilter").value;
       if (sel !== "ALL") document.getElementById("edFinCabang").value = sel;
+      const m = monthOverride !== undefined
+        ? Number(monthOverride)
+        : (state.finPeriodMode === "bulanan" ? state.finMonth : getPeriodMonths(state.finPeriodMode, getActiveFinancePeriodValue()).slice(-1)[0]);
+      const y = yearOverride !== undefined ? Number(yearOverride) : state.finYear;
+      const edFinMonth = document.getElementById("edFinMonth");
+      const edFinYear = document.getElementById("edFinYear");
+      if (edFinMonth) edFinMonth.value = String(m);
+      if (edFinYear) {
+        if (!Array.from(edFinYear.options).some(o => Number(o.value) === y)) {
+          edFinYear.insertAdjacentHTML("beforeend", `<option value="${y}">${y}</option>`);
+        }
+        edFinYear.value = String(y);
+      }
       loadFinanceIntoEditor();
       document.getElementById("financeEditorModal").classList.remove("hidden");
     }
 
     function loadFinanceIntoEditor() {
       const cbg = document.getElementById("edFinCabang").value;
-      const row = state.financeData.find(r => r.Cabang === cbg) || {};
-      document.getElementById("edFinReg").value = row.Pendapatan_Reguler || 0;
-      document.getElementById("edFinRom").value = row.Pendapatan_Rombongan || 0;
-      document.getElementById("edFinBeban").value = row.Total_Beban || 0;
+      const m = Number(document.getElementById("edFinMonth")?.value ?? state.finMonth);
+      const y = Number(document.getElementById("edFinYear")?.value ?? state.finYear);
+      const row = state.financeData.find(r => r.Cabang === cbg && Number(r.Bulan) === m && Number(r.Tahun) === y) || {};
+      document.getElementById("edFinReg").value = formatThousandDot(row.Pendapatan_Reguler || 0);
+      document.getElementById("edFinRom").value = formatThousandDot(row.Pendapatan_Rombongan || 0);
+      document.getElementById("edFinBeban").value = formatThousandDot(row.Total_Beban || 0);
       document.getElementById("edFinMoM").value = row.MoM_Persen || 0;
       document.getElementById("edFinYoY").value = row.YoY_Persen || 0;
       document.getElementById("edFinClosing").value = row.Status_Closing || "Proses";
@@ -1709,12 +2481,16 @@
 
     async function saveFinanceRecord(e) {
       e.preventDefault();
+      const m = Number(document.getElementById("edFinMonth")?.value ?? state.finMonth);
+      const y = Number(document.getElementById("edFinYear")?.value ?? state.finYear);
       const record = {
-        Periode: document.getElementById("finPeriodFilter").value,
+        Periode: formatPeriodLabel(m, y),
+        Bulan: m,
+        Tahun: y,
         Cabang: document.getElementById("edFinCabang").value,
-        Pendapatan_Reguler: Number(document.getElementById("edFinReg").value),
-        Pendapatan_Rombongan: Number(document.getElementById("edFinRom").value),
-        Total_Beban: Number(document.getElementById("edFinBeban").value),
+        Pendapatan_Reguler: parseNominalInput(document.getElementById("edFinReg").value),
+        Pendapatan_Rombongan: parseNominalInput(document.getElementById("edFinRom").value),
+        Total_Beban: parseNominalInput(document.getElementById("edFinBeban").value),
         MoM_Persen: Number(document.getElementById("edFinMoM").value),
         YoY_Persen: Number(document.getElementById("edFinYoY").value),
         Status_Closing: document.getElementById("edFinClosing").value,
@@ -1723,24 +2499,62 @@
         Update_Terakhir: new Date().toLocaleString("id-ID")
       };
 
-      const idx = state.financeData.findIndex(r => r.Cabang === record.Cabang);
+      const idx = state.financeData.findIndex(r => r.Cabang === record.Cabang && Number(r.Bulan) === m && Number(r.Tahun) === y);
       if (idx > -1) state.financeData[idx] = record; else state.financeData.push(record);
 
-      if (!IS_DEMO_MODE) {
+      if (IS_DEMO_MODE) {
+        const dIdx = DEMO_FINANCE.findIndex(r => r.Cabang === record.Cabang && Number(r.Bulan) === m && Number(r.Tahun) === y);
+        if (dIdx > -1) DEMO_FINANCE[dIdx] = record; else DEMO_FINANCE.push(record);
+        saveDemoFinance(DEMO_FINANCE);
+      } else {
         await fetch(WEB_APP_URL, {
           method: "POST",
           body: JSON.stringify({ action: "upsertFinance", nik: state.user.nik, sessionKey: state.user.sessionKey, record })
         });
       }
+      state.finYear = y;
+      syncFinancePeriodControls();
       renderFinanceView();
       closeModal("financeEditorModal");
-      showToast(`Laporan Keuangan ${record.Cabang} berhasil disimpan.`, "success");
+      showToast(`Laporan Keuangan ${record.Cabang} (${record.Periode}) berhasil disimpan.`, "success");
     }
 
     function renderFinanceView() {
       const selected = document.getElementById("finBranchFilter").value;
-      const rows = selected === "ALL" ? state.financeData : state.financeData.filter(r => r.Cabang === selected);
-      if (!rows.length) return;
+      const activeVal = getActiveFinancePeriodValue();
+      const months = getPeriodMonths(state.finPeriodMode, activeVal);
+      const monthCount = months.length;
+      const periodLabel = getPeriodDisplayLabel(state.finPeriodMode, activeVal, state.finYear);
+
+      const badgeEl = document.getElementById("finActivePeriodBadge");
+      const countHintEl = document.getElementById("finMonthCountHint");
+      const bepFootEl = document.getElementById("finBepFootNote");
+      if (badgeEl) badgeEl.textContent = periodLabel;
+      if (countHintEl) countHintEl.textContent = `${monthCount} Bulan`;
+      if (bepFootEl) bepFootEl.textContent = `Ambang BEP cabang: ${fmtRp(100000000)} / bulan (${fmtRp(100000000 * monthCount)} untuk ${periodLabel}).`;
+
+      const yearRows = state.financeData.filter(r => Number(r.Tahun) === Number(state.finYear));
+      const periodRowsAllBranches = yearRows.filter(r => months.includes(Number(r.Bulan)));
+      const filteredRaw = selected === "ALL" ? periodRowsAllBranches : periodRowsAllBranches.filter(r => r.Cabang === selected);
+      const rows = aggregateFinanceByBranch(filteredRaw);
+
+      if (!rows.length) {
+        document.getElementById("finLastUpdated").textContent = "-";
+        document.getElementById("kpiRevenue").innerHTML = renderRpAligned(0, { widthClass: "w-44" });
+        document.getElementById("kpiRevSplit").textContent = `Reguler: Rp 0 | Rombongan: Rp 0`;
+        document.getElementById("kpiExpense").innerHTML = renderRpAligned(0, { widthClass: "w-44" });
+        document.getElementById("kpiExpRatio").textContent = `Rasio Beban: 0.0%`;
+        document.getElementById("kpiNet").innerHTML = renderRpAligned(0, { widthClass: "w-44" });
+        document.getElementById("kpiMargin").textContent = `Margin: 0.00%`;
+        document.getElementById("kpiBepBadge").textContent = "BELUM ADA DATA";
+        document.getElementById("kpiBepBadge").className = "mt-1.5 inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600";
+        document.getElementById("kpiTrends").textContent = "MoM: 0% • YoY: 0%";
+        document.getElementById("finAnalisaText").textContent = `Belum ada data laporan keuangan untuk periode ${periodLabel}.`;
+        document.getElementById("finRekomendasiText").textContent = "Silakan input data bulanan melalui tombol Input / Edit.";
+        if (charts.finance) { charts.finance.destroy(); charts.finance = null; }
+        renderFinanceRecapTable();
+        return;
+      }
 
       const reg = rows.reduce((s, r) => s + Number(r.Pendapatan_Reguler || 0), 0);
       const rom = rows.reduce((s, r) => s + Number(r.Pendapatan_Rombongan || 0), 0);
@@ -1753,48 +2567,60 @@
       const avgYoY = (rows.reduce((s, r) => s + Number(r.YoY_Persen || 0), 0) / rows.length).toFixed(1);
 
       document.getElementById("finLastUpdated").textContent = rows[0].Update_Terakhir || "Terbaru";
-      document.getElementById("kpiRevenue").textContent = fmtRp(rev);
+      document.getElementById("kpiRevenue").innerHTML = renderRpAligned(rev, { widthClass: "w-44" });
       document.getElementById("kpiRevSplit").textContent = `Reguler: ${fmtShort(reg)} | Rombongan: ${fmtShort(rom)}`;
-      document.getElementById("kpiExpense").textContent = fmtRp(exp);
+      document.getElementById("kpiExpense").innerHTML = renderRpAligned(exp, { widthClass: "w-44" });
       document.getElementById("kpiExpRatio").textContent = `Rasio Beban: ${expRatio}%`;
 
       const kpiNet = document.getElementById("kpiNet");
-      kpiNet.textContent = fmtRp(net);
+      kpiNet.innerHTML = renderRpAligned(net, { widthClass: "w-44", signed: true });
       kpiNet.className = `text-xl font-extrabold tabular-nums mt-1 ${net >= 0 ? "text-emerald-700" : "text-brand-600"}`;
       document.getElementById("kpiMargin").textContent = `Margin ${net >= 0 ? "Surplus" : "Defisit"}: ${margin}%`;
 
-      const bepTarget = selected === "ALL" ? 100000000 * rows.length : 100000000;
+      const bepTarget = 100000000 * monthCount * rows.length;
       const isBep = rev >= bepTarget;
       const bepEl = document.getElementById("kpiBepBadge");
       bepEl.textContent = isBep ? "DI ATAS BEP" : "DI BAWAH BEP";
       bepEl.className = `mt-1.5 inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isBep ? "bg-emerald-100 text-emerald-800" : "bg-brand-100 text-brand-700"}`;
       document.getElementById("kpiTrends").textContent = `MoM: ${avgMoM}% • YoY: ${avgYoY}%`;
 
-      document.getElementById("finAnalisaText").textContent = selected === "ALL"
-        ? `Konsolidasi ${rows.length} cabang mencatat pendapatan ${fmtRp(rev)} dengan laba bersih ${fmtRp(net)} (${margin}%).`
+      document.getElementById("finAnalisaText").textContent = (selected === "ALL" || monthCount > 1)
+        ? `${selected === "ALL" ? `Konsolidasi ${rows.length} cabang` : `Cabang ${selected}`} periode ${periodLabel} mencatat pendapatan ${fmtRp(rev)} dengan laba/rugi bersih ${fmtRp(net)} (${margin}%).`
         : rows[0].Catatan_Analisa;
-      document.getElementById("finRekomendasiText").textContent = selected === "ALL"
-        ? "Prioritaskan pendampingan cabang di bawah ambang BEP Rp100 juta serta percepat disiplin akrual & closing H+5."
+      document.getElementById("finRekomendasiText").textContent = (selected === "ALL" || monthCount > 1)
+        ? `Prioritaskan pendampingan cabang di bawah ambang BEP (${fmtShort(100000000 * monthCount)} / cabang) serta percepat disiplin akrual & closing H+5.`
         : rows[0].Rekomendasi;
 
       const mgmtWrap = document.getElementById("managementWidgets");
       if (state.user.divisi !== "Cabang") {
         mgmtWrap.classList.remove("hidden");
         const alerts = [];
-        state.financeData.forEach(r => {
+        const branchAggAll = aggregateFinanceByBranch(periodRowsAllBranches);
+        branchAggAll.forEach(r => {
           const totalRev = Number(r.Pendapatan_Reguler) + Number(r.Pendapatan_Rombongan);
-          if (totalRev < 100000000) alerts.push(`<strong>${r.Cabang}</strong>: Omzet (${fmtShort(totalRev)}) di bawah BEP Rp100 jt.`);
+          if (totalRev < 100000000 * monthCount) {
+            alerts.push(`<strong>${r.Cabang}</strong>: Omzet ${periodLabel} (${fmtShort(totalRev)}) di bawah BEP ${fmtShort(100000000 * monthCount)}.`);
+          }
         });
-        state.budgetData.forEach(b => {
+        const bgtPeriodRows = state.budgetData.filter(b => Number(b.Tahun) === Number(state.finYear) && months.includes(Number(b.Bulan)));
+        const bgtMap = new Map();
+        bgtPeriodRows.forEach(b => {
           if (state.user.divisi === "Komersil" && b.Pos_Anggaran !== "Marketing") return;
-          const remPct = ((b.Pagu_Awal - b.Realisasi_Terpakai) / b.Pagu_Awal) * 100;
+          const key = `${b.Cabang}__${b.Pos_Anggaran}`;
+          if (!bgtMap.has(key)) bgtMap.set(key, { Cabang: b.Cabang, Pos_Anggaran: b.Pos_Anggaran, Pagu: 0, Used: 0 });
+          const item = bgtMap.get(key);
+          item.Pagu += Number(b.Pagu_Awal || 0);
+          item.Used += Number(b.Realisasi_Terpakai || 0);
+        });
+        bgtMap.forEach(b => {
+          const remPct = b.Pagu > 0 ? ((b.Pagu - b.Used) / b.Pagu) * 100 : 100;
           if (remPct < 20) alerts.push(`<strong>${b.Cabang} (${b.Pos_Anggaran})</strong>: Sisa anggaran KRITIS (${remPct.toFixed(0)}%).`);
         });
         document.getElementById("earlyWarningList").innerHTML = alerts.slice(0, 4).map(a =>
           `<div class="px-3 py-1.5 rounded-lg bg-brand-100/70 border border-brand-200/70 text-brand-700">${a}</div>`
         ).join("") || `<p class="text-emerald-700">Seluruh cabang dalam kondisi aman.</p>`;
 
-        document.getElementById("closingTrackerGrid").innerHTML = state.financeData.map(r => {
+        document.getElementById("closingTrackerGrid").innerHTML = branchAggAll.map(r => {
           const dot = r.Status_Closing === "Selesai" ? "bg-emerald-500" : r.Status_Closing === "Proses" ? "bg-amber-400" : "bg-brand-600";
           return `<div class="px-2.5 py-1.5 rounded-lg bg-surface-muted/70 border border-brand-100 flex items-center justify-between">
             <span class="font-semibold text-slate-700 truncate">${r.Cabang}</span>
@@ -1806,69 +2632,467 @@
       }
 
       if (charts.finance) charts.finance.destroy();
+      const chartUseMonthly = selected !== "ALL" && monthCount > 1;
+      let chartLabels, chartRev, chartExp, chartNet;
+      if (chartUseMonthly) {
+        chartLabels = months.map(m => MONTH_SHORT[m]);
+        chartRev = months.map(m => {
+          const mr = filteredRaw.filter(r => Number(r.Bulan) === m);
+          return mr.reduce((s, r) => s + r.Pendapatan_Reguler + r.Pendapatan_Rombongan, 0);
+        });
+        chartExp = months.map(m => filteredRaw.filter(r => Number(r.Bulan) === m).reduce((s, r) => s + r.Total_Beban, 0));
+        chartNet = chartRev.map((rv, i) => rv - chartExp[i]);
+      } else {
+        chartLabels = rows.map(r => r.Cabang);
+        chartRev = rows.map(r => r.Pendapatan_Reguler + r.Pendapatan_Rombongan);
+        chartExp = rows.map(r => r.Total_Beban);
+        chartNet = rows.map(r => (r.Pendapatan_Reguler + r.Pendapatan_Rombongan) - r.Total_Beban);
+      }
+
       charts.finance = new Chart(document.getElementById("financeChart").getContext("2d"), {
         type: "bar",
         data: {
-          labels: rows.map(r => r.Cabang),
+          labels: chartLabels,
           datasets: [
-            { label: "Pendapatan", data: rows.map(r => Number(r.Pendapatan_Reguler) + Number(r.Pendapatan_Rombongan)), backgroundColor: "#881337", borderRadius: 6 },
-            { label: "Beban", data: rows.map(r => Number(r.Total_Beban)), backgroundColor: "#D19DA8", borderRadius: 6 },
-            { label: "Laba/Rugi", data: rows.map(r => (Number(r.Pendapatan_Reguler) + Number(r.Pendapatan_Rombongan)) - Number(r.Total_Beban)), backgroundColor: "#B86B7B", borderRadius: 6 }
+            { label: "Pendapatan", data: chartRev, backgroundColor: "#881337", borderRadius: 6 },
+            { label: "Beban", data: chartExp, backgroundColor: "#D19DA8", borderRadius: 6 },
+            { label: "Laba/Rugi", data: chartNet, backgroundColor: "#B86B7B", borderRadius: 6 }
           ]
         },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } } }
       });
+
+      document.querySelectorAll(".fin-recap-btn").forEach(btn => {
+        const active = btn.id === `finRecapTab-${state.finRecapTab}`;
+        btn.className = active
+          ? "fin-recap-btn px-2.5 py-1 text-[11px] font-bold bg-white text-brand-700 rounded-lg shadow-2xs transition"
+          : "fin-recap-btn px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:text-brand-700 rounded-lg transition";
+      });
+      renderFinanceRecapTable();
     }
 
-    function openBudgetEditor() {
+    function renderFinanceRecapTable() {
+      const tbody = document.getElementById("finRecapTbody");
+      const tfoot = document.getElementById("finRecapTfoot");
+      const subEl = document.getElementById("finRecapSubtitle");
+      if (!tbody || !tfoot) return;
+
+      const selected = document.getElementById("finBranchFilter")?.value || "ALL";
+      const isFinanceDiv = state.user?.divisi === "Keuangan";
+      const branchScopeRows = selected === "ALL"
+        ? state.financeData
+        : state.financeData.filter(r => r.Cabang === selected);
+      const activeBranchCount = selected === "ALL" ? CABANG_LIST.length : 1;
+      const year = Number(state.finYear);
+      const tab = state.finRecapTab;
+
+      if (subEl) {
+        const scopeTxt = selected === "ALL" ? "Konsolidasi 9 Cabang" : `Cabang ${selected}`;
+        subEl.textContent = `${scopeTxt} • Tahun ${year} • Rekap ${tab === "bulanan" ? "per bulan" : tab === "kuartal" ? "per kuartal" : tab === "semester" ? "per semester" : "tahunan"}.`;
+      }
+
+      let entries = [];
+      if (tab === "bulanan") {
+        entries = MONTH_NAMES.map((mn, i) => ({
+          key: i, year, mode: "bulanan", label: `${mn} ${year}`, monthCount: 1,
+          rows: branchScopeRows.filter(r => Number(r.Tahun) === year && Number(r.Bulan) === i),
+          isActive: state.finPeriodMode === "bulanan" && Number(state.finMonth) === i
+        }));
+      } else if (tab === "kuartal") {
+        entries = QUARTER_DEFS.map(q => ({
+          key: q.key, year, mode: "kuartal", label: `${q.label} ${year}`, monthCount: 3,
+          rows: branchScopeRows.filter(r => Number(r.Tahun) === year && q.months.includes(Number(r.Bulan))),
+          isActive: state.finPeriodMode === "kuartal" && state.finQuarter === q.key
+        }));
+      } else if (tab === "semester") {
+        entries = SEMESTER_DEFS.map(s => ({
+          key: s.key, year, mode: "semester", label: `${s.label} ${year}`, monthCount: 6,
+          rows: branchScopeRows.filter(r => Number(r.Tahun) === year && s.months.includes(Number(r.Bulan))),
+          isActive: state.finPeriodMode === "semester" && state.finSemester === s.key
+        }));
+      } else {
+        const years = getAvailableYears(false);
+        entries = years.map(y => ({
+          key: "ALL", year: y, mode: "tahunan", label: `Tahun ${y} (Jan–Des)`, monthCount: 12,
+          rows: branchScopeRows.filter(r => Number(r.Tahun) === y),
+          isActive: state.finPeriodMode === "tahunan" && Number(state.finYear) === y
+        }));
+      }
+
+      let sumRev = 0, sumExp = 0, sumNet = 0, totalMonthsAll = 0;
+      tbody.innerHTML = entries.map(en => {
+        const rev = en.rows.reduce((s, r) => s + r.Pendapatan_Reguler + r.Pendapatan_Rombongan, 0);
+        const exp = en.rows.reduce((s, r) => s + r.Total_Beban, 0);
+        const net = rev - exp;
+        const margin = rev > 0 ? ((net / rev) * 100).toFixed(1) : "0.0";
+        const uniqueBranches = new Set(en.rows.map(r => r.Cabang)).size || activeBranchCount;
+        const bepTarget = 100000000 * en.monthCount * uniqueBranches;
+        const hasData = en.rows.length > 0;
+        const isBep = rev >= bepTarget;
+
+        sumRev += rev; sumExp += exp; sumNet += net;
+        if (hasData) totalMonthsAll += en.monthCount;
+
+        const badgeHtml = !hasData
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500">KOSONG</span>`
+          : isBep
+            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">DI ATAS BEP</span>`
+            : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-100 text-brand-700">DI BAWAH BEP</span>`;
+
+        return `
+          <tr class="${en.isActive ? "bg-brand-50/80" : "hover:bg-surface-muted/50"} transition">
+            <td class="py-2.5 px-4 whitespace-nowrap font-bold text-slate-800">
+              ${en.isActive ? `<span class="inline-block w-1.5 h-1.5 rounded-full bg-brand-600 mr-1.5 align-middle"></span>` : ""}${escHtml(en.label)}
+            </td>
+            <td class="py-2.5 px-4 text-right whitespace-nowrap">${renderRpAligned(rev, { widthClass: "w-36" })}</td>
+            <td class="py-2.5 px-4 text-right whitespace-nowrap text-slate-600">${renderRpAligned(exp, { widthClass: "w-36" })}</td>
+            <td class="py-2.5 px-4 text-right whitespace-nowrap font-bold ${net >= 0 ? "text-emerald-700" : "text-brand-600"}">${renderRpAligned(net, { widthClass: "w-36", signed: true })}</td>
+            <td class="py-2.5 px-4 text-right whitespace-nowrap tabular-nums font-semibold ${net >= 0 ? "text-emerald-700" : "text-brand-600"}">${margin}%</td>
+            <td class="py-2.5 px-4 text-center whitespace-nowrap">${badgeHtml}</td>
+            <td class="py-2.5 px-4 text-right whitespace-nowrap no-print">
+              <div class="inline-flex items-center gap-1">
+                <button type="button" onclick="jumpFinanceToPeriod('${en.mode}', '${en.key}', ${en.year})" class="px-2 py-1 bg-surface-muted hover:bg-brand-100 text-slate-700 hover:text-brand-700 rounded-lg text-[10px] font-semibold transition">Lihat</button>
+                ${(isFinanceDiv && en.mode === "bulanan") ? `<button type="button" onclick="openFinanceEditor(${en.key}, ${en.year})" class="px-2 py-1 bg-brand-100 hover:bg-brand-600 text-brand-700 hover:text-white rounded-lg text-[10px] font-semibold transition">Edit</button>` : ""}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      const totMargin = sumRev > 0 ? ((sumNet / sumRev) * 100).toFixed(1) : "0.0";
+      const totBepTarget = 100000000 * Math.max(1, totalMonthsAll) * activeBranchCount;
+      const totBepOk = sumRev >= totBepTarget;
+      const totFinBadge = totalMonthsAll === 0
+        ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500">KOSONG</span>`
+        : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${totBepOk ? "bg-emerald-100 text-emerald-800" : "bg-brand-100 text-brand-700"}">${totBepOk ? "DI ATAS BEP" : "DI BAWAH BEP"}</span>`;
+      tfoot.innerHTML = `
+        <tr>
+          <td class="py-2.5 px-4 whitespace-nowrap text-xs">Total Keseluruhan (${tab === "tahunan" ? "Semua Tahun" : year})</td>
+          <td class="py-2.5 px-4 text-right whitespace-nowrap">${renderRpAligned(sumRev, { widthClass: "w-36" })}</td>
+          <td class="py-2.5 px-4 text-right whitespace-nowrap">${renderRpAligned(sumExp, { widthClass: "w-36" })}</td>
+          <td class="py-2.5 px-4 text-right whitespace-nowrap ${sumNet >= 0 ? "text-emerald-700" : "text-brand-600"}">${renderRpAligned(sumNet, { widthClass: "w-36", signed: true })}</td>
+          <td class="py-2.5 px-4 text-right whitespace-nowrap tabular-nums ${sumNet >= 0 ? "text-emerald-700" : "text-brand-600"}">${totMargin}%</td>
+          <td class="py-2.5 px-4 text-center whitespace-nowrap">${totFinBadge}</td>
+          <td class="py-2.5 px-4 no-print"></td>
+        </tr>`;
+    }
+
+    // ===================================================================
+    // KONTROL PERIODE, REKAP 12 BULAN & EDITOR ANGGARAN BULANAN
+    // ===================================================================
+    function syncBudgetPeriodControls() {
+      document.querySelectorAll(".bgt-mode-btn").forEach(btn => {
+        const active = btn.id === `bgtMode-${state.bgtPeriodMode}`;
+        btn.className = active
+          ? "bgt-mode-btn px-3 py-1.5 text-[11px] font-bold bg-white text-brand-700 rounded-lg shadow-2xs transition"
+          : "bgt-mode-btn px-3 py-1.5 text-[11px] font-semibold text-slate-600 hover:text-brand-700 rounded-lg transition";
+      });
+
+      const periodEl = document.getElementById("budgetPeriodFilter");
+      const yearEl = document.getElementById("budgetYearFilter");
+      if (yearEl) {
+        const years = getAvailableYears(false);
+        if (!years.includes(Number(state.bgtYear))) years.push(Number(state.bgtYear));
+        years.sort((a, b) => a - b);
+        yearEl.innerHTML = years.map(y => `<option value="${y}">${y}</option>`).join("");
+        yearEl.value = String(state.bgtYear);
+      }
+      if (periodEl) {
+        if (state.bgtPeriodMode === "bulanan") {
+          periodEl.classList.remove("hidden");
+          periodEl.innerHTML = MONTH_NAMES.map((m, i) => `<option value="${i}">${m}</option>`).join("");
+          periodEl.value = String(state.bgtMonth);
+        } else if (state.bgtPeriodMode === "kuartal") {
+          periodEl.classList.remove("hidden");
+          periodEl.innerHTML = QUARTER_DEFS.map(q => `<option value="${q.key}">${q.label}</option>`).join("");
+          periodEl.value = state.bgtQuarter;
+        } else if (state.bgtPeriodMode === "semester") {
+          periodEl.classList.remove("hidden");
+          periodEl.innerHTML = SEMESTER_DEFS.map(s => `<option value="${s.key}">${s.label}</option>`).join("");
+          periodEl.value = state.bgtSemester;
+        } else {
+          periodEl.classList.add("hidden");
+          periodEl.innerHTML = `<option value="ALL">Jan–Des</option>`;
+        }
+      }
+    }
+
+    function setBudgetPeriodMode(mode) {
+      state.bgtPeriodMode = mode;
+      state.bgtRecapTab = mode;
+      syncBudgetPeriodControls();
+      renderBudgetView();
+    }
+
+    function onBudgetPeriodValueChange() {
+      const val = document.getElementById("budgetPeriodFilter")?.value;
+      if (state.bgtPeriodMode === "bulanan") state.bgtMonth = Number(val);
+      else if (state.bgtPeriodMode === "kuartal") state.bgtQuarter = val;
+      else if (state.bgtPeriodMode === "semester") state.bgtSemester = val;
+      renderBudgetView();
+    }
+
+    function onBudgetYearChange() {
+      state.bgtYear = Number(document.getElementById("budgetYearFilter")?.value || DEFAULT_YEAR);
+      renderBudgetView();
+    }
+
+    function setBudgetRecapTab(tab) {
+      state.bgtRecapTab = tab;
+      document.querySelectorAll(".bgt-recap-btn").forEach(btn => {
+        const active = btn.id === `bgtRecapTab-${tab}`;
+        btn.className = active
+          ? "bgt-recap-btn px-2.5 py-1 text-[11px] font-bold bg-white text-brand-700 rounded-lg shadow-2xs transition"
+          : "bgt-recap-btn px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:text-brand-700 rounded-lg transition";
+      });
+      const selected = document.getElementById("budgetBranchFilter").value;
+      const posNames = state.user.divisi === "Komersil" ? ["Marketing"] : ALL_BUDGET_POS;
+      renderBudgetRecapTable(selected, posNames, state.bgtYear);
+    }
+
+    function jumpBudgetToPeriod(mode, val, year) {
+      state.bgtPeriodMode = mode;
+      state.bgtYear = Number(year || state.bgtYear);
+      if (mode === "bulanan") state.bgtMonth = Number(val);
+      else if (mode === "kuartal") state.bgtQuarter = val;
+      else if (mode === "semester") state.bgtSemester = val;
+      syncBudgetPeriodControls();
+      renderBudgetView();
+    }
+
+    function getActiveBudgetPeriodValue() {
+      if (state.bgtPeriodMode === "bulanan") return state.bgtMonth;
+      if (state.bgtPeriodMode === "kuartal") return state.bgtQuarter;
+      if (state.bgtPeriodMode === "semester") return state.bgtSemester;
+      return "ALL";
+    }
+
+    function setBudgetEditMode(mode) {
+      state.bgtEditMode = mode;
+      const isBatch = mode === "batch";
+      document.getElementById("bgtEditorSingleWrap").classList.toggle("hidden", isBatch);
+      document.getElementById("bgtEditorBatchWrap").classList.toggle("hidden", !isBatch);
+      const bSingle = document.getElementById("bgtEditMode-single");
+      const bBatch = document.getElementById("bgtEditMode-batch");
+      bSingle.className = !isBatch
+        ? "px-3 py-1 text-[11px] font-bold bg-white text-brand-700 rounded-lg shadow-2xs transition"
+        : "px-3 py-1 text-[11px] font-semibold text-slate-600 hover:text-brand-700 rounded-lg transition";
+      bBatch.className = isBatch
+        ? "px-3 py-1 text-[11px] font-bold bg-white text-brand-700 rounded-lg shadow-2xs transition"
+        : "px-3 py-1 text-[11px] font-semibold text-slate-600 hover:text-brand-700 rounded-lg transition";
+      loadBudgetIntoEditor();
+    }
+
+    function openBudgetEditor(monthOverride, modeOverride, posOverride, yearOverride) {
       const sel = document.getElementById("budgetBranchFilter").value;
       if (sel !== "ALL") document.getElementById("edBgtCabang").value = sel;
-      loadBudgetIntoEditor();
+      const m = monthOverride !== undefined
+        ? Number(monthOverride)
+        : (state.bgtPeriodMode === "bulanan" ? state.bgtMonth : getPeriodMonths(state.bgtPeriodMode, getActiveBudgetPeriodValue()).slice(-1)[0]);
+      const y = yearOverride !== undefined ? Number(yearOverride) : state.bgtYear;
+      const edBgtMonth = document.getElementById("edBgtMonth");
+      const edBgtYear = document.getElementById("edBgtYear");
+      if (edBgtMonth) edBgtMonth.value = String(m);
+      if (edBgtYear) {
+        if (!Array.from(edBgtYear.options).some(o => Number(o.value) === y)) {
+          edBgtYear.insertAdjacentHTML("beforeend", `<option value="${y}">${y}</option>`);
+        }
+        edBgtYear.value = String(y);
+      }
+
+      const posEl = document.getElementById("edBgtPos");
+      const isKomersil = state.user?.divisi === "Komersil";
+      if (posEl) {
+        const allowed = isKomersil ? ["Marketing"] : ALL_BUDGET_POS;
+        posEl.innerHTML = allowed.map(p => `<option value="${p}">${p}</option>`).join("");
+        if (posOverride && allowed.includes(posOverride)) posEl.value = posOverride;
+      }
+
+      setBudgetEditMode(modeOverride || state.bgtEditMode || "single");
       document.getElementById("budgetEditorModal").classList.remove("hidden");
+    }
+
+    function renderBudgetBatchInputs(cbg, m, y) {
+      const isKomersil = state.user?.divisi === "Komersil";
+      const posNames = isKomersil ? ["Marketing"] : ALL_BUDGET_POS;
+      const container = document.getElementById("bgtEditorBatchRows");
+      if (!container) return;
+      container.innerHTML = posNames.map(pos => {
+        const row = state.budgetData.find(b => b.Cabang === cbg && b.Pos_Anggaran === pos && Number(b.Bulan) === m && Number(b.Tahun) === y) || {};
+        return `
+          <div class="grid grid-cols-12 gap-2 items-center p-2 rounded-xl bg-white border border-brand-200/70">
+            <span class="col-span-4 font-bold text-slate-800 text-xs">${pos}</span>
+            <div class="col-span-4">
+              <input type="text" inputmode="numeric" data-pos="${pos}" data-field="pagu" value="${formatThousandDot(row.Pagu_Awal || 0)}" oninput="handleRupiahInput(this, updateBudgetEditorPreview)" class="bgt-batch-input rupiah-input w-full px-2.5 py-1.5 bg-surface-muted/40 border border-brand-200 rounded-lg outline-none focus:border-brand-500 tabular-nums text-right text-xs" />
+            </div>
+            <div class="col-span-4">
+              <input type="text" inputmode="numeric" data-pos="${pos}" data-field="used" value="${formatThousandDot(row.Realisasi_Terpakai || 0)}" oninput="handleRupiahInput(this, updateBudgetEditorPreview)" class="bgt-batch-input rupiah-input w-full px-2.5 py-1.5 bg-surface-muted/40 border border-brand-200 rounded-lg outline-none focus:border-brand-500 tabular-nums text-right text-xs" />
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
     function loadBudgetIntoEditor() {
       const cbg = document.getElementById("edBgtCabang").value;
-      const pos = document.getElementById("edBgtPos").value;
-      const row = state.budgetData.find(b => b.Cabang === cbg && b.Pos_Anggaran === pos) || {};
-      document.getElementById("edBgtPagu").value = row.Pagu_Awal || 0;
-      document.getElementById("edBgtUsed").value = row.Realisasi_Terpakai || 0;
+      const m = Number(document.getElementById("edBgtMonth")?.value ?? state.bgtMonth);
+      const y = Number(document.getElementById("edBgtYear")?.value ?? state.bgtYear);
+      if (state.bgtEditMode === "batch") {
+        renderBudgetBatchInputs(cbg, m, y);
+      } else {
+        const pos = document.getElementById("edBgtPos").value;
+        const row = state.budgetData.find(b => b.Cabang === cbg && b.Pos_Anggaran === pos && Number(b.Bulan) === m && Number(b.Tahun) === y) || {};
+        document.getElementById("edBgtPagu").value = formatThousandDot(row.Pagu_Awal || 0);
+        document.getElementById("edBgtUsed").value = formatThousandDot(row.Realisasi_Terpakai || 0);
+      }
+      updateBudgetEditorPreview();
+    }
+
+    function updateBudgetEditorPreview() {
+      let totPagu = 0, totUsed = 0;
+      if (state.bgtEditMode === "batch") {
+        document.querySelectorAll(".bgt-batch-input").forEach(inp => {
+          if (inp.dataset.field === "pagu") totPagu += parseNominalInput(inp.value);
+          else totUsed += parseNominalInput(inp.value);
+        });
+      } else {
+        totPagu = parseNominalInput(document.getElementById("edBgtPagu")?.value || "0");
+        totUsed = parseNominalInput(document.getElementById("edBgtUsed")?.value || "0");
+      }
+      const remain = totPagu - totUsed;
+      const remPct = totPagu > 0 ? (remain / totPagu) * 100 : 0;
+
+      const prevPagu = document.getElementById("bgtPrevPagu");
+      const prevUsed = document.getElementById("bgtPrevUsed");
+      const prevRemain = document.getElementById("bgtPrevRemain");
+      const prevBadge = document.getElementById("bgtPrevBadge");
+      if (prevPagu) prevPagu.innerHTML = renderRpAligned(totPagu, { widthClass: "w-32" });
+      if (prevUsed) prevUsed.innerHTML = renderRpAligned(totUsed, { widthClass: "w-32" });
+      if (prevRemain) {
+        prevRemain.innerHTML = renderRpAligned(remain, { widthClass: "w-32" });
+        prevRemain.className = `font-bold mt-0.5 tabular-nums ${remain >= 0 ? "text-emerald-700" : "text-brand-600"}`;
+      }
+      if (prevBadge) {
+        if (totPagu === 0) {
+          prevBadge.textContent = "KOSONG";
+          prevBadge.className = "px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-slate-100 text-slate-600";
+        } else if (remPct > 50) {
+          prevBadge.textContent = "AMAN";
+          prevBadge.className = "px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-emerald-100 text-emerald-800";
+        } else if (remPct >= 20) {
+          prevBadge.textContent = "WASPADA";
+          prevBadge.className = "px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-amber-100 text-amber-800";
+        } else {
+          prevBadge.textContent = "KRITIS";
+          prevBadge.className = "px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-brand-100 text-brand-700";
+        }
+      }
+    }
+
+    function copyBudgetFromPrevMonth() {
+      const cbg = document.getElementById("edBgtCabang").value;
+      const m = Number(document.getElementById("edBgtMonth")?.value ?? state.bgtMonth);
+      const y = Number(document.getElementById("edBgtYear")?.value ?? state.bgtYear);
+      const prevM = m === 0 ? 11 : m - 1;
+      const prevY = m === 0 ? y - 1 : y;
+      if (state.bgtEditMode === "batch") {
+        let copied = 0;
+        document.querySelectorAll('.bgt-batch-input[data-field="pagu"]').forEach(inp => {
+          const pos = inp.dataset.pos;
+          const prevRow = state.budgetData.find(b => b.Cabang === cbg && b.Pos_Anggaran === pos && Number(b.Bulan) === prevM && Number(b.Tahun) === prevY);
+          if (prevRow) {
+            inp.value = formatThousandDot(prevRow.Pagu_Awal || 0);
+            copied++;
+          }
+        });
+        updateBudgetEditorPreview();
+        showToast(copied ? `Pagu ${copied} pos disalin dari ${formatPeriodLabel(prevM, prevY)}.` : `Data pagu ${formatPeriodLabel(prevM, prevY)} tidak ditemukan.`, copied ? "success" : "info");
+      } else {
+        const pos = document.getElementById("edBgtPos").value;
+        const prevRow = state.budgetData.find(b => b.Cabang === cbg && b.Pos_Anggaran === pos && Number(b.Bulan) === prevM && Number(b.Tahun) === prevY);
+        if (prevRow) {
+          document.getElementById("edBgtPagu").value = formatThousandDot(prevRow.Pagu_Awal || 0);
+          updateBudgetEditorPreview();
+          showToast(`Pagu ${pos} disalin dari ${formatPeriodLabel(prevM, prevY)}.`, "success");
+        } else {
+          showToast(`Data pagu ${formatPeriodLabel(prevM, prevY)} tidak ditemukan.`, "info");
+        }
+      }
     }
 
     async function saveBudgetRecord(e) {
       e.preventDefault();
-      const record = {
-        Cabang: document.getElementById("edBgtCabang").value,
-        Pos_Anggaran: document.getElementById("edBgtPos").value,
-        Pagu_Awal: Number(document.getElementById("edBgtPagu").value),
-        Realisasi_Terpakai: Number(document.getElementById("edBgtUsed").value)
-      };
+      const cbg = document.getElementById("edBgtCabang").value;
+      const m = Number(document.getElementById("edBgtMonth")?.value ?? state.bgtMonth);
+      const y = Number(document.getElementById("edBgtYear")?.value ?? state.bgtYear);
+      const periode = formatPeriodLabel(m, y);
 
-      const idx = state.budgetData.findIndex(b => b.Cabang === record.Cabang && b.Pos_Anggaran === record.Pos_Anggaran);
-      if (idx > -1) state.budgetData[idx] = record; else state.budgetData.push(record);
-
-      if (!IS_DEMO_MODE) {
-        await fetch(WEB_APP_URL, {
-          method: "POST",
-          body: JSON.stringify({ action: "upsertBudget", nik: state.user.nik, sessionKey: state.user.sessionKey, record })
+      let recordsToSave = [];
+      if (state.bgtEditMode === "batch") {
+        const grouped = {};
+        document.querySelectorAll(".bgt-batch-input").forEach(inp => {
+          const pos = inp.dataset.pos;
+          if (!grouped[pos]) grouped[pos] = { Cabang: cbg, Pos_Anggaran: pos, Bulan: m, Tahun: y, Periode: periode, Pagu_Awal: 0, Realisasi_Terpakai: 0 };
+          if (inp.dataset.field === "pagu") grouped[pos].Pagu_Awal = parseNominalInput(inp.value);
+          else grouped[pos].Realisasi_Terpakai = parseNominalInput(inp.value);
         });
+        recordsToSave = Object.values(grouped);
+      } else {
+        recordsToSave = [{
+          Cabang: cbg,
+          Pos_Anggaran: document.getElementById("edBgtPos").value,
+          Bulan: m,
+          Tahun: y,
+          Periode: periode,
+          Pagu_Awal: parseNominalInput(document.getElementById("edBgtPagu").value),
+          Realisasi_Terpakai: parseNominalInput(document.getElementById("edBgtUsed").value)
+        }];
       }
+
+      recordsToSave.forEach(record => {
+        const idx = state.budgetData.findIndex(b => b.Cabang === record.Cabang && b.Pos_Anggaran === record.Pos_Anggaran && Number(b.Bulan) === m && Number(b.Tahun) === y);
+        if (idx > -1) state.budgetData[idx] = record; else state.budgetData.push(record);
+        if (IS_DEMO_MODE) {
+          const dIdx = DEMO_BUDGET.findIndex(b => b.Cabang === record.Cabang && b.Pos_Anggaran === record.Pos_Anggaran && Number(b.Bulan) === m && Number(b.Tahun) === y);
+          if (dIdx > -1) DEMO_BUDGET[dIdx] = record; else DEMO_BUDGET.push(record);
+        }
+      });
+
+      if (IS_DEMO_MODE) {
+        saveDemoBudget(DEMO_BUDGET);
+      } else {
+        for (const record of recordsToSave) {
+          await fetch(WEB_APP_URL, {
+            method: "POST",
+            body: JSON.stringify({ action: "upsertBudget", nik: state.user.nik, sessionKey: state.user.sessionKey, record })
+          });
+        }
+      }
+
+      state.bgtYear = y;
+      syncBudgetPeriodControls();
       renderBudgetView();
       closeModal("budgetEditorModal");
-      showToast(`Anggaran ${record.Pos_Anggaran} (${record.Cabang}) diperbarui.`, "success");
+      showToast(recordsToSave.length > 1 ? `Anggaran ${recordsToSave.length} pos (${cbg} • ${periode}) diperbarui.` : `Anggaran ${recordsToSave[0].Pos_Anggaran} (${cbg} • ${periode}) diperbarui.`, "success");
     }
 
     function renderBudgetView() {
       const selected = document.getElementById("budgetBranchFilter").value;
       const isKomersil = (state.user.divisi === "Komersil");
-      const posNames = isKomersil ? ["Marketing"] : ["Operasional", "Member", "Investasi", "Marketing"];
+      const posNames = isKomersil ? ["Marketing"] : ALL_BUDGET_POS;
+      const activeVal = getActiveBudgetPeriodValue();
+      const months = getPeriodMonths(state.bgtPeriodMode, activeVal);
+      const periodLabel = getPeriodDisplayLabel(state.bgtPeriodMode, activeVal, state.bgtYear);
+
+      const badgeEl = document.getElementById("bgtActivePeriodBadge");
+      if (badgeEl) badgeEl.textContent = periodLabel;
 
       document.getElementById("budgetSubtitle").textContent = isKomersil
-        ? "Akses Divisi Komersil: Menampilkan informasi anggaran Marketing."
-        : "Monitoring 4 pos anggaran: Operasional, Member, Investasi, dan Marketing.";
+        ? `Akses Divisi Komersil: Anggaran Marketing • Periode ${periodLabel}.`
+        : `Monitoring 4 pos anggaran (Operasional, Member, Investasi, Marketing) • ${periodLabel}.`;
 
       const rows = (selected === "ALL" ? state.budgetData : state.budgetData.filter(b => b.Cabang === selected))
-        .filter(b => posNames.includes(b.Pos_Anggaran));
+        .filter(b => Number(b.Tahun) === Number(state.bgtYear) && months.includes(Number(b.Bulan)) && posNames.includes(b.Pos_Anggaran));
 
       const grouped = posNames.map(pos => {
         const items = rows.filter(r => r.Pos_Anggaran === pos);
@@ -1883,14 +3107,15 @@
       const totUsed = grouped.reduce((s, g) => s + g.used, 0);
       const totRem = totPagu - totUsed;
 
-      document.getElementById("bgtTotalPagu").textContent = fmtRp(totPagu);
-      document.getElementById("bgtTotalUsed").textContent = fmtRp(totUsed);
-      document.getElementById("bgtUsedPct").textContent = `Serapan: ${totPagu ? ((totUsed/totPagu)*100).toFixed(1) : 0}%`;
-      document.getElementById("bgtTotalRemain").textContent = fmtRp(totRem);
-      document.getElementById("bgtRemainPct").textContent = `Sisa: ${totPagu ? ((totRem/totPagu)*100).toFixed(1) : 0}%`;
+      document.getElementById("bgtTotalPagu").innerHTML = renderRpAligned(totPagu, { widthClass: "w-44" });
+      document.getElementById("bgtTotalUsed").innerHTML = renderRpAligned(totUsed, { widthClass: "w-44" });
+      document.getElementById("bgtUsedPct").textContent = `Serapan: ${totPagu ? ((totUsed / totPagu) * 100).toFixed(1) : 0}%`;
+      document.getElementById("bgtTotalRemain").innerHTML = renderRpAligned(totRem, { widthClass: "w-44" });
+      document.getElementById("bgtRemainPct").textContent = `Sisa: ${totPagu ? ((totRem / totPagu) * 100).toFixed(1) : 0}%`;
 
       document.getElementById("budgetPosGrid").innerHTML = grouped.map(g => {
-        const status = g.remainPct > 50 ? { lbl: "AMAN", cls: "bg-emerald-100 text-emerald-800" }
+        const status = g.pagu === 0 ? { lbl: "KOSONG", cls: "bg-slate-100 text-slate-600" }
+                     : g.remainPct > 50 ? { lbl: "AMAN", cls: "bg-emerald-100 text-emerald-800" }
                      : g.remainPct >= 20 ? { lbl: "WASPADA", cls: "bg-amber-100 text-amber-800" }
                      : { lbl: "KRITIS", cls: "bg-brand-100 text-brand-700" };
         const usedPct = g.pagu > 0 ? Math.min(100, (g.used / g.pagu) * 100) : 0;
@@ -1902,13 +3127,19 @@
               <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${status.cls}">${status.lbl}</span>
             </div>
             <p class="text-[10px] text-slate-500 uppercase font-semibold">Sisa Tersedia</p>
-            <p class="text-lg font-extrabold text-slate-800 tabular-nums">${fmtRp(g.remain)}</p>
+            <div class="text-lg font-extrabold text-slate-800 tabular-nums">${renderRpAligned(g.remain, { widthClass: "w-40" })}</div>
             <div class="w-full h-1.5 bg-brand-100 rounded-full overflow-hidden my-2.5">
               <div class="h-full bg-gradient-to-r from-brand-500 to-brand-700 rounded-full transition-all duration-500" style="width:${usedPct}%"></div>
             </div>
-            <div class="flex justify-between text-[11px] text-slate-500 tabular-nums">
-              <span>Pagu: ${fmtShort(g.pagu)}</span>
-              <span>Pakai: ${fmtShort(g.used)}</span>
+            <div class="space-y-1 text-[11px] text-slate-500">
+              <div class="flex items-center justify-between gap-2">
+                <span>Pagu</span>
+                <span class="font-semibold text-slate-700">${renderRpAligned(g.pagu, { widthClass: "w-32" })}</span>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <span>Pakai</span>
+                <span class="font-semibold text-slate-700">${renderRpAligned(g.used, { widthClass: "w-32" })}</span>
+              </div>
             </div>
           </div>
         `;
@@ -1937,6 +3168,177 @@
         },
         options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom" } } }
       });
+
+      renderBudgetMonthlyStrip(selected, posNames, state.bgtYear, months);
+      document.querySelectorAll(".bgt-recap-btn").forEach(btn => {
+        const active = btn.id === `bgtRecapTab-${state.bgtRecapTab}`;
+        btn.className = active
+          ? "bgt-recap-btn px-2.5 py-1 text-[11px] font-bold bg-white text-brand-700 rounded-lg shadow-2xs transition"
+          : "bgt-recap-btn px-2.5 py-1 text-[11px] font-semibold text-slate-600 hover:text-brand-700 rounded-lg transition";
+      });
+      renderBudgetRecapTable(selected, posNames, state.bgtYear);
+    }
+
+    function renderBudgetMonthlyStrip(selected, posNames, year, activeMonths) {
+      const stripEl = document.getElementById("budgetMonthlyStrip");
+      const summaryPill = document.getElementById("bgtYearlySummaryPill");
+      if (!stripEl) return;
+
+      const isFinanceDiv = state.user?.divisi === "Keuangan";
+      const scoped = (selected === "ALL" ? state.budgetData : state.budgetData.filter(b => b.Cabang === selected))
+        .filter(b => Number(b.Tahun) === Number(year) && posNames.includes(b.Pos_Anggaran));
+
+      let yrPagu = 0, yrUsed = 0;
+      stripEl.innerHTML = MONTH_NAMES.map((mn, mIdx) => {
+        const mRows = scoped.filter(b => Number(b.Bulan) === mIdx);
+        const pagu = mRows.reduce((s, r) => s + Number(r.Pagu_Awal || 0), 0);
+        const used = mRows.reduce((s, r) => s + Number(r.Realisasi_Terpakai || 0), 0);
+        const rem = pagu - used;
+        const usedPct = pagu > 0 ? Math.min(100, (used / pagu) * 100) : 0;
+        const remPct = pagu > 0 ? (rem / pagu) * 100 : 0;
+        yrPagu += pagu; yrUsed += used;
+
+        const isSelected = activeMonths.includes(mIdx);
+        const statusDot = pagu === 0 ? "bg-slate-300" : remPct > 50 ? "bg-emerald-500" : remPct >= 20 ? "bg-amber-400" : "bg-brand-600";
+        const barColor = pagu === 0 ? "bg-slate-200" : remPct > 50 ? "bg-emerald-500" : remPct >= 20 ? "bg-amber-400" : "bg-brand-600";
+
+        return `
+          <div onclick="jumpBudgetToPeriod('bulanan', ${mIdx}, ${year})" class="group cursor-pointer rounded-xl p-3 border transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm ${isSelected ? "bg-brand-50/90 border-brand-500 ring-1 ring-brand-400/50 shadow-2xs" : "bg-white border-brand-200/70 hover:border-brand-300"}">
+            <div class="flex items-center justify-between gap-1 mb-1.5">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="w-2 h-2 rounded-full ${statusDot} shrink-0"></span>
+                <span class="font-display font-bold text-xs ${isSelected ? "text-brand-700" : "text-slate-800"} truncate">${MONTH_SHORT[mIdx]}</span>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <span class="text-[10px] font-bold tabular-nums text-slate-500">${pagu ? usedPct.toFixed(0) : 0}%</span>
+                ${isFinanceDiv ? `<button type="button" onclick="event.stopPropagation(); openBudgetEditor(${mIdx}, 'batch', undefined, ${year})" title="Edit anggaran ${mn} ${year}" class="p-1 rounded-md text-brand-400 hover:text-white hover:bg-brand-600 transition no-print">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                </button>` : ""}
+              </div>
+            </div>
+            <div class="w-full h-1.5 bg-brand-100/80 rounded-full overflow-hidden mb-2">
+              <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width:${usedPct}%"></div>
+            </div>
+            <div class="space-y-0.5 text-[10px] tabular-nums">
+              <div class="flex items-center justify-between text-slate-500"><span>Pagu</span><span class="font-semibold text-slate-700">${fmtShort(pagu)}</span></div>
+              <div class="flex items-center justify-between text-slate-500"><span>Pakai</span><span class="font-semibold text-brand-700">${fmtShort(used)}</span></div>
+              <div class="flex items-center justify-between text-slate-500 pt-0.5 border-t border-brand-100/80"><span>Sisa</span><span class="font-bold ${rem >= 0 ? "text-emerald-700" : "text-brand-600"}">${fmtShort(rem)}</span></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      if (summaryPill) {
+        const yrPct = yrPagu > 0 ? ((yrUsed / yrPagu) * 100).toFixed(1) : "0.0";
+        summaryPill.textContent = `Tahun ${year} • Serapan ${yrPct}% • Sisa ${fmtShort(yrPagu - yrUsed)}`;
+      }
+    }
+
+    function renderBudgetRecapTable(selected, posNames, year) {
+      const tbody = document.getElementById("bgtRecapTbody");
+      const tfoot = document.getElementById("bgtRecapTfoot");
+      const subEl = document.getElementById("bgtRecapSubtitle");
+      if (!tbody || !tfoot) return;
+
+      const isFinanceDiv = state.user?.divisi === "Keuangan";
+      const tab = state.bgtRecapTab;
+      const scopedAllYears = (selected === "ALL" ? state.budgetData : state.budgetData.filter(b => b.Cabang === selected))
+        .filter(b => posNames.includes(b.Pos_Anggaran));
+
+      if (subEl) {
+        const scopeTxt = selected === "ALL" ? "Konsolidasi 9 Cabang" : `Cabang ${selected}`;
+        subEl.textContent = `${scopeTxt} • Tahun ${year} • Rekap ${tab === "bulanan" ? "per bulan" : tab === "kuartal" ? "per kuartal" : tab === "semester" ? "per semester" : "tahunan"}.`;
+      }
+
+      let entries = [];
+      if (tab === "bulanan") {
+        entries = MONTH_NAMES.map((mn, i) => ({
+          key: i, year, mode: "bulanan", label: `${mn} ${year}`,
+          rows: scopedAllYears.filter(b => Number(b.Tahun) === Number(year) && Number(b.Bulan) === i),
+          isActive: state.bgtPeriodMode === "bulanan" && Number(state.bgtMonth) === i
+        }));
+      } else if (tab === "kuartal") {
+        entries = QUARTER_DEFS.map(q => ({
+          key: q.key, year, mode: "kuartal", label: `${q.label} ${year}`,
+          rows: scopedAllYears.filter(b => Number(b.Tahun) === Number(year) && q.months.includes(Number(b.Bulan))),
+          isActive: state.bgtPeriodMode === "kuartal" && state.bgtQuarter === q.key
+        }));
+      } else if (tab === "semester") {
+        entries = SEMESTER_DEFS.map(s => ({
+          key: s.key, year, mode: "semester", label: `${s.label} ${year}`,
+          rows: scopedAllYears.filter(b => Number(b.Tahun) === Number(year) && s.months.includes(Number(b.Bulan))),
+          isActive: state.bgtPeriodMode === "semester" && state.bgtSemester === s.key
+        }));
+      } else {
+        const years = getAvailableYears(false);
+        entries = years.map(y => ({
+          key: "ALL", year: y, mode: "tahunan", label: `Tahun ${y} (Jan–Des)`,
+          rows: scopedAllYears.filter(b => Number(b.Tahun) === y),
+          isActive: state.bgtPeriodMode === "tahunan" && Number(state.bgtYear) === y
+        }));
+      }
+
+      let sumPagu = 0, sumUsed = 0;
+      tbody.innerHTML = entries.map(en => {
+        const pagu = en.rows.reduce((s, b) => s + Number(b.Pagu_Awal || 0), 0);
+        const used = en.rows.reduce((s, b) => s + Number(b.Realisasi_Terpakai || 0), 0);
+        const rem = pagu - used;
+        const usedPct = pagu > 0 ? Math.min(100, (used / pagu) * 100) : 0;
+        const remPct = pagu > 0 ? (rem / pagu) * 100 : 0;
+        sumPagu += pagu; sumUsed += used;
+
+        const status = pagu === 0 ? { lbl: "KOSONG", cls: "bg-slate-100 text-slate-500", bar: "bg-slate-200" }
+                     : remPct > 50 ? { lbl: "AMAN", cls: "bg-emerald-100 text-emerald-800", bar: "bg-emerald-500" }
+                     : remPct >= 20 ? { lbl: "WASPADA", cls: "bg-amber-100 text-amber-800", bar: "bg-amber-400" }
+                     : { lbl: "KRITIS", cls: "bg-brand-100 text-brand-700", bar: "bg-brand-600" };
+
+        return `
+          <tr class="${en.isActive ? "bg-brand-50/80" : "hover:bg-surface-muted/50"} transition">
+            <td class="py-2.5 px-4 whitespace-nowrap font-bold text-slate-800">
+              ${en.isActive ? `<span class="inline-block w-1.5 h-1.5 rounded-full bg-brand-600 mr-1.5 align-middle"></span>` : ""}${escHtml(en.label)}
+            </td>
+            <td class="py-2.5 px-4 text-right whitespace-nowrap">${renderRpAligned(pagu, { widthClass: "w-36" })}</td>
+            <td class="py-2.5 px-4 text-right whitespace-nowrap text-brand-700">${renderRpAligned(used, { widthClass: "w-36" })}</td>
+            <td class="py-2.5 px-4 text-right whitespace-nowrap font-bold ${rem >= 0 ? "text-emerald-700" : "text-brand-600"}">${renderRpAligned(rem, { widthClass: "w-36" })}</td>
+            <td class="py-2.5 px-4 whitespace-nowrap">
+              <div class="flex items-center gap-2">
+                <div class="w-16 h-1.5 bg-brand-100 rounded-full overflow-hidden">
+                  <div class="h-full ${status.bar} rounded-full" style="width:${usedPct}%"></div>
+                </div>
+                <span class="text-[11px] font-semibold tabular-nums text-slate-600">${pagu ? usedPct.toFixed(1) : "0.0"}%</span>
+              </div>
+            </td>
+            <td class="py-2.5 px-4 text-center whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${status.cls}">${status.lbl}</span>
+            </td>
+            <td class="py-2.5 px-4 text-right whitespace-nowrap no-print">
+              <div class="inline-flex items-center gap-1">
+                <button type="button" onclick="jumpBudgetToPeriod('${en.mode}', '${en.key}', ${en.year})" class="px-2 py-1 bg-surface-muted hover:bg-brand-100 text-slate-700 hover:text-brand-700 rounded-lg text-[10px] font-semibold transition">Lihat</button>
+                ${(isFinanceDiv && en.mode === "bulanan") ? `<button type="button" onclick="openBudgetEditor(${en.key}, 'batch', undefined, ${en.year})" class="px-2 py-1 bg-brand-100 hover:bg-brand-600 text-brand-700 hover:text-white rounded-lg text-[10px] font-semibold transition">Edit</button>` : ""}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      const totRem = sumPagu - sumUsed;
+      const totPct = sumPagu > 0 ? ((sumUsed / sumPagu) * 100).toFixed(1) : "0.0";
+      const totRemPct = sumPagu > 0 ? (totRem / sumPagu) * 100 : 0;
+      const totBadge = sumPagu === 0 ? { lbl: "KOSONG", cls: "bg-slate-100 text-slate-500" }
+                     : totRemPct > 50 ? { lbl: "AMAN", cls: "bg-emerald-100 text-emerald-800" }
+                     : totRemPct >= 20 ? { lbl: "WASPADA", cls: "bg-amber-100 text-amber-800" }
+                     : { lbl: "KRITIS", cls: "bg-brand-100 text-brand-700" };
+      tfoot.innerHTML = `
+        <tr>
+          <td class="py-2.5 px-4 whitespace-nowrap text-xs">Total Keseluruhan (${tab === "tahunan" ? "Semua Tahun" : year})</td>
+          <td class="py-2.5 px-4 text-right whitespace-nowrap">${renderRpAligned(sumPagu, { widthClass: "w-36" })}</td>
+          <td class="py-2.5 px-4 text-right whitespace-nowrap text-brand-700">${renderRpAligned(sumUsed, { widthClass: "w-36" })}</td>
+          <td class="py-2.5 px-4 text-right whitespace-nowrap ${totRem >= 0 ? "text-emerald-700" : "text-brand-600"}">${renderRpAligned(totRem, { widthClass: "w-36" })}</td>
+          <td class="py-2.5 px-4 whitespace-nowrap tabular-nums text-xs">${totPct}%</td>
+          <td class="py-2.5 px-4 text-center whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${totBadge.cls}">${totBadge.lbl}</span></td>
+          <td class="py-2.5 px-4 no-print"></td>
+        </tr>
+      `;
     }
 
     function switchAdminSubTab(sub) {
@@ -2510,6 +3912,492 @@
       if (Math.abs(v) >= 1e9) return "Rp " + (v / 1e9).toFixed(2) + " M";
       if (Math.abs(v) >= 1e6) return "Rp " + (v / 1e6).toFixed(1) + " jt";
       return fmtRp(v);
+    }
+
+    function parseNominalInput(val) {
+      const digits = String(val ?? "").replace(/[^\d]/g, "");
+      return digits ? Number(digits) : 0;
+    }
+
+    function formatThousandDot(numOrStr) {
+      const digits = String(numOrStr ?? "").replace(/[^\d]/g, "");
+      if (!digits) return "";
+      return Number(digits).toLocaleString("id-ID");
+    }
+
+    function handleRupiahInput(el, callback) {
+      const raw = el.value;
+      const caret = el.selectionStart || 0;
+      const digitsBefore = raw.slice(0, caret).replace(/[^\d]/g, "").length;
+      const formatted = formatThousandDot(raw);
+      el.value = formatted;
+      if (document.activeElement === el && typeof el.setSelectionRange === "function") {
+        let pos = 0, seen = 0;
+        while (pos < formatted.length && seen < digitsBefore) {
+          if (/\d/.test(formatted[pos])) seen++;
+          pos++;
+        }
+        el.setSelectionRange(pos, pos);
+      }
+      if (typeof callback === "function") callback();
+    }
+
+    function renderRpAligned(n, opts = {}) {
+      const widthClass = opts.widthClass || "w-36";
+      const val = Math.round(Number(n || 0));
+      const absFormatted = Math.abs(val).toLocaleString("id-ID");
+      let numStr = absFormatted;
+      if (opts.forceMinus && val > 0) numStr = "-" + absFormatted;
+      else if (val < 0) numStr = "-" + absFormatted;
+      else if (opts.signed && val > 0) numStr = "+" + absFormatted;
+      return `<span class="inline-flex items-baseline justify-between gap-1.5 ${widthClass} max-w-full tabular-nums shrink-0"><span class="shrink-0">Rp </span><span class="text-right flex-1">${numStr}</span></span>`;
+    }
+
+    // ===================================================================
+    // FITUR KALKULASI DATA & CONTROLLER KALENDER KEPATUHAN CABANG
+    // ===================================================================
+    const DEFAULT_COMPLIANCE_ITEMS = [
+      { id: "dl-accrual",  day: 2,  title: "Cut-off Akrual Bulanan & Setor SIM-BAER", desc: "Maksimal H+1 hari kerja untuk seluruh cabang." },
+      { id: "dl-closing",  day: 5,  title: "Finalisasi Closing Laporan Keuangan (H+5)", desc: "Validasi jurnal Accurate Online & rekonsiliasi cabang." },
+      { id: "dl-pphsetor", day: 10, title: "Penyetoran PPh Pasal 21, PPh 23 & PPh 4(2) Sewa", desc: "Pembuatan kode billing & penyetoran pajak pemotongan." },
+      { id: "dl-pph25",    day: 15, title: "Penyetoran Angsuran PPh Pasal 25", desc: "Pembayaran angsuran pajak penghasilan badan bulanan." },
+      { id: "dl-spt",      day: 20, title: "Pelaporan SPT Masa PPh Unifikasi & PPh 21", desc: "Pelaporan bukti potong & SPT masa melalui DJP/Coretax." },
+      { id: "dl-eom",      day: 31, title: "Rekonsiliasi Bank, Kas Kecil & PPN Akhir Bulan", desc: "Opname kas kecil cabang & verifikasi klaim kelebihan bayar." }
+    ];
+
+    function getComplianceItems() {
+      try {
+        const stored = JSON.parse(localStorage.getItem("kilc_compliance_items_v1") || "null");
+        if (Array.isArray(stored) && stored.length) {
+          return stored
+            .map((it, idx) => ({
+              id: it.id || ("dl-" + (idx + 1)),
+              day: Math.min(31, Math.max(1, Number(it.day || 1))),
+              title: String(it.title || "").trim(),
+              desc: String(it.desc || "").trim()
+            }))
+            .filter(it => it.title)
+            .sort((a, b) => a.day - b.day);
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_COMPLIANCE_ITEMS));
+    }
+
+    function saveComplianceItemsList(list) {
+      const sorted = [...list].sort((a, b) => a.day - b.day);
+      localStorage.setItem("kilc_compliance_items_v1", JSON.stringify(sorted));
+      if (!IS_DEMO_MODE && state.user) {
+        fetch(WEB_APP_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "saveComplianceItems",
+            nik: state.user.nik,
+            sessionKey: state.user.sessionKey,
+            complianceItems: sorted
+          })
+        }).catch(() => {});
+      }
+      return sorted;
+    }
+
+    function initTaxAndBepHub() {
+      const divisi = state.user?.divisi || "";
+      const isKomersilOrBot = (divisi === "Komersil" || divisi === "BOT");
+      const isKeuangan = (divisi === "Keuangan");
+
+      const tabBtn = document.getElementById("mainTab-tax");
+      const titleEl = document.getElementById("taxViewTitle");
+      const subEl = document.getElementById("taxViewSubtitle");
+      const controlsEl = document.getElementById("taxChecklistControls");
+      const deadlineCard = document.getElementById("taxDeadlineCard");
+      const ctrlCard = document.getElementById("taxControllerCard");
+      const toolsCol = document.getElementById("taxToolsColumn");
+      const calcCard = document.getElementById("taxCalcCard");
+      const bepCard = document.getElementById("bepSimCard");
+
+      if (tabBtn) tabBtn.textContent = "Kalkulasi Data";
+
+      if (isKomersilOrBot) {
+        if (titleEl) titleEl.textContent = "Kalkulasi Data";
+        if (subEl) subEl.textContent = "Kalkulasi omzet cabang, BEP, serta kalkulasi pajak PPh dan PPN secara cepat.";
+        if (controlsEl) controlsEl.classList.add("hidden");
+        if (deadlineCard) deadlineCard.classList.add("hidden");
+        if (ctrlCard) ctrlCard.classList.add("hidden");
+        if (toolsCol) toolsCol.className = "lg:col-span-12 grid grid-cols-1 lg:grid-cols-2 gap-4 items-start";
+        if (bepCard) {
+          bepCard.classList.remove("lg:order-2");
+          bepCard.classList.add("lg:order-1");
+        }
+        if (calcCard) {
+          calcCard.classList.remove("lg:order-1");
+          calcCard.classList.add("lg:order-2");
+        }
+      } else if (isKeuangan) {
+        if (titleEl) titleEl.textContent = "Kalkulasi Data & Kontrol Cabang";
+        if (subEl) subEl.textContent = "Kelola & kontrol kalender kepatuhan seluruh cabang serta gunakan kalkulasi pajak dan kalkulasi omzet.";
+        if (controlsEl) controlsEl.classList.add("hidden");
+        if (deadlineCard) deadlineCard.classList.add("hidden");
+        if (ctrlCard) ctrlCard.classList.remove("hidden");
+        if (toolsCol) toolsCol.className = "lg:col-span-5 space-y-4";
+        if (bepCard) bepCard.classList.remove("lg:order-1", "lg:order-2");
+        if (calcCard) calcCard.classList.remove("lg:order-1", "lg:order-2");
+      } else {
+        if (titleEl) titleEl.textContent = "Kalkulasi Data & Kepatuhan Cabang";
+        if (subEl) subEl.textContent = "Checklist kepatuhan & closing bulanan sesuai ketentuan Keuangan, kalkulasi pajak, dan kalkulasi omzet.";
+        if (controlsEl) controlsEl.classList.remove("hidden");
+        if (deadlineCard) deadlineCard.classList.remove("hidden");
+        if (ctrlCard) ctrlCard.classList.add("hidden");
+        if (toolsCol) toolsCol.className = "lg:col-span-5 space-y-4";
+        if (bepCard) bepCard.classList.remove("lg:order-1", "lg:order-2");
+        if (calcCard) calcCard.classList.remove("lg:order-1", "lg:order-2");
+      }
+
+      const isSingleBranch = divisi === "Cabang" && state.user?.cabang !== "Semua Cabang";
+      const taxBranchEl = document.getElementById("taxBranchSelect");
+      if (taxBranchEl) {
+        taxBranchEl.innerHTML = isSingleBranch
+          ? `<option value="${escHtml(state.user.cabang)}">${escHtml(state.user.cabang)}</option>`
+          : CABANG_LIST.map(c => `<option value="${c}">${c}</option>`).join("");
+        taxBranchEl.disabled = isSingleBranch;
+      }
+
+      const ctrlBranchEl = document.getElementById("ctrlBranchInspect");
+      if (ctrlBranchEl) {
+        ctrlBranchEl.innerHTML = CABANG_LIST.map(c => `<option value="${c}">${c}</option>`).join("");
+      }
+
+      const bepBranchEl = document.getElementById("bepSimBranch");
+      if (bepBranchEl) {
+        const visibleBranches = Array.from(new Set(state.financeData.map(f => f.Cabang)));
+        bepBranchEl.innerHTML = `<option value="">Pilih Cabang...</option>` +
+          visibleBranches.map(c => `<option value="${escHtml(c)}">${escHtml(c)}</option>`).join("");
+        if (visibleBranches.length) {
+          bepBranchEl.value = visibleBranches[0];
+          loadBranchToBepSim();
+        } else {
+          calculateBepSim();
+        }
+      }
+
+      if (isKeuangan) renderControllerDashboard();
+      else if (!isKomersilOrBot) renderTaxChecklist();
+      calculateTaxPreview();
+    }
+
+    function getTaxChecklistStorageKey(branchOverride) {
+      const now = new Date();
+      const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+      const branch = branchOverride || document.getElementById("taxBranchSelect")?.value || CABANG_LIST[0];
+      return `kilc_tax_chk_${ym}_${branch}`;
+    }
+
+    function buildChecklistBadges(item, checked, now = new Date()) {
+      const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+      const todayDay = now.getDate();
+      const targetDay = Math.min(item.day, daysInMonth);
+      const diff = targetDay - todayDay;
+      if (checked) return { text: "Sudah Beres", cls: "bg-emerald-50 text-emerald-700 border-emerald-200" };
+      if (diff === 0) return { text: "Jatuh Tempo Hari Ini", cls: "bg-brand-600 text-white border-brand-600" };
+      if (diff > 0 && diff <= 3) return { text: `H-${diff} (Segera)`, cls: "bg-amber-50 text-amber-800 border-amber-200" };
+      if (diff > 3) return { text: `Tgl ${targetDay} (H-${diff})`, cls: "bg-surface-muted text-slate-600 border-brand-200/70" };
+      return { text: `Tgl ${targetDay} (Lewat ${Math.abs(diff)} hr)`, cls: "bg-brand-50 text-brand-700 border-brand-200" };
+    }
+
+    function renderTaxChecklist() {
+      const now = new Date();
+      const monthName = now.toLocaleDateString("id-ID", { month: "long", year: "numeric" });
+      const branch = document.getElementById("taxBranchSelect")?.value || CABANG_LIST[0];
+      const monthLabelEl = document.getElementById("taxMonthLabel");
+      if (monthLabelEl) monthLabelEl.textContent = `Periode ${monthName} • Cabang ${branch}`;
+
+      const items = getComplianceItems();
+      const saved = JSON.parse(localStorage.getItem(getTaxChecklistStorageKey(branch)) || "{}");
+
+      let doneCount = 0;
+      const container = document.getElementById("taxChecklistContainer");
+      if (!container) return;
+
+      container.innerHTML = items.map(item => {
+        const checked = !!saved[item.id];
+        if (checked) doneCount++;
+        const badge = buildChecklistBadges(item, checked, now);
+
+        return `
+          <label class="flex items-start justify-between gap-3 p-3 rounded-xl border ${checked ? "bg-emerald-50/40 border-emerald-200/70" : "bg-white border-brand-200/70 hover:border-brand-300"} cursor-pointer transition">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <input type="checkbox" onchange="toggleTaxChecklistItem('${escHtml(item.id)}', this.checked)" ${checked ? "checked" : ""} class="mt-0.5 accent-brand-600 shrink-0" />
+              <div class="min-w-0">
+                <div class="text-xs font-bold ${checked ? "line-through text-slate-400" : "text-slate-800"}">${escHtml(item.title)}</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">${escHtml(item.desc)}</div>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold shrink-0 tabular-nums ${badge.cls}">${badge.text}</span>
+          </label>
+        `;
+      }).join("") || `<p class="text-xs text-slate-500 text-center py-4">Belum ada jadwal kepatuhan yang diatur Keuangan.</p>`;
+
+      const pct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
+      const badgeEl = document.getElementById("taxProgressBadge");
+      const barEl = document.getElementById("taxProgressBar");
+      if (badgeEl) badgeEl.textContent = `${doneCount}/${items.length} Beres (${pct}%)`;
+      if (barEl) barEl.style.width = `${pct}%`;
+    }
+
+    function toggleTaxChecklistItem(itemId, checked, branchOverride) {
+      const key = getTaxChecklistStorageKey(branchOverride);
+      const saved = JSON.parse(localStorage.getItem(key) || "{}");
+      saved[itemId] = checked;
+      localStorage.setItem(key, JSON.stringify(saved));
+      if (branchOverride) renderControllerDashboard();
+      else renderTaxChecklist();
+    }
+
+    function resetTaxChecklistMonth() {
+      localStorage.removeItem(getTaxChecklistStorageKey());
+      renderTaxChecklist();
+      showToast("Checklist kepatuhan bulan ini direset.", "info");
+    }
+
+    // === CONTROLLER KEPATUHAN CABANG (KHUSUS USER KEUANGAN) ===
+    function renderControllerDashboard() {
+      const items = getComplianceItems();
+      const listEl = document.getElementById("ctrlComplianceList");
+      if (listEl) {
+        listEl.innerHTML = items.map(it => `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-brand-200/70 text-xs">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="px-2 py-0.5 rounded-lg bg-brand-100 text-brand-700 font-bold text-[10px] tabular-nums shrink-0">Tgl ${it.day}</span>
+              <div class="min-w-0">
+                <div class="font-bold text-slate-800 truncate">${escHtml(it.title)}</div>
+                <div class="text-[10px] text-slate-500 truncate">${escHtml(it.desc)}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="editComplianceItem('${escHtml(it.id)}')" class="px-2 py-1 bg-surface-muted hover:bg-brand-200/60 text-slate-700 rounded-lg text-[10px] font-semibold">Edit</button>
+              <button type="button" onclick="deleteComplianceItem('${escHtml(it.id)}')" class="px-2 py-1 bg-brand-100 hover:bg-brand-200 text-brand-700 rounded-lg text-[10px] font-semibold">Hapus</button>
+            </div>
+          </div>
+        `).join("") || `<p class="text-xs text-slate-500">Belum ada item jadwal. Tambahkan melalui form di atas.</p>`;
+      }
+
+      const now = new Date();
+      const monthName = now.toLocaleDateString("id-ID", { month: "long", year: "numeric" });
+      const subEl = document.getElementById("ctrlMonthSub");
+      if (subEl) subEl.textContent = `Periode ${monthName} • Klik cabang untuk memeriksa atau menyesuaikan status kepatuhan cabang.`;
+
+      const selectedBranch = document.getElementById("ctrlBranchInspect")?.value || CABANG_LIST[0];
+      const gridEl = document.getElementById("ctrlBranchGrid");
+      if (gridEl) {
+        gridEl.innerHTML = CABANG_LIST.map(cbg => {
+          const saved = JSON.parse(localStorage.getItem(getTaxChecklistStorageKey(cbg)) || "{}");
+          const done = items.filter(it => !!saved[it.id]).length;
+          const pct = items.length ? Math.round((done / items.length) * 100) : 0;
+          const active = (cbg === selectedBranch);
+          return `
+            <button type="button" onclick="selectControllerBranch('${escHtml(cbg)}')" class="text-left p-2.5 rounded-xl border transition ${active ? "bg-brand-50 border-brand-500 shadow-2xs" : "bg-white border-brand-200/70 hover:border-brand-300"}">
+              <div class="flex items-center justify-between gap-1 text-[11px]">
+                <span class="font-bold text-slate-800 truncate">${escHtml(cbg)}</span>
+                <span class="font-bold tabular-nums ${pct === 100 ? "text-emerald-700" : "text-brand-700"}">${done}/${items.length}</span>
+              </div>
+              <div class="w-full h-1.5 bg-brand-100 rounded-full overflow-hidden mt-1.5">
+                <div class="h-full ${pct === 100 ? "bg-emerald-500" : "bg-brand-600"} rounded-full transition-all" style="width:${pct}%"></div>
+              </div>
+            </button>
+          `;
+        }).join("");
+      }
+
+      renderControllerBranchDetail();
+    }
+
+    function selectControllerBranch(cbg) {
+      const sel = document.getElementById("ctrlBranchInspect");
+      if (sel) sel.value = cbg;
+      renderControllerDashboard();
+    }
+
+    function renderControllerBranchDetail() {
+      const now = new Date();
+      const cbg = document.getElementById("ctrlBranchInspect")?.value || CABANG_LIST[0];
+      const items = getComplianceItems();
+      const saved = JSON.parse(localStorage.getItem(getTaxChecklistStorageKey(cbg)) || "{}");
+      const detailEl = document.getElementById("ctrlBranchDetailList");
+      if (!detailEl) return;
+
+      detailEl.innerHTML = `
+        <div class="flex items-center justify-between text-[11px] font-bold text-slate-700 pb-1">
+          <span>Checklist Cabang ${escHtml(cbg)}</span>
+          <button type="button" onclick="resetControllerBranch('${escHtml(cbg)}')" class="text-brand-700 hover:underline font-semibold">Reset Cabang Ini</button>
+        </div>
+      ` + items.map(item => {
+        const checked = !!saved[item.id];
+        const badge = buildChecklistBadges(item, checked, now);
+        return `
+          <label class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${checked ? "bg-emerald-50/40 border-emerald-200/70" : "bg-white border-brand-200/70"} cursor-pointer text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <input type="checkbox" onchange="toggleTaxChecklistItem('${escHtml(item.id)}', this.checked, '${escHtml(cbg)}')" ${checked ? "checked" : ""} class="accent-brand-600 shrink-0" />
+              <span class="truncate ${checked ? "line-through text-slate-400" : "font-semibold text-slate-800"}">${escHtml(item.title)}</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full border text-[10px] font-bold shrink-0 tabular-nums ${badge.cls}">${badge.text}</span>
+          </label>
+        `;
+      }).join("");
+    }
+
+    function resetControllerBranch(cbg) {
+      localStorage.removeItem(getTaxChecklistStorageKey(cbg));
+      renderControllerDashboard();
+      showToast(`Checklist kepatuhan Cabang ${cbg} direset.`, "info");
+    }
+
+    function saveComplianceItem(e) {
+      e.preventDefault();
+      const id = document.getElementById("editCompId").value || ("dl-" + Date.now());
+      const day = Math.min(31, Math.max(1, Number(document.getElementById("compDayInput").value || 1)));
+      const title = document.getElementById("compTitleInput").value.trim();
+      const desc = document.getElementById("compDescInput").value.trim();
+
+      const items = getComplianceItems();
+      const idx = items.findIndex(x => x.id === id);
+      const record = { id, day, title, desc };
+      if (idx > -1) items[idx] = record;
+      else items.push(record);
+
+      saveComplianceItemsList(items);
+      resetComplianceForm();
+      renderControllerDashboard();
+      showToast(`Jadwal "${title}" disimpan & diterapkan ke seluruh cabang.`, "success");
+    }
+
+    function editComplianceItem(id) {
+      const it = getComplianceItems().find(x => x.id === id);
+      if (!it) return;
+      document.getElementById("editCompId").value = it.id;
+      document.getElementById("compDayInput").value = it.day;
+      document.getElementById("compTitleInput").value = it.title;
+      document.getElementById("compDescInput").value = it.desc;
+      document.getElementById("ctrlFormTitle").textContent = "Edit Jadwal: " + it.title;
+    }
+
+    function deleteComplianceItem(id) {
+      if (!confirm("Hapus jadwal kepatuhan ini dari seluruh cabang?")) return;
+      const items = getComplianceItems().filter(x => x.id !== id);
+      saveComplianceItemsList(items);
+      renderControllerDashboard();
+      showToast("Jadwal kepatuhan dihapus & diperbarui untuk cabang.", "info");
+    }
+
+    function resetComplianceDefaults() {
+      saveComplianceItemsList(DEFAULT_COMPLIANCE_ITEMS);
+      resetComplianceForm();
+      renderControllerDashboard();
+      showToast("Jadwal kepatuhan dikembalikan ke pengaturan awal.", "info");
+    }
+
+    function resetComplianceForm() {
+      document.getElementById("complianceItemForm")?.reset();
+      document.getElementById("editCompId").value = "";
+      document.getElementById("ctrlFormTitle").textContent = "Pengaturan Kalender Kepatuhan & Closing Cabang";
+    }
+
+    function getTaxRates(type) {
+      if (type === "pph23")      return { ppnRate: 0,    pphRate: 0.02, pphLabel: "Potongan PPh 23 (2%)", name: "PPh Pasal 23 (2%)" };
+      if (type === "pph4_2")     return { ppnRate: 0,    pphRate: 0.10, pphLabel: "Potongan PPh 4(2) (10%)", name: "PPh Final Pasal 4(2) (10%)" };
+      if (type === "ppn11")      return { ppnRate: 0.11, pphRate: 0,    pphLabel: "Potongan PPh (0%)", name: "PPN (11%)" };
+      if (type === "ppn_pph23")  return { ppnRate: 0.11, pphRate: 0.02, pphLabel: "Potongan PPh 23 (2%)", name: "PPN (11%) + PPh 23 (2%)" };
+      return { ppnRate: 0.11, pphRate: 0.10, pphLabel: "Potongan PPh 4(2) (10%)", name: "PPN (11%) + PPh 4(2) (10%)" };
+    }
+
+    function calculateTaxPreview() {
+      const amount = parseNominalInput(document.getElementById("taxAmountInput")?.value || "0");
+      const type = document.getElementById("taxTypeSelect")?.value || "pph23";
+      const mode = document.getElementById("taxModeSelect")?.value || "dpp";
+      const { ppnRate, pphRate, pphLabel, name } = getTaxRates(type);
+
+      const dpp = mode === "grossup"
+        ? (amount / (1 + ppnRate - pphRate))
+        : amount;
+      const ppn = dpp * ppnRate;
+      const pph = dpp * pphRate;
+      const net = dpp + ppn - pph;
+
+      document.getElementById("taxOutDpp").innerHTML = renderRpAligned(dpp, { widthClass: "w-36 sm:w-40" });
+      document.getElementById("taxOutPpn").innerHTML = renderRpAligned(ppn, { widthClass: "w-36 sm:w-40" });
+      document.getElementById("taxOutPphLabel").textContent = pphLabel;
+      document.getElementById("taxOutPph").innerHTML = renderRpAligned(pph, { widthClass: "w-36 sm:w-40", forceMinus: pph > 0 });
+      document.getElementById("taxOutNet").innerHTML = renderRpAligned(net, { widthClass: "w-36 sm:w-40" });
+
+      const explainEl = document.getElementById("taxExplainBox");
+      if (explainEl) {
+        if (amount <= 0) {
+          explainEl.innerHTML = `<strong class="text-slate-700">Penjelasan:</strong> Masukkan nominal transaksi untuk melihat rincian DPP, pajak, dan nilai transfer bersih.`;
+        } else if (mode === "grossup") {
+          explainEl.innerHTML = `<strong class="text-slate-700">Penjelasan:</strong> Agar penerima memperoleh dana bersih tepat <strong>${fmtRp(amount)}</strong> untuk <strong>${name}</strong>, DPP dihitung sebesar <strong>${fmtRp(dpp)}</strong>${ppn > 0 ? `, ditambah PPN ${fmtRp(ppn)}` : ""}${pph > 0 ? `, lalu dipotong PPh ${fmtRp(pph)}` : ""} sehingga transfer bersihnya pas <strong>${fmtRp(net)}</strong>.`;
+        } else {
+          explainEl.innerHTML = `<strong class="text-slate-700">Penjelasan:</strong> Dari DPP <strong>${fmtRp(dpp)}</strong>${ppn > 0 ? ` ditambah PPN 11% (${fmtRp(ppn)})` : ""}${pph > 0 ? ` dikurangi potongan ${name} (${fmtRp(pph)})` : ""}, maka total dana bersih yang wajib dibayarkan/ditransfer adalah <strong>${fmtRp(net)}</strong>.`;
+        }
+      }
+    }
+
+    function copyTaxSummary() {
+      const typeSelect = document.getElementById("taxTypeSelect");
+      const typeLabel = typeSelect.options[typeSelect.selectedIndex]?.text || "";
+      const summary = [
+        `Kalkulasi Pajak (${typeLabel})`,
+        `DPP: ${document.getElementById("taxOutDpp").textContent.trim()}`,
+        `PPN (11%): ${document.getElementById("taxOutPpn").textContent.trim()}`,
+        `${document.getElementById("taxOutPphLabel").textContent}: ${document.getElementById("taxOutPph").textContent.trim()}`,
+        `Total Transfer Bersih: ${document.getElementById("taxOutNet").textContent.trim()}`
+      ].join("\n");
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(summary).then(() => showToast("Ringkasan kalkulasi pajak disalin.", "success"))
+          .catch(() => showToast("Gagal menyalin ringkasan.", "error"));
+      }
+    }
+
+    function loadBranchToBepSim() {
+      const branch = document.getElementById("bepSimBranch")?.value;
+      if (!branch) return;
+      const row = getLatestFinanceRowForBranch(branch);
+      if (!row) return;
+      document.getElementById("bepSimRev").value = formatThousandDot(Number(row.Pendapatan_Reguler || 0) + Number(row.Pendapatan_Rombongan || 0));
+      document.getElementById("bepSimExp").value = formatThousandDot(Number(row.Total_Beban || 0));
+      calculateBepSim();
+    }
+
+    function calculateBepSim() {
+      const rev = parseNominalInput(document.getElementById("bepSimRev")?.value || "0");
+      const exp = parseNominalInput(document.getElementById("bepSimExp")?.value || "0");
+      const marginPct = Math.min(80, Math.max(0, Number(document.getElementById("bepSimMargin")?.value || 0)));
+
+      const net = rev - exp;
+      const gap100 = rev - 100000000;
+      const targetOmzet = exp / (1 - marginPct / 100);
+      const addNeeded = Math.max(0, targetOmzet - rev);
+
+      const netEl = document.getElementById("bepOutNet");
+      netEl.innerHTML = renderRpAligned(net, { widthClass: "w-36 sm:w-40", signed: true });
+      netEl.className = net >= 0 ? "text-emerald-700" : "text-brand-600";
+
+      const gapEl = document.getElementById("bepOutGap100");
+      gapEl.innerHTML = renderRpAligned(gap100, { widthClass: "w-36 sm:w-40", signed: true });
+      gapEl.className = gap100 >= 0 ? "text-emerald-700" : "text-brand-600";
+
+      document.getElementById("bepOutTarget").innerHTML = renderRpAligned(targetOmzet, { widthClass: "w-36 sm:w-40" });
+
+      const explainEl = document.getElementById("bepExplainBox");
+      if (explainEl) {
+        const netDesc = net >= 0
+          ? `mencetak <strong class="text-emerald-700">surplus ${fmtRp(net)}</strong>`
+          : `mengalami <strong class="text-brand-600">defisit ${fmtRp(Math.abs(net))}</strong>`;
+        const bepDesc = gap100 >= 0
+          ? `sudah melampaui ambang BEP Rp 100.000.000 sebesar ${fmtRp(gap100)}`
+          : `masih kurang ${fmtRp(Math.abs(gap100))} untuk menembus ambang BEP Rp 100.000.000`;
+        const targetDesc = addNeeded > 0
+          ? `Agar meraih margin ${marginPct}%, dibutuhkan tambahan omzet minimal <strong>${fmtRp(addNeeded)}</strong>.`
+          : `Target margin ${marginPct}% sudah terlampaui pada level omzet saat ini.`;
+        explainEl.innerHTML = `<strong class="text-slate-700">Penjelasan:</strong> Dengan omzet <strong>${fmtRp(rev)}</strong> dan beban <strong>${fmtRp(exp)}</strong>, cabang ${netDesc} dan ${bepDesc}. ${targetDesc}`;
+      }
     }
   </script>
 </body>
