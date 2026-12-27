@@ -774,7 +774,13 @@
                 </div>
               </div>
             </div>
-            <p id="finBepFootNote" class="text-[10px] text-slate-400 mt-2.5">Ambang BEP cabang: Rp 100.000.000 / bulan.</p>
+            <div class="flex items-center justify-between gap-2 mt-2.5 flex-wrap">
+              <p id="finBepFootNote" class="text-[10px] text-slate-400">Ambang BEP cabang: Rp 100.000.000 / bulan.</p>
+              <button type="button" id="btnEditBranchBep" onclick="openBranchBepModal()" class="hidden no-print inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-[10px] font-bold transition active:scale-95" title="Atur target BEP masing-masing cabang">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                <span>Atur BEP Cabang</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -1030,21 +1036,34 @@
               <span id="rabRoleHint" class="text-[11px] font-semibold text-slate-500 bg-surface-muted px-2.5 py-1 rounded-lg"></span>
             </div>
 
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs">
+            <div class="w-full overflow-x-auto lg:overflow-x-visible">
+              <table class="w-full table-fixed text-left border-collapse text-[11px]">
+                <colgroup>
+                  <col style="width:3%" />
+                  <col style="width:7%" />
+                  <col style="width:20%" />
+                  <col style="width:4%" />
+                  <col style="width:10%" />
+                  <col style="width:11%" />
+                  <col style="width:9%" />
+                  <col style="width:10%" />
+                  <col style="width:12%" />
+                  <col style="width:8%" />
+                  <col style="width:6%" />
+                </colgroup>
                 <thead>
-                  <tr class="bg-brand-100/35 border-b border-brand-200/60 text-[10px] font-bold uppercase text-slate-500">
-                    <th class="py-2.5 px-3 text-center whitespace-nowrap">No.</th>
-                    <th class="py-2.5 px-3 whitespace-nowrap">Kategori</th>
-                    <th class="py-2.5 px-3 min-w-[180px]">Deskripsi</th>
-                    <th class="py-2.5 px-3 text-center whitespace-nowrap">Qty</th>
-                    <th class="py-2.5 px-3 text-right whitespace-nowrap">Harga Satuan</th>
-                    <th class="py-2.5 px-3 text-right whitespace-nowrap">Total (Auto)</th>
-                    <th class="py-2.5 px-3 whitespace-nowrap">PIC</th>
-                    <th class="py-2.5 px-3 whitespace-nowrap">Vendor</th>
-                    <th class="py-2.5 px-3 min-w-[160px]">Catatan <span class="text-brand-600">(Manajemen)</span></th>
-                    <th class="py-2.5 px-3 text-center whitespace-nowrap">Status <span class="text-brand-600">(Manajemen)</span></th>
-                    <th class="py-2.5 px-3 text-right whitespace-nowrap no-print">Aksi</th>
+                  <tr class="bg-brand-100/35 border-b border-brand-200/60 text-[9.5px] font-bold uppercase text-slate-500 leading-tight">
+                    <th class="py-2 px-1.5 text-center">No.</th>
+                    <th class="py-2 px-1.5">Kategori</th>
+                    <th class="py-2 px-1.5">Deskripsi</th>
+                    <th class="py-2 px-1 text-center">Qty</th>
+                    <th class="py-2 px-1.5 text-right">Harga</th>
+                    <th class="py-2 px-1.5 text-right">Total</th>
+                    <th class="py-2 px-1.5">PIC</th>
+                    <th class="py-2 px-1.5">Vendor</th>
+                    <th class="py-2 px-1.5">Catatan <span class="text-brand-600">(Mgmt)</span></th>
+                    <th class="py-2 px-1 text-center">Status</th>
+                    <th class="py-2 px-1.5 text-right no-print">Aksi</th>
                   </tr>
                 </thead>
                 <tbody id="rabProposalTbody" class="divide-y divide-brand-100"></tbody>
@@ -1121,22 +1140,36 @@
               <span id="lpjRoleHint" class="text-[11px] font-semibold text-slate-500 bg-surface-muted px-2.5 py-1 rounded-lg"></span>
             </div>
 
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs">
+            <div class="w-full overflow-x-auto lg:overflow-x-visible">
+              <table class="w-full table-fixed text-left border-collapse text-[11px]">
+                <colgroup>
+                  <col style="width:3%" />
+                  <col style="width:6%" />
+                  <col style="width:18%" />
+                  <col style="width:4%" />
+                  <col style="width:9%" />
+                  <col style="width:10%" />
+                  <col style="width:8%" />
+                  <col style="width:9%" />
+                  <col style="width:5%" />
+                  <col style="width:8%" />
+                  <col style="width:14%" />
+                  <col style="width:6%" />
+                </colgroup>
                 <thead>
-                  <tr class="bg-brand-100/35 border-b border-brand-200/60 text-[10px] font-bold uppercase text-slate-500">
-                    <th class="py-2.5 px-3 text-center whitespace-nowrap">No.</th>
-                    <th class="py-2.5 px-3 whitespace-nowrap">Kategori</th>
-                    <th class="py-2.5 px-3 min-w-[180px]">Deskripsi</th>
-                    <th class="py-2.5 px-3 text-center whitespace-nowrap">Qty</th>
-                    <th class="py-2.5 px-3 text-right whitespace-nowrap">Harga Satuan</th>
-                    <th class="py-2.5 px-3 text-right whitespace-nowrap">Total (Auto)</th>
-                    <th class="py-2.5 px-3 whitespace-nowrap">PIC</th>
-                    <th class="py-2.5 px-3 whitespace-nowrap">Vendor</th>
-                    <th class="py-2.5 px-3 text-center whitespace-nowrap">Bukti Bayar</th>
-                    <th class="py-2.5 px-3 text-center whitespace-nowrap">Cek <span class="text-brand-600">(Keuangan)</span></th>
-                    <th class="py-2.5 px-3 min-w-[160px]">Catatan <span class="text-brand-600">(Keuangan)</span></th>
-                    <th class="py-2.5 px-3 text-right whitespace-nowrap no-print">Aksi</th>
+                  <tr class="bg-brand-100/35 border-b border-brand-200/60 text-[9.5px] font-bold uppercase text-slate-500 leading-tight">
+                    <th class="py-2 px-1.5 text-center">No.</th>
+                    <th class="py-2 px-1">Kategori</th>
+                    <th class="py-2 px-1.5">Deskripsi</th>
+                    <th class="py-2 px-1 text-center">Qty</th>
+                    <th class="py-2 px-1.5 text-right">Harga</th>
+                    <th class="py-2 px-1.5 text-right">Total</th>
+                    <th class="py-2 px-1.5">PIC</th>
+                    <th class="py-2 px-1.5">Vendor</th>
+                    <th class="py-2 px-1 text-center">Bukti</th>
+                    <th class="py-2 px-1 text-center">Cek</th>
+                    <th class="py-2 px-1.5">Catatan <span class="text-brand-600">(Keu)</span></th>
+                    <th class="py-2 px-1.5 text-right no-print">Aksi</th>
                   </tr>
                 </thead>
                 <tbody id="lpjSettlementTbody" class="divide-y divide-brand-100"></tbody>
@@ -1395,7 +1428,7 @@
                 <strong id="bepOutNet"></strong>
               </div>
               <div class="flex items-center justify-between gap-2 text-slate-600">
-                <span>Selisih vs BEP Rp 100 Jt</span>
+                <span id="bepGapLabel">Selisih vs BEP Cabang</span>
                 <strong id="bepOutGap100"></strong>
               </div>
               <div class="pt-1.5 border-t border-brand-200/70 flex items-center justify-between gap-2 font-bold text-slate-800">
@@ -2926,7 +2959,7 @@
             <svg class="w-4 h-4 text-brand-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
             <div class="min-w-0">
               <p class="text-[11px] font-bold text-slate-800 leading-tight">Kata Sandi</p>
-              <p class="text-[10px] text-slate-500 leading-tight">Kelola melalui ikon kunci di header.</p>
+              <p class="text-[10px] text-slate-500 leading-tight">Ubah kata sandi akun Anda di sini.</p>
             </div>
           </div>
           <button type="button" onclick="closeModal('profileModal'); openChangePassModal();" class="px-2.5 py-1.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-[10.5px] font-bold transition shrink-0">
@@ -2936,6 +2969,29 @@
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeModal('profileModal')" class="px-3.5 py-2 text-xs font-semibold text-slate-600 hover:bg-brand-100/60 rounded-xl">Batal</button>
           <button type="submit" id="profileSaveBtn" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl transition active:scale-95">Simpan Profil</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PENGATURAN TARGET BEP PER CABANG -->
+  <div id="branchBepModal" class="hidden fixed inset-0 bg-slate-900/35 z-50 flex items-center justify-center p-4 no-print">
+    <div class="bg-surface-card border border-brand-200 rounded-2xl shadow-2xl w-full max-w-lg p-5 space-y-3.5 animate-fade-up">
+      <div class="flex items-start justify-between gap-2 pb-2 border-b border-brand-100">
+        <div>
+          <h3 class="font-display text-sm font-extrabold text-slate-800">Atur Target BEP per Cabang</h3>
+          <p class="text-[11px] text-slate-500 mt-0.5">Nilai BEP bulanan (Rp/bulan) otomatis dipakai di Resume, KPI, Rekap, Analisa, dan Simulator BEP.</p>
+        </div>
+        <button type="button" onclick="closeModal('branchBepModal')" class="text-slate-400 hover:text-brand-700 text-xl leading-none">&times;</button>
+      </div>
+      <form onsubmit="handleSaveBranchBep(event)" class="space-y-3">
+        <div id="branchBepList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-80 overflow-y-auto pr-1"></div>
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-brand-100">
+          <button type="button" onclick="resetBranchBepInputs()" class="px-3 py-1.5 text-[11px] font-semibold text-slate-600 hover:bg-slate-100 border border-slate-200 rounded-xl transition">Reset Default Rp 100 jt</button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeModal('branchBepModal')" class="px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-brand-100/60 rounded-xl">Batal</button>
+            <button type="submit" id="btnSaveBranchBep" class="px-4 py-1.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl transition active:scale-95">Simpan BEP</button>
+          </div>
         </div>
       </form>
     </div>
@@ -3888,6 +3944,112 @@
       try { localStorage.setItem("kilc_doc_paraf_v1", JSON.stringify(obj)); } catch (e) {}
     }
 
+    const DEFAULT_BRANCH_BEP = 100000000;
+    const BRANCH_BEP_LS_KEY = "kilc_branch_bep_v1";
+
+    function normalizeBranchBepMap(raw) {
+      const out = {};
+      CABANG_LIST.forEach(c => { out[c] = DEFAULT_BRANCH_BEP; });
+      if (Array.isArray(raw)) {
+        raw.forEach(item => {
+          const c = String(item?.cabang || item?.Cabang || "").trim();
+          const val = Number(item?.bep ?? item?.value ?? 0);
+          if (c && Number.isFinite(val) && val > 0) out[c] = Math.round(val);
+        });
+      } else if (raw && typeof raw === "object") {
+        Object.keys(raw).forEach(k => {
+          const val = Number(raw[k]);
+          if (k && Number.isFinite(val) && val > 0) out[k] = Math.round(val);
+        });
+      }
+      return out;
+    }
+
+    function loadBranchBepTargets() {
+      try {
+        const stored = JSON.parse(localStorage.getItem(BRANCH_BEP_LS_KEY) || "null");
+        if (stored) return normalizeBranchBepMap(stored);
+      } catch (e) {}
+      return normalizeBranchBepMap(null);
+    }
+
+    function saveBranchBepTargetsLocal(map) {
+      try { localStorage.setItem(BRANCH_BEP_LS_KEY, JSON.stringify(map)); } catch (e) {}
+    }
+
+    function getBranchBep(cabang) {
+      const map = state.branchBepTargets || {};
+      const val = Number(map[cabang]);
+      return Number.isFinite(val) && val > 0 ? val : DEFAULT_BRANCH_BEP;
+    }
+
+    function sumBranchesBep(branchNames, monthCount = 1) {
+      const unique = Array.from(new Set((branchNames || []).filter(Boolean)));
+      const list = unique.length ? unique : CABANG_LIST;
+      return list.reduce((sum, c) => sum + getBranchBep(c), 0) * Math.max(1, Number(monthCount) || 1);
+    }
+
+    function canEditBranchBep() {
+      const u = state.user;
+      if (!u) return false;
+      if (u.role === "Administrator") return true;
+      return u.divisi === "Keuangan" && u.cabang === "Semua Cabang";
+    }
+
+    function openBranchBepModal() {
+      if (!canEditBranchBep()) return showToast("Hanya Administrator atau Keuangan Pusat yang dapat mengubah target BEP cabang.", "error");
+      const box = document.getElementById("branchBepList");
+      if (!box) return;
+      box.innerHTML = CABANG_LIST.map(c => `
+        <div class="p-2.5 rounded-xl bg-white border border-brand-200/80 space-y-1">
+          <label class="flex items-center justify-between gap-2 text-[11px] font-bold text-slate-700">
+            <span>${escHtml(c)}</span>
+            <span class="text-[9.5px] font-semibold text-slate-400">Rp / bln</span>
+          </label>
+          <input type="text" inputmode="numeric" data-bep-branch="${escHtml(c)}" value="${formatThousandDot(getBranchBep(c))}" oninput="formatCurrencyInput(this)" class="w-full px-2.5 py-1.5 text-xs font-bold text-right bg-surface-muted/40 border border-brand-200 rounded-lg outline-none focus:border-brand-500 tabular-nums" />
+        </div>
+      `).join("");
+      document.getElementById("branchBepModal")?.classList.remove("hidden");
+    }
+
+    function resetBranchBepInputs() {
+      document.querySelectorAll("#branchBepList input[data-bep-branch]").forEach(inp => {
+        inp.value = formatThousandDot(DEFAULT_BRANCH_BEP);
+      });
+    }
+
+    async function handleSaveBranchBep(e) {
+      e.preventDefault();
+      if (!canEditBranchBep()) return showToast("Tidak memiliki izin mengubah target BEP.", "error");
+      const nextMap = { ...(state.branchBepTargets || {}) };
+      const payload = [];
+      document.querySelectorAll("#branchBepList input[data-bep-branch]").forEach(inp => {
+        const c = inp.getAttribute("data-bep-branch");
+        const val = parseNominalInput(inp.value);
+        const cleanVal = val > 0 ? Math.round(val) : DEFAULT_BRANCH_BEP;
+        nextMap[c] = cleanVal;
+        payload.push({ cabang: c, bep: cleanVal });
+      });
+      const btn = document.getElementById("btnSaveBranchBep");
+      if (btn) { btn.disabled = true; btn.textContent = "Menyimpan..."; }
+      try {
+        state.branchBepTargets = nextMap;
+        saveBranchBepTargetsLocal(nextMap);
+        if (isCloudLive() && window.KILC_CLOUD?.saveSetting) {
+          await window.KILC_CLOUD.saveSetting("branchBep", payload);
+        }
+        renderHomeResume();
+        renderFinanceView();
+        if (typeof calculateBepSim === "function") calculateBepSim();
+        closeModal("branchBepModal");
+        showToast("Target BEP masing-masing cabang berhasil disimpan.", "success");
+      } catch (err) {
+        showToast(err?.message || "Gagal menyimpan target BEP cabang.", "error");
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "Simpan BEP"; }
+      }
+    }
+
     let DEMO_FINANCE = loadDemoFinance();
     let DEMO_BUDGET = loadDemoBudget();
     let DEMO_PROPOSALS = loadDemoProposals(DEMO_BUDGET);
@@ -3904,6 +4066,7 @@
       apps: JSON.parse(localStorage.getItem("kilc_apps_v29") || "null") || [...DEFAULT_APPS],
       broadcasts: JSON.parse(localStorage.getItem("kilc_broadcasts_v29") || "null") || [...DEFAULT_BROADCASTS],
       staffAvailability: normalizeStaffList(JSON.parse(localStorage.getItem("kilc_staff_v31") || localStorage.getItem("kilc_staff_v30") || localStorage.getItem("kilc_staff_v29") || "null")),
+      branchBepTargets: loadBranchBepTargets(),
       financeData: [],
       budgetData: [],
       proposals: [],
@@ -4416,6 +4579,10 @@
           if (settingId === "complianceItems" && Array.isArray(payload)) {
             localStorage.setItem("kilc_compliance_items_v1", JSON.stringify(payload));
           }
+          if (settingId === "branchBep" && Array.isArray(payload)) {
+            state.branchBepTargets = normalizeBranchBepMap(payload);
+            saveBranchBepTargetsLocal(state.branchBepTargets);
+          }
           refreshAllActiveViewsFromCloud();
         },
         onNotifications: (items) => {
@@ -4714,8 +4881,9 @@
         const net = rev - exp;
         const margin = rev > 0 ? ((net / rev) * 100).toFixed(1) : "0.0";
         const expRatio = rev > 0 ? ((exp / rev) * 100).toFixed(1) : "0.0";
-        const branchCount = rows.length || 1;
-        const bepTarget = 100000000 * monthCount * branchCount;
+        const bepTarget = rows.length
+          ? sumBranchesBep(rows.map(r => r.Cabang), monthCount)
+          : DEFAULT_BRANCH_BEP * monthCount;
         const isBep = rows.length > 0 && rev >= bepTarget;
 
         const elRev = document.getElementById("homeKpiRev");
@@ -5848,7 +6016,7 @@
         analysis.push(
           `Kontributor tertinggi: <strong>${escHtml(top.cabang)}</strong> (${fmtShort(top.net)}, ${top.mgn.toFixed(1)}%). Terendah: <strong>${escHtml(low.cabang)}</strong> (${fmtShort(low.net)}, ${low.mgn.toFixed(1)}%).`
         );
-        belowBepBranches = ranked.filter(r => r.rev < 100000000 * monthCount);
+        belowBepBranches = ranked.filter(r => r.rev < getBranchBep(r.cabang) * monthCount);
         unclosedBranches = ranked.filter(r => r.closing !== "Selesai");
       } else {
         unclosedBranches = rows.filter(r => r.Status_Closing !== "Selesai").map(r => ({ cabang: r.Cabang }));
@@ -5912,9 +6080,19 @@
       const badgeEl = document.getElementById("finActivePeriodBadge");
       const countHintEl = document.getElementById("finMonthCountHint");
       const bepFootEl = document.getElementById("finBepFootNote");
+      const bepEditBtn = document.getElementById("btnEditBranchBep");
+      if (bepEditBtn) bepEditBtn.classList.toggle("hidden", !canEditBranchBep());
       if (badgeEl) badgeEl.textContent = periodLabel;
       if (countHintEl) countHintEl.textContent = `${monthCount} Bulan`;
-      if (bepFootEl) bepFootEl.textContent = `Ambang BEP cabang: ${fmtRp(100000000)} / bulan (${fmtRp(100000000 * monthCount)} untuk ${periodLabel}).`;
+      if (bepFootEl) {
+        if (selected === "ALL") {
+          const totalMonthlyBep = sumBranchesBep(CABANG_LIST, 1);
+          bepFootEl.textContent = `Ambang BEP gabungan ${CABANG_LIST.length} cabang: ${fmtRp(totalMonthlyBep)} / bulan (${fmtRp(totalMonthlyBep * monthCount)} untuk ${periodLabel}).`;
+        } else {
+          const brBep = getBranchBep(selected);
+          bepFootEl.textContent = `Ambang BEP ${selected}: ${fmtRp(brBep)} / bulan (${fmtRp(brBep * monthCount)} untuk ${periodLabel}).`;
+        }
+      }
 
       const yearRows = state.financeData.filter(r => Number(r.Tahun) === Number(state.finYear));
       const periodRowsAllBranches = yearRows.filter(r => months.includes(Number(r.Bulan)));
@@ -5966,7 +6144,7 @@
       kpiNet.className = `text-xl font-extrabold tabular-nums mt-1 ${net >= 0 ? "text-emerald-700" : "text-brand-600"}`;
       document.getElementById("kpiMargin").textContent = `Margin ${net >= 0 ? "Surplus" : "Defisit"}: ${margin}%`;
 
-      const bepTarget = 100000000 * monthCount * rows.length;
+      const bepTarget = sumBranchesBep(rows.map(r => r.Cabang), monthCount);
       const isBep = rev >= bepTarget;
       const bepEl = document.getElementById("kpiBepBadge");
       bepEl.textContent = isBep ? "DI ATAS BEP" : "DI BAWAH BEP";
@@ -6004,8 +6182,9 @@
         const branchAggAll = aggregateFinanceByBranch(periodRowsAllBranches);
         branchAggAll.forEach(r => {
           const totalRev = Number(r.Pendapatan_Reguler) + Number(r.Pendapatan_Rombongan);
-          if (totalRev < 100000000 * monthCount) {
-            alerts.push(`<strong>${r.Cabang}</strong>: Omzet ${periodLabel} (${fmtShort(totalRev)}) di bawah BEP ${fmtShort(100000000 * monthCount)}.`);
+          const brBepTarget = getBranchBep(r.Cabang) * monthCount;
+          if (totalRev < brBepTarget) {
+            alerts.push(`<strong>${r.Cabang}</strong>: Omzet ${periodLabel} (${fmtShort(totalRev)}) di bawah BEP ${fmtShort(brBepTarget)}.`);
           }
         });
         syncBudgetUsedFromSettlements();
@@ -6132,8 +6311,10 @@
         const exp = en.rows.reduce((s, r) => s + r.Total_Beban, 0);
         const net = rev - exp;
         const margin = rev > 0 ? ((net / rev) * 100).toFixed(1) : "0.0";
-        const uniqueBranches = new Set(en.rows.map(r => r.Cabang)).size || activeBranchCount;
-        const bepTarget = 100000000 * en.monthCount * uniqueBranches;
+        const rowBranches = Array.from(new Set(en.rows.map(r => r.Cabang))).filter(Boolean);
+        const bepTarget = rowBranches.length
+          ? sumBranchesBep(rowBranches, en.monthCount)
+          : sumBranchesBep(selected === "ALL" ? CABANG_LIST : [selected], en.monthCount);
         const hasData = en.rows.length > 0;
         const isBep = rev >= bepTarget;
 
@@ -6167,7 +6348,7 @@
       }).join("");
 
       const totMargin = sumRev > 0 ? ((sumNet / sumRev) * 100).toFixed(1) : "0.0";
-      const totBepTarget = 100000000 * Math.max(1, totalMonthsAll) * activeBranchCount;
+      const totBepTarget = sumBranchesBep(selected === "ALL" ? CABANG_LIST : [selected], Math.max(1, totalMonthsAll));
       const totBepOk = sumRev >= totBepTarget;
       const totFinBadge = totalMonthsAll === 0
         ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500">KOSONG</span>`
@@ -7326,28 +7507,28 @@
 
         const groupHeader = `
           <tr class="${docMeta.headerCls}">
-            <td colspan="11" class="py-2 px-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex flex-wrap items-center gap-1.5 text-[11px] cursor-pointer select-none" onclick="toggleProposalGroup('${escHtml(rabNo)}')">
-                  <span class="w-5 h-5 inline-flex items-center justify-center rounded-md bg-white/90 border border-slate-200 text-slate-600 text-[10px] font-bold">${isCollapsed ? "▸" : "▾"}</span>
-                  <span class="px-2 py-0.5 rounded-md font-bold tabular-nums ${docMeta.pillCls}">${escHtml(rabNo)}</span>
-                  <span class="px-1.5 py-0.5 rounded-md border text-[10px] font-bold ${hasOnlyMemberFromOps ? "bg-[#EDF1EE] text-[#3F5246] border-[#CBD5CE]" : docMeta.badgeCls}">${hasOnlyMemberFromOps ? "Listrik Member" : escHtml(docMeta.code)}</span>
-                  <span class="px-1.5 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] font-bold text-slate-700">→ ${escHtml(ownerLabel)}</span>
-                  <span class="px-2 py-0.5 rounded-md border text-[10px] font-bold" style="${getBranchBadgeStyle(head.Cabang)}">${escHtml(head.Cabang)}</span>
+            <td colspan="11" class="py-1.5 px-2">
+              <div class="flex flex-wrap items-center justify-between gap-1.5 min-w-0">
+                <div class="flex flex-wrap items-center gap-1 text-[10px] cursor-pointer select-none min-w-0 flex-1" onclick="toggleProposalGroup('${escHtml(rabNo)}')">
+                  <span class="w-4 h-4 inline-flex items-center justify-center rounded bg-white/90 border border-slate-200 text-slate-600 text-[9px] font-bold shrink-0">${isCollapsed ? "▸" : "▾"}</span>
+                  <span class="px-1.5 py-0.5 rounded font-bold tabular-nums break-all ${docMeta.pillCls}">${escHtml(rabNo)}</span>
+                  <span class="px-1 py-0.5 rounded border text-[9px] font-bold ${hasOnlyMemberFromOps ? "bg-[#EDF1EE] text-[#3F5246] border-[#CBD5CE]" : docMeta.badgeCls}">${hasOnlyMemberFromOps ? "Listrik Member" : escHtml(docMeta.code)}</span>
+                  <span class="px-1 py-0.5 rounded bg-white border border-slate-200 text-[9px] font-bold text-slate-700">→ ${escHtml(ownerLabel)}</span>
+                  <span class="px-1.5 py-0.5 rounded border text-[9px] font-bold" style="${getBranchBadgeStyle(head.Cabang)}">${escHtml(head.Cabang)}</span>
                   <span class="font-semibold text-slate-700">${MONTH_NAMES[Number(head.Bulan)]} ${head.Tahun}</span>
                   <span class="text-slate-500">• ${items.length} item</span>
-                  <span class="px-2 py-0.5 rounded-md bg-white border border-slate-300 font-bold text-slate-800 tabular-nums">Subtotal: ${fmtRp(grpTotal)}</span>
-                  <span class="px-1.5 py-0.5 rounded-md border text-[10px] font-bold tabular-nums ${signedCount === RAB_SIG_ORDER.length ? "bg-[#EDF1EE] text-[#3F5246] border-[#CBD5CE]" : "bg-white text-slate-600 border-slate-200"}" title="Progres Tanda Tangan Digital RAB (Dirut: Tanda Tangan Basah)">${signedCount}/${RAB_SIG_ORDER.length} TTD</span>
-                  ${waitingSeqLabel ? `<span class="px-1.5 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 text-[9.5px] font-semibold" title="Urutan persetujuan wajib berurutan dari kiri ke kanan">${escHtml(waitingSeqLabel)}</span>` : ""}
-                  ${head.bankName || head.bankAccount ? `<span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] font-semibold text-slate-600 tabular-nums">Pencairan: ${escHtml(head.bankName || "-")}${head.bankAccount ? ` • ${escHtml(head.bankAccount)}` : ""}${head.bankHolder ? ` a.n. ${escHtml(head.bankHolder)}` : ""}</span>` : ""}
-                  <span class="hidden xl:inline-block text-[10px] text-slate-400 tabular-nums">Sinkron LPJ: ${escHtml(syncedLpj)}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-white border border-slate-300 font-bold text-slate-800 tabular-nums">Subtotal: ${fmtRp(grpTotal)}</span>
+                  <span class="px-1 py-0.5 rounded border text-[9px] font-bold tabular-nums ${signedCount === RAB_SIG_ORDER.length ? "bg-[#EDF1EE] text-[#3F5246] border-[#CBD5CE]" : "bg-white text-slate-600 border-slate-200"}" title="Progres Tanda Tangan Digital RAB (Dirut: Tanda Tangan Basah)">${signedCount}/${RAB_SIG_ORDER.length} TTD</span>
+                  ${waitingSeqLabel ? `<span class="px-1 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-[9px] font-semibold" title="Urutan persetujuan wajib berurutan dari kiri ke kanan">${escHtml(waitingSeqLabel)}</span>` : ""}
+                  ${head.bankName || head.bankAccount ? `<span class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-[9px] font-semibold text-slate-600 tabular-nums truncate max-w-[260px]" title="Pencairan: ${escHtml(head.bankName || "-")} ${escHtml(head.bankAccount || "")} ${escHtml(head.bankHolder || "")}">Pencairan: ${escHtml(head.bankName || "-")}${head.bankAccount ? ` • ${escHtml(head.bankAccount)}` : ""}${head.bankHolder ? ` a.n. ${escHtml(head.bankHolder)}` : ""}</span>` : ""}
+                  <span class="hidden 2xl:inline-block text-[9.5px] text-slate-400 tabular-nums">Sinkron LPJ: ${escHtml(syncedLpj)}</span>
                 </div>
-                <div class="flex flex-wrap items-center gap-1 no-print">
-                  <button type="button" onclick="toggleProposalGroup('${escHtml(rabNo)}')" title="${isCollapsed ? "Tampilkan Detail" : "Sembunyikan Detail"}" aria-label="${isCollapsed ? "Tampilkan Detail" : "Sembunyikan Detail"}" class="p-1.5 bg-white/90 hover:bg-slate-100 text-slate-600 border border-slate-200 rounded-lg transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${isCollapsed ? `<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>` : `<path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>`}</svg></button>
-                  ${canEditDoc && !hasOnlyMemberFromOps ? `<button type="button" onclick="openProposalModal('${escHtml(rabNo)}', true)" title="Tambah Item / Edit RAB" aria-label="Tambah Item / Edit RAB" class="p-1.5 bg-white hover:bg-brand-100 text-brand-700 border border-brand-200 rounded-lg transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button>` : ""}
-                  ${canSubmitGrp ? `<button type="button" onclick="submitProposalDoc('${escHtml(rabNo)}')" title="Submit & TTD Otomatis RAB" aria-label="Submit RAB" class="p-1.5 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>` : ""}
-                  ${canAutoApprove ? `<button type="button" onclick="approveProposalDoc('${escHtml(rabNo)}')" title="Setuju & Tanda Tangan Otomatis" aria-label="Setuju & TTD Otomatis" class="p-1.5 bg-[#EDF1EE] hover:bg-[#5C7063] text-[#3F5246] hover:text-white border border-[#CBD5CE] rounded-lg transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></button>` : ""}
-                  <button type="button" onclick="openBudgetPrintPreview('pengajuan', '${escHtml(rabNo)}')" title="Cetak RAB (F4)" aria-label="Cetak RAB" class="p-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-lg transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg></button>
+                <div class="flex items-center gap-1 no-print shrink-0">
+                  <button type="button" onclick="toggleProposalGroup('${escHtml(rabNo)}')" title="${isCollapsed ? "Tampilkan Detail" : "Sembunyikan Detail"}" aria-label="${isCollapsed ? "Tampilkan Detail" : "Sembunyikan Detail"}" class="p-1 bg-white/90 hover:bg-slate-100 text-slate-600 border border-slate-200 rounded-lg transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${isCollapsed ? `<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>` : `<path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>`}</svg></button>
+                  ${canEditDoc && !hasOnlyMemberFromOps ? `<button type="button" onclick="openProposalModal('${escHtml(rabNo)}', true)" title="Tambah Item / Edit RAB" aria-label="Tambah Item / Edit RAB" class="p-1 bg-white hover:bg-brand-100 text-brand-700 border border-brand-200 rounded-lg transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button>` : ""}
+                  ${canSubmitGrp ? `<button type="button" onclick="submitProposalDoc('${escHtml(rabNo)}')" title="Submit & TTD Otomatis RAB" aria-label="Submit RAB" class="p-1 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>` : ""}
+                  ${canAutoApprove ? `<button type="button" onclick="approveProposalDoc('${escHtml(rabNo)}')" title="Setuju & Tanda Tangan Otomatis" aria-label="Setuju & TTD Otomatis" class="p-1 bg-[#EDF1EE] hover:bg-[#5C7063] text-[#3F5246] hover:text-white border border-[#CBD5CE] rounded-lg transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></button>` : ""}
+                  <button type="button" onclick="openBudgetPrintPreview('pengajuan', '${escHtml(rabNo)}')" title="Cetak RAB (F4)" aria-label="Cetak RAB" class="p-1 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-lg transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg></button>
                 </div>
               </div>
             </td>
@@ -7360,48 +7541,48 @@
           const lineTotal = p.qty * p.harga;
           const canEditRow = isMgmt || isBudgetFinanceUser() || p.status !== "Approved";
           const catBadge = p.isListrikMember
-            ? `<div class="flex flex-col gap-0.5"><span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#EDF1EE] text-[#3F5246] border border-[#CBD5CE]">MEM</span><span class="text-[9px] font-bold text-[#3F5246]">Listrik Member</span></div>`
-            : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${getCategoryPillClass(p.Pos_Anggaran)}">${escHtml(p.Pos_Anggaran === "Member" ? "MEM" : p.Pos_Anggaran)}</span>`;
+            ? `<div class="flex flex-col gap-0.5"><span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#EDF1EE] text-[#3F5246] border border-[#CBD5CE] text-center">MEM</span><span class="text-[8.5px] font-bold text-[#3F5246] leading-tight">Listrik</span></div>`
+            : `<span class="inline-block px-1.5 py-0.5 rounded text-[9.5px] font-bold break-words ${getCategoryPillClass(p.Pos_Anggaran)}">${escHtml(p.Pos_Anggaran === "Member" ? "MEM" : p.Pos_Anggaran)}</span>`;
 
           const noteCell = isMgmt
-            ? `<input type="text" value="${escHtml(p.catatanMgmt || "")}" onchange="updateProposalMgmtField('${p.id}', 'catatanMgmt', this.value)" placeholder="Tulis catatan manajemen..." class="w-full min-w-[150px] px-2 py-1 text-[11px] bg-white border border-amber-200 rounded-lg outline-none focus:border-brand-500" />`
+            ? `<input type="text" value="${escHtml(p.catatanMgmt || "")}" onchange="updateProposalMgmtField('${p.id}', 'catatanMgmt', this.value)" placeholder="Catatan..." class="w-full px-1.5 py-1 text-[10px] bg-white border border-amber-200 rounded-md outline-none focus:border-brand-500" />`
             : (p.catatanMgmt
-                ? `<span class="text-[11px] text-slate-600">${escHtml(p.catatanMgmt)}</span>`
-                : `<span class="text-[11px] text-slate-300 italic">—</span>`);
+                ? `<span class="text-[10px] text-slate-600 break-words">${escHtml(p.catatanMgmt)}</span>`
+                : `<span class="text-[10px] text-slate-300 italic">—</span>`);
 
           const statusCell = isMgmt
-            ? `<select onchange="updateProposalMgmtField('${p.id}', 'status', this.value)" class="px-2 py-1 text-[11px] font-bold rounded-lg border outline-none cursor-pointer ${getRabStatusBadgeClass(p.status)}">
+            ? `<select onchange="updateProposalMgmtField('${p.id}', 'status', this.value)" class="w-full max-w-[92px] px-1 py-1 text-[10px] font-bold rounded-md border outline-none cursor-pointer ${getRabStatusBadgeClass(p.status)}">
                  ${RAB_STATUS_LIST.map(st => `<option value="${st}" ${p.status === st ? "selected" : ""}>${st}</option>`).join("")}
                </select>`
-            : `<span class="inline-block px-2.5 py-0.5 text-[10px] font-bold rounded-full border ${getRabStatusBadgeClass(p.status)}">${escHtml(p.status)}</span>`;
+            : `<span class="inline-block px-1.5 py-0.5 text-[9.5px] font-bold rounded-full border ${getRabStatusBadgeClass(p.status)}">${escHtml(p.status)}</span>`;
 
           const actionCell = canEditRow
-            ? `<div class="inline-flex items-center gap-1">
-                 ${!hasOnlyMemberFromOps ? `<button type="button" onclick="openProposalModal('${escHtml(p.rabNo)}')" title="Edit Item" aria-label="Edit Item" class="p-1.5 bg-brand-50 hover:bg-brand-600 text-brand-700 hover:text-white rounded-lg transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button>` : ""}
-                 <button type="button" onclick="deleteProposalItem('${p.id}')" title="Hapus Item" aria-label="Hapus Item" class="p-1.5 bg-slate-100 hover:bg-rose-600 text-slate-600 hover:text-white rounded-lg transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
+            ? `<div class="inline-flex items-center gap-0.5">
+                 ${!hasOnlyMemberFromOps ? `<button type="button" onclick="openProposalModal('${escHtml(p.rabNo)}')" title="Edit Item" aria-label="Edit Item" class="p-1 bg-brand-50 hover:bg-brand-600 text-brand-700 hover:text-white rounded-md transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button>` : ""}
+                 <button type="button" onclick="deleteProposalItem('${p.id}')" title="Hapus Item" aria-label="Hapus Item" class="p-1 bg-slate-100 hover:bg-rose-600 text-slate-600 hover:text-white rounded-md transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
                </div>`
-            : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200" title="Terkunci"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg></span>`;
+            : `<span class="inline-flex items-center justify-center p-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200" title="Terkunci"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg></span>`;
 
           const picCell = samePic
-            ? (idx === 0 ? `<td rowspan="${items.length}" class="py-2.5 px-3 whitespace-nowrap text-center font-semibold text-slate-800 align-middle bg-amber-50/25 border-x border-brand-100/70">${escHtml(head.pic)}</td>` : "")
-            : `<td class="py-2.5 px-3 whitespace-nowrap text-slate-700">${escHtml(p.pic)}</td>`;
+            ? (idx === 0 ? `<td rowspan="${items.length}" class="py-2 px-1.5 text-center font-semibold text-slate-800 align-middle bg-amber-50/25 border-x border-brand-100/70 break-words text-[10.5px] leading-snug">${escHtml(head.pic)}</td>` : "")
+            : `<td class="py-2 px-1.5 text-slate-700 break-words text-[10.5px] leading-snug">${escHtml(p.pic)}</td>`;
 
           return `
             <tr class="${p.isListrikMember ? "bg-emerald-50/35 hover:bg-emerald-50/60" : "hover:bg-surface-muted/45"} transition align-top">
-              <td class="py-2.5 px-3 text-center font-semibold text-slate-500 tabular-nums">${idx + 1}</td>
-              <td class="py-2.5 px-3 whitespace-nowrap">${catBadge}</td>
-              <td class="py-2.5 px-3">
+              <td class="py-2 px-1 text-center font-semibold text-slate-500 tabular-nums">${idx + 1}</td>
+              <td class="py-2 px-1 break-words">${catBadge}</td>
+              <td class="py-2 px-1.5 break-words leading-snug">
                 <div class="font-semibold text-slate-800">${escHtml(p.deskripsi)}</div>
-                ${p.itemNote ? `<div class="text-[10px] text-slate-500 mt-0.5">${escHtml(p.itemNote)}</div>` : ""}
+                ${p.itemNote ? `<div class="text-[9.5px] text-slate-500 mt-0.5">${escHtml(p.itemNote)}</div>` : ""}
               </td>
-              <td class="py-2.5 px-3 text-center tabular-nums font-semibold text-slate-700">${p.qty}</td>
-              <td class="py-2.5 px-3 text-right whitespace-nowrap">${renderRpAligned(p.harga, { widthClass: "w-28" })}</td>
-              <td class="py-2.5 px-3 text-right whitespace-nowrap font-bold text-slate-900">${renderRpAligned(lineTotal, { widthClass: "w-32" })}</td>
+              <td class="py-2 px-1 text-center tabular-nums font-semibold text-slate-700">${p.qty}</td>
+              <td class="py-2 px-1.5 text-right text-[10.5px]">${renderRpAligned(p.harga, { widthClass: "w-full" })}</td>
+              <td class="py-2 px-1.5 text-right font-bold text-slate-900 text-[10.5px]">${renderRpAligned(lineTotal, { widthClass: "w-full" })}</td>
               ${picCell}
-              <td class="py-2.5 px-3 whitespace-nowrap text-slate-600">${escHtml(p.vendor)}</td>
-              <td class="py-2.5 px-3">${noteCell}</td>
-              <td class="py-2.5 px-3 text-center whitespace-nowrap">${statusCell}</td>
-              <td class="py-2.5 px-3 text-right whitespace-nowrap no-print">${actionCell}</td>
+              <td class="py-2 px-1.5 text-slate-600 break-words text-[10.5px] leading-snug">${escHtml(p.vendor)}</td>
+              <td class="py-2 px-1.5">${noteCell}</td>
+              <td class="py-2 px-1 text-center">${statusCell}</td>
+              <td class="py-2 px-1 text-right no-print">${actionCell}</td>
             </tr>
           `;
         }).join("");
@@ -7411,9 +7592,9 @@
 
       tfoot.innerHTML = `
         <tr>
-          <td colspan="5" class="py-2.5 px-3 text-right text-xs uppercase tracking-wider text-slate-600">Total Keseluruhan (${groups.length} RAB • ${filtered.length} item)</td>
-          <td class="py-2.5 px-3 text-right whitespace-nowrap text-brand-700">${renderRpAligned(sumFiltered, { widthClass: "w-32" })}</td>
-          <td colspan="5" class="py-2.5 px-3"></td>
+          <td colspan="5" class="py-2 px-2 text-right text-[10.5px] uppercase tracking-wider text-slate-600">Total Keseluruhan (${groups.length} RAB • ${filtered.length} item)</td>
+          <td class="py-2 px-1.5 text-right text-brand-700 text-[10.5px]">${renderRpAligned(sumFiltered, { widthClass: "w-full" })}</td>
+          <td colspan="5" class="py-2 px-2"></td>
         </tr>
       `;
     }
@@ -7986,24 +8167,24 @@
 
         const groupHeader = `
           <tr class="${overInfo.isOver ? "bg-rose-50/70 border-t-2 border-rose-300" : docMeta.headerCls}">
-            <td colspan="12" class="py-2 px-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex flex-wrap items-center gap-1.5 text-[11px] cursor-pointer select-none" onclick="toggleSettlementGroup('${escHtml(lpjNo)}')">
-                  <span class="w-5 h-5 inline-flex items-center justify-center rounded-md bg-white/90 border border-slate-200 text-slate-600 text-[10px] font-bold">${isCollapsed ? "▸" : "▾"}</span>
-                  <span class="px-2 py-0.5 rounded-md font-bold tabular-nums ${docMeta.pillCls}">${escHtml(lpjNo)}</span>
-                  <span class="px-1.5 py-0.5 rounded-md border text-[10px] font-bold ${hasOnlyMemberFromOps ? "bg-[#EDF1EE] text-[#3F5246] border-[#CBD5CE]" : docMeta.badgeCls}">${hasOnlyMemberFromOps ? "Listrik Member" : escHtml(docMeta.code)}</span>
-                  <span class="px-1.5 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] font-bold text-slate-700">→ ${escHtml(ownerLabel)}</span>
-                  <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700 text-[10px] font-bold tabular-nums">Ref: ${escHtml(refRab)}</span>
-                  <span class="px-2 py-0.5 rounded-md border text-[10px] font-bold" style="${getBranchBadgeStyle(head.Cabang)}">${escHtml(head.Cabang)}</span>
+            <td colspan="12" class="py-1.5 px-2">
+              <div class="flex flex-wrap items-center justify-between gap-1.5 min-w-0">
+                <div class="flex flex-wrap items-center gap-1 text-[10px] cursor-pointer select-none min-w-0 flex-1" onclick="toggleSettlementGroup('${escHtml(lpjNo)}')">
+                  <span class="w-4 h-4 inline-flex items-center justify-center rounded bg-white/90 border border-slate-200 text-slate-600 text-[9px] font-bold shrink-0">${isCollapsed ? "▸" : "▾"}</span>
+                  <span class="px-1.5 py-0.5 rounded font-bold tabular-nums break-all ${docMeta.pillCls}">${escHtml(lpjNo)}</span>
+                  <span class="px-1 py-0.5 rounded border text-[9px] font-bold ${hasOnlyMemberFromOps ? "bg-[#EDF1EE] text-[#3F5246] border-[#CBD5CE]" : docMeta.badgeCls}">${hasOnlyMemberFromOps ? "Listrik Member" : escHtml(docMeta.code)}</span>
+                  <span class="px-1 py-0.5 rounded bg-white border border-slate-200 text-[9px] font-bold text-slate-700">→ ${escHtml(ownerLabel)}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-700 text-[9px] font-bold tabular-nums break-all">Ref: ${escHtml(refRab)}</span>
+                  <span class="px-1.5 py-0.5 rounded border text-[9px] font-bold" style="${getBranchBadgeStyle(head.Cabang)}">${escHtml(head.Cabang)}</span>
                   <span class="font-semibold text-slate-700">${MONTH_NAMES[Number(head.Bulan)]} ${head.Tahun}</span>
-                  <span class="text-slate-500">• ${items.length} item (${lockedInGrp} terkunci)</span>
-                  <span class="px-2 py-0.5 rounded-md bg-white border border-slate-300 font-bold text-slate-800 tabular-nums">Subtotal: ${fmtRp(grpTotal)}</span>
-                  ${overInfo.isOver ? `<span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 border border-rose-300 text-[10px] font-extrabold tabular-nums inline-flex items-center gap-1" title="Realisasi LPJ melebihi Pagu RAB (${fmtRp(overInfo.rabTotal)})"><svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>Melebihi RAB +${fmtRp(overInfo.diff)} (+${overInfo.pct}%)</span>` : (overInfo.rabTotal > 0 ? `<span class="px-1.5 py-0.5 rounded-md bg-[#EDF1EE] text-[#3F5246] border border-[#CBD5CE] text-[10px] font-bold tabular-nums" title="Pagu RAB: ${fmtRp(overInfo.rabTotal)}">Sesuai RAB</span>` : "")}
+                  <span class="text-slate-500">• ${items.length} item (${lockedInGrp} kunci)</span>
+                  <span class="px-1.5 py-0.5 rounded bg-white border border-slate-300 font-bold text-slate-800 tabular-nums">Subtotal: ${fmtRp(grpTotal)}</span>
+                  ${overInfo.isOver ? `<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 border border-rose-300 text-[9px] font-extrabold tabular-nums inline-flex items-center gap-0.5" title="Realisasi LPJ melebihi Pagu RAB (${fmtRp(overInfo.rabTotal)})">Melebihi RAB +${fmtRp(overInfo.diff)} (+${overInfo.pct}%)</span>` : (overInfo.rabTotal > 0 ? `<span class="px-1.5 py-0.5 rounded bg-[#EDF1EE] text-[#3F5246] border border-[#CBD5CE] text-[9px] font-bold tabular-nums" title="Pagu RAB: ${fmtRp(overInfo.rabTotal)}">Sesuai RAB</span>` : "")}
                 </div>
-                <div class="flex flex-wrap items-center gap-1 no-print">
-                  <button type="button" onclick="toggleSettlementGroup('${escHtml(lpjNo)}')" title="${isCollapsed ? "Tampilkan Detail" : "Sembunyikan Detail"}" aria-label="${isCollapsed ? "Tampilkan Detail" : "Sembunyikan Detail"}" class="p-1.5 bg-white/90 hover:bg-slate-100 text-slate-600 border border-slate-200 rounded-lg transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${isCollapsed ? `<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>` : `<path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>`}</svg></button>
-                  ${!hasOnlyMemberFromOps ? `<button type="button" onclick="openSettlementModal('${escHtml(lpjNo)}', true)" title="Tambah Item / Edit LPJ" aria-label="Tambah Item / Edit LPJ" class="p-1.5 bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button>` : ""}
-                  <button type="button" onclick="openBudgetPrintPreview('penyelesaian', '${escHtml(lpjNo)}')" title="Cetak LPJ (F4)" aria-label="Cetak LPJ" class="p-1.5 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-lg transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg></button>
+                <div class="flex items-center gap-1 no-print shrink-0">
+                  <button type="button" onclick="toggleSettlementGroup('${escHtml(lpjNo)}')" title="${isCollapsed ? "Tampilkan Detail" : "Sembunyikan Detail"}" aria-label="${isCollapsed ? "Tampilkan Detail" : "Sembunyikan Detail"}" class="p-1 bg-white/90 hover:bg-slate-100 text-slate-600 border border-slate-200 rounded-lg transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${isCollapsed ? `<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>` : `<path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>`}</svg></button>
+                  ${!hasOnlyMemberFromOps ? `<button type="button" onclick="openSettlementModal('${escHtml(lpjNo)}', true)" title="Tambah Item / Edit LPJ" aria-label="Tambah Item / Edit LPJ" class="p-1 bg-white hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button>` : ""}
+                  <button type="button" onclick="openBudgetPrintPreview('penyelesaian', '${escHtml(lpjNo)}')" title="Cetak LPJ (F4)" aria-label="Cetak LPJ" class="p-1 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-lg transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg></button>
                 </div>
               </div>
             </td>
@@ -8017,58 +8198,58 @@
           const locked = Boolean(r.cek);
           const safeUrl = getSafeHttpUrl(r.buktiUrl);
           const catBadge = r.isListrikMember
-            ? `<div class="flex flex-col gap-0.5"><span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#EDF1EE] text-[#3F5246] border border-[#CBD5CE]">MEM</span><span class="text-[9px] font-bold text-[#3F5246]">Listrik Member</span></div>`
-            : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${getCategoryPillClass(r.Pos_Anggaran)}">${escHtml(r.Pos_Anggaran === "Member" ? "MEM" : r.Pos_Anggaran)}</span>`;
+            ? `<div class="flex flex-col gap-0.5"><span class="px-1 py-0.5 rounded text-[9px] font-bold bg-[#EDF1EE] text-[#3F5246] border border-[#CBD5CE] text-center">MEM</span><span class="text-[8.5px] font-bold text-[#3F5246] leading-tight">Listrik</span></div>`
+            : `<span class="inline-block px-1 py-0.5 rounded text-[9px] font-bold break-words ${getCategoryPillClass(r.Pos_Anggaran)}">${escHtml(r.Pos_Anggaran === "Member" ? "MEM" : r.Pos_Anggaran)}</span>`;
 
           const proofCell = safeUrl
-            ? `<a href="${escHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" title="Lihat Bukti Pembayaran" aria-label="Lihat Bukti Pembayaran" class="inline-flex items-center justify-center p-1.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg></a>`
+            ? `<a href="${escHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" title="Lihat Bukti Pembayaran" aria-label="Lihat Bukti Pembayaran" class="inline-flex items-center justify-center p-1 rounded-md bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 transition"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg></a>`
             : `<span class="text-[10px] text-slate-300">—</span>`;
 
           const checkCell = locked
             ? `<div class="flex flex-col items-center gap-0.5" title="Terkunci permanen oleh ${escHtml(r.lockedBy || "Keuangan")} (${escHtml(formatDateTimeDMY(r.lockedAt))})">
-                 <input type="checkbox" checked disabled class="w-4 h-4 accent-emerald-700 cursor-not-allowed" />
-                 <span class="text-[9px] font-bold text-emerald-700">Terkunci</span>
+                 <input type="checkbox" checked disabled class="w-3.5 h-3.5 accent-emerald-700 cursor-not-allowed" />
+                 <span class="text-[8.5px] font-bold text-emerald-700">Kunci</span>
                </div>`
             : isFin
-              ? `<input type="checkbox" onchange="requestLockSettlement('${r.id}', this)" class="w-4 h-4 accent-emerald-700 cursor-pointer" title="Centang untuk verifikasi & kunci permanen" />`
-              : `<input type="checkbox" disabled class="w-4 h-4 opacity-40 cursor-not-allowed" title="Hanya Divisi Keuangan yang dapat memverifikasi" />`;
+              ? `<input type="checkbox" onchange="requestLockSettlement('${r.id}', this)" class="w-3.5 h-3.5 accent-emerald-700 cursor-pointer" title="Centang untuk verifikasi & kunci permanen" />`
+              : `<input type="checkbox" disabled class="w-3.5 h-3.5 opacity-40 cursor-not-allowed" title="Hanya Divisi Keuangan yang dapat memverifikasi" />`;
 
           const finNoteCell = (isFin && !locked)
-            ? `<input type="text" value="${escHtml(r.catatanKeuangan || "")}" onchange="updateSettlementFinanceNote('${r.id}', this.value)" placeholder="Catatan verifikasi..." class="w-full min-w-[150px] px-2 py-1 text-[11px] bg-white border border-brand-200 rounded-lg outline-none focus:border-brand-500" />`
+            ? `<input type="text" value="${escHtml(r.catatanKeuangan || "")}" onchange="updateSettlementFinanceNote('${r.id}', this.value)" placeholder="Catatan..." class="w-full px-1.5 py-1 text-[10px] bg-white border border-brand-200 rounded-md outline-none focus:border-brand-500" />`
             : (r.catatanKeuangan
-                ? `<span class="text-[11px] text-slate-600">${escHtml(r.catatanKeuangan)}</span>`
-                : `<span class="text-[11px] text-slate-300 italic">—</span>`);
+                ? `<span class="text-[10px] text-slate-600 break-words">${escHtml(r.catatanKeuangan)}</span>`
+                : `<span class="text-[10px] text-slate-300 italic">—</span>`);
 
           const actionCell = locked
-            ? `<span class="inline-flex items-center justify-center p-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200" title="Terkunci">
-                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            ? `<span class="inline-flex items-center justify-center p-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200" title="Terkunci">
+                 <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                </span>`
-            : `<div class="inline-flex items-center gap-1">
-                 ${!hasOnlyMemberFromOps ? `<button type="button" onclick="openSettlementModal('${escHtml(r.lpjNo)}')" title="Edit Item" aria-label="Edit Item" class="p-1.5 bg-brand-50 hover:bg-brand-600 text-brand-700 hover:text-white rounded-lg transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button>` : ""}
-                 <button type="button" onclick="deleteSettlementItem('${r.id}')" title="Hapus Item" aria-label="Hapus Item" class="p-1.5 bg-slate-100 hover:bg-rose-600 text-slate-600 hover:text-white rounded-lg transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
+            : `<div class="inline-flex items-center gap-0.5">
+                 ${!hasOnlyMemberFromOps ? `<button type="button" onclick="openSettlementModal('${escHtml(r.lpjNo)}')" title="Edit Item" aria-label="Edit Item" class="p-1 bg-brand-50 hover:bg-brand-600 text-brand-700 hover:text-white rounded-md transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button>` : ""}
+                 <button type="button" onclick="deleteSettlementItem('${r.id}')" title="Hapus Item" aria-label="Hapus Item" class="p-1 bg-slate-100 hover:bg-rose-600 text-slate-600 hover:text-white rounded-md transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
                </div>`;
 
           const picCell = samePic
-            ? (idx === 0 ? `<td rowspan="${items.length}" class="py-2.5 px-3 whitespace-nowrap text-center font-semibold text-slate-800 align-middle bg-emerald-50/20 border-x border-brand-100/70">${escHtml(head.pic)}</td>` : "")
-            : `<td class="py-2.5 px-3 whitespace-nowrap text-slate-700">${escHtml(r.pic)}</td>`;
+            ? (idx === 0 ? `<td rowspan="${items.length}" class="py-2 px-1.5 text-center font-semibold text-slate-800 align-middle bg-emerald-50/20 border-x border-brand-100/70 break-words text-[10.5px] leading-snug">${escHtml(head.pic)}</td>` : "")
+            : `<td class="py-2 px-1.5 text-slate-700 break-words text-[10.5px] leading-snug">${escHtml(r.pic)}</td>`;
 
           return `
             <tr class="${locked ? "bg-emerald-50/25" : r.isListrikMember ? "bg-emerald-50/40" : "hover:bg-surface-muted/45"} transition align-top">
-              <td class="py-2.5 px-3 text-center font-semibold text-slate-500 tabular-nums">${idx + 1}</td>
-              <td class="py-2.5 px-3 whitespace-nowrap">${catBadge}</td>
-              <td class="py-2.5 px-3">
+              <td class="py-2 px-1 text-center font-semibold text-slate-500 tabular-nums">${idx + 1}</td>
+              <td class="py-2 px-1 break-words">${catBadge}</td>
+              <td class="py-2 px-1.5 break-words leading-snug">
                 <div class="font-semibold text-slate-800">${escHtml(r.deskripsi)}</div>
-                ${r.itemNote ? `<div class="text-[10px] text-slate-500 mt-0.5">${escHtml(r.itemNote)}</div>` : ""}
+                ${r.itemNote ? `<div class="text-[9.5px] text-slate-500 mt-0.5">${escHtml(r.itemNote)}</div>` : ""}
               </td>
-              <td class="py-2.5 px-3 text-center tabular-nums font-semibold text-slate-700">${r.qty}</td>
-              <td class="py-2.5 px-3 text-right whitespace-nowrap">${renderRpAligned(r.harga, { widthClass: "w-28" })}</td>
-              <td class="py-2.5 px-3 text-right whitespace-nowrap font-bold text-brand-700">${renderRpAligned(lineTotal, { widthClass: "w-32" })}</td>
+              <td class="py-2 px-1 text-center tabular-nums font-semibold text-slate-700">${r.qty}</td>
+              <td class="py-2 px-1.5 text-right text-[10.5px]">${renderRpAligned(r.harga, { widthClass: "w-full" })}</td>
+              <td class="py-2 px-1.5 text-right font-bold text-brand-700 text-[10.5px]">${renderRpAligned(lineTotal, { widthClass: "w-full" })}</td>
               ${picCell}
-              <td class="py-2.5 px-3 whitespace-nowrap text-slate-600">${escHtml(r.vendor)}</td>
-              <td class="py-2.5 px-3 text-center whitespace-nowrap">${proofCell}</td>
-              <td class="py-2.5 px-3 text-center whitespace-nowrap">${checkCell}</td>
-              <td class="py-2.5 px-3">${finNoteCell}</td>
-              <td class="py-2.5 px-3 text-right whitespace-nowrap no-print">${actionCell}</td>
+              <td class="py-2 px-1.5 text-slate-600 break-words text-[10.5px] leading-snug">${escHtml(r.vendor)}</td>
+              <td class="py-2 px-1 text-center">${proofCell}</td>
+              <td class="py-2 px-1 text-center">${checkCell}</td>
+              <td class="py-2 px-1.5">${finNoteCell}</td>
+              <td class="py-2 px-1 text-right no-print">${actionCell}</td>
             </tr>
           `;
         }).join("");
@@ -8078,9 +8259,9 @@
 
       tfoot.innerHTML = `
         <tr>
-          <td colspan="5" class="py-2.5 px-3 text-right text-xs uppercase tracking-wider text-slate-600">Total Realisasi (${groups.length} LPJ • ${filtered.length} item)</td>
-          <td class="py-2.5 px-3 text-right whitespace-nowrap text-brand-700">${renderRpAligned(sumFiltered, { widthClass: "w-32" })}</td>
-          <td colspan="6" class="py-2.5 px-3 text-[11px] font-normal text-slate-500">Otomatis disinkronkan ke tab <strong>Laporan</strong> per kategori anggaran.</td>
+          <td colspan="5" class="py-2 px-2 text-right text-[10.5px] uppercase tracking-wider text-slate-600">Total Realisasi (${groups.length} LPJ • ${filtered.length} item)</td>
+          <td class="py-2 px-1.5 text-right text-brand-700 text-[10.5px]">${renderRpAligned(sumFiltered, { widthClass: "w-full" })}</td>
+          <td colspan="6" class="py-2 px-2 text-[10px] font-normal text-slate-500">Otomatis disinkronkan ke tab <strong>Laporan</strong> per kategori anggaran.</td>
         </tr>
       `;
     }
@@ -9271,7 +9452,6 @@
               <div><span class="text-slate-500">No. Dokumen:</span> <strong class="tabular-nums">${escHtml(docNo)}</strong></div>
               ${extraMetaHtml}
               <div><span class="text-slate-500">Periode:</span> <strong>${escHtml(periodLabel)}</strong></div>
-              <div><span class="text-slate-500">Tanggal Cetak:</span> <strong class="tabular-nums">${formatNowStamp()} WIB</strong></div>
             </div>
           </div>
 
@@ -10465,8 +10645,10 @@
       const exp = parseNominalInput(document.getElementById("bepSimExp")?.value || "0");
       const marginPct = Math.min(80, Math.max(0, Number(document.getElementById("bepSimMargin")?.value || 0)));
 
+      const simBranch = document.getElementById("bepSimBranch")?.value || CABANG_LIST[0];
+      const branchBep = getBranchBep(simBranch);
       const net = rev - exp;
-      const gap100 = rev - 100000000;
+      const gap100 = rev - branchBep;
       const targetOmzet = exp / (1 - marginPct / 100);
       const addNeeded = Math.max(0, targetOmzet - rev);
 
@@ -10474,6 +10656,8 @@
       netEl.innerHTML = renderRpAligned(net, { widthClass: "w-36 sm:w-40", signed: true });
       netEl.className = net >= 0 ? "text-emerald-700" : "text-brand-600";
 
+      const gapLabelEl = document.getElementById("bepGapLabel");
+      if (gapLabelEl) gapLabelEl.textContent = `Selisih vs BEP ${simBranch} (${fmtShort(branchBep)})`;
       const gapEl = document.getElementById("bepOutGap100");
       gapEl.innerHTML = renderRpAligned(gap100, { widthClass: "w-36 sm:w-40", signed: true });
       gapEl.className = gap100 >= 0 ? "text-emerald-700" : "text-brand-600";
@@ -10486,8 +10670,8 @@
           ? `mencetak <strong class="text-emerald-700">surplus ${fmtRp(net)}</strong>`
           : `mengalami <strong class="text-brand-600">defisit ${fmtRp(Math.abs(net))}</strong>`;
         const bepDesc = gap100 >= 0
-          ? `sudah melampaui ambang BEP Rp 100.000.000 sebesar ${fmtRp(gap100)}`
-          : `masih kurang ${fmtRp(Math.abs(gap100))} untuk menembus ambang BEP Rp 100.000.000`;
+          ? `sudah melampaui ambang BEP ${escHtml(simBranch)} (${fmtRp(branchBep)}) sebesar ${fmtRp(gap100)}`
+          : `masih kurang ${fmtRp(Math.abs(gap100))} untuk menembus ambang BEP ${escHtml(simBranch)} (${fmtRp(branchBep)})`;
         const targetDesc = addNeeded > 0
           ? `Agar meraih margin ${marginPct}%, dibutuhkan tambahan omzet minimal <strong>${fmtRp(addNeeded)}</strong>.`
           : `Target margin ${marginPct}% sudah terlampaui pada level omzet saat ini.`;
@@ -12683,7 +12867,6 @@
               <div><span class="text-slate-500">No. Dokumen:</span> <strong class="tabular-nums">${escHtml(r.rabNo)}</strong></div>
               <div><span class="text-slate-500">Cabang:</span> <strong>${escHtml(r.Cabang)}</strong></div>
               <div><span class="text-slate-500">Status:</span> <strong>${escHtml(r.status)}</strong></div>
-              <div><span class="text-slate-500">Tanggal Cetak:</span> <strong class="tabular-nums">${formatNowStamp()} WIB</strong></div>
             </div>
           </div>
 
@@ -12868,7 +13051,6 @@
               <div><span class="text-slate-500">No. LPJ:</span> <strong class="tabular-nums">${escHtml(l.lpjNo)}</strong></div>
               <div><span class="text-slate-500">Acuan RAB:</span> <strong class="tabular-nums">${escHtml(l.rabNo)}</strong></div>
               <div><span class="text-slate-500">Cabang:</span> <strong>${escHtml(l.Cabang)}</strong></div>
-              <div><span class="text-slate-500">Tanggal Cetak:</span> <strong class="tabular-nums">${formatNowStamp()} WIB</strong></div>
             </div>
           </div>
 
