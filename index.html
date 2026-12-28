@@ -187,8 +187,8 @@
           <!-- FORM MASUK -->
           <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-3.5">
             <div>
-              <label class="block text-[11px] font-semibold text-slate-600 mb-1">NIK (Nomor Induk Karyawan)</label>
-              <input type="text" id="loginNik" required placeholder="Contoh: ADMIN001" class="w-full px-3 py-2 text-xs bg-white border border-brand-200 rounded-xl focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 outline-none transition uppercase" />
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">User Code</label>
+              <input type="text" id="loginNik" required placeholder="Contoh: ADM-KEU atau SITI-YGY" class="w-full px-3 py-2 text-xs bg-white border border-brand-200 rounded-xl focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 outline-none transition uppercase font-semibold tracking-wide" />
             </div>
 
             <div>
@@ -227,16 +227,16 @@
             <div id="demoHintBox" class="hidden pt-2.5 border-t border-brand-100">
               <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1.5">Demo Cepat:</p>
               <div class="grid grid-cols-2 gap-1.5">
-                <button type="button" onclick="fillDemo('ADMIN001','admin123')" class="text-[10px] px-2 py-1 bg-brand-50 hover:bg-brand-100 text-brand-700 rounded-lg font-semibold transition active:scale-95 text-left">Keuangan (Admin)</button>
-                <button type="button" onclick="fillDemo('KCB001','kcb123')" class="text-[10px] px-2 py-1 bg-brand-50 hover:bg-brand-100 text-brand-700 rounded-lg font-semibold transition active:scale-95 text-left">Kepala Cabang (Bogor)</button>
-                <button type="button" onclick="fillDemo('STF001','stf123')" class="text-[10px] px-2 py-1 bg-surface-muted hover:bg-brand-100 text-slate-700 rounded-lg font-semibold transition active:scale-95 text-left">Staf Cabang (Bogor)</button>
-                <button type="button" onclick="fillDemo('BOT001','bot123')" class="text-[10px] px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 rounded-lg font-semibold transition active:scale-95 text-left">Manajer BOT (All)</button>
-                <button type="button" onclick="fillDemo('BOTGA01','bot123')" class="text-[10px] px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg font-semibold transition active:scale-95 text-left">GA-BOT (OPS &amp; INV)</button>
-                <button type="button" onclick="fillDemo('BOTEDU01','bot123')" class="text-[10px] px-2 py-1 bg-[#EDF1EE] hover:bg-[#DFE6E1] text-[#3F5246] rounded-lg font-semibold transition active:scale-95 text-left">Edukasi-BOT (MEM)</button>
-                <button type="button" onclick="fillDemo('BOTHR01','bot123')" class="text-[10px] px-2 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 rounded-lg font-semibold transition active:scale-95 text-left">HR-BOT (OPS)</button>
-                <button type="button" onclick="fillDemo('KMR001','kmr123')" class="text-[10px] px-2 py-1 bg-brand-50 hover:bg-brand-100 text-brand-700 rounded-lg font-semibold transition active:scale-95 text-left">Manajer Komersial</button>
-                <button type="button" onclick="fillDemo('KMRSEL01','kmr123')" class="text-[10px] px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-800 rounded-lg font-semibold transition active:scale-95 text-left">Selling-Komersial</button>
-                <button type="button" onclick="fillDemo('KMRMKT01','kmr123')" class="text-[10px] px-2 py-1 bg-brand-50 hover:bg-brand-100 text-brand-700 rounded-lg font-semibold transition active:scale-95 text-left">Marketing-Komersial</button>
+                <button type="button" onclick="fillDemo('ADM-KEU','admin123')" class="text-[10px] px-2 py-1 bg-brand-50 hover:bg-brand-100 text-brand-700 rounded-lg font-semibold transition active:scale-95 text-left"><span class="block leading-tight">Keuangan (Admin)</span><span class="block text-[8.5px] font-bold opacity-75 tabular-nums">ADM-KEU</span></button>
+                <button type="button" onclick="fillDemo('KCB-BGR','kcb123')" class="text-[10px] px-2 py-1 bg-brand-50 hover:bg-brand-100 text-brand-700 rounded-lg font-semibold transition active:scale-95 text-left"><span class="block leading-tight">Kepala Cabang (Bogor)</span><span class="block text-[8.5px] font-bold opacity-75 tabular-nums">KCB-BGR</span></button>
+                <button type="button" onclick="fillDemo('STF-BGR','stf123')" class="text-[10px] px-2 py-1 bg-surface-muted hover:bg-brand-100 text-slate-700 rounded-lg font-semibold transition active:scale-95 text-left"><span class="block leading-tight">Staf Cabang (Bogor)</span><span class="block text-[8.5px] font-bold opacity-75 tabular-nums">STF-BGR</span></button>
+                <button type="button" onclick="fillDemo('MGR-BOT','bot123')" class="text-[10px] px-2 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 rounded-lg font-semibold transition active:scale-95 text-left"><span class="block leading-tight">Manajer BOT (All)</span><span class="block text-[8.5px] font-bold opacity-75 tabular-nums">MGR-BOT</span></button>
+                <button type="button" onclick="fillDemo('GA-BOT','bot123')" class="text-[10px] px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg font-semibold transition active:scale-95 text-left"><span class="block leading-tight">GA-BOT (OPS &amp; INV)</span><span class="block text-[8.5px] font-bold opacity-75 tabular-nums">GA-BOT</span></button>
+                <button type="button" onclick="fillDemo('EDU-BOT','bot123')" class="text-[10px] px-2 py-1 bg-[#EDF1EE] hover:bg-[#DFE6E1] text-[#3F5246] rounded-lg font-semibold transition active:scale-95 text-left"><span class="block leading-tight">Edukasi-BOT (MEM)</span><span class="block text-[8.5px] font-bold opacity-75 tabular-nums">EDU-BOT</span></button>
+                <button type="button" onclick="fillDemo('HR-BOT','bot123')" class="text-[10px] px-2 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 rounded-lg font-semibold transition active:scale-95 text-left"><span class="block leading-tight">HR-BOT (OPS)</span><span class="block text-[8.5px] font-bold opacity-75 tabular-nums">HR-BOT</span></button>
+                <button type="button" onclick="fillDemo('MGR-KMR','kmr123')" class="text-[10px] px-2 py-1 bg-brand-50 hover:bg-brand-100 text-brand-700 rounded-lg font-semibold transition active:scale-95 text-left"><span class="block leading-tight">Manajer Komersial</span><span class="block text-[8.5px] font-bold opacity-75 tabular-nums">MGR-KMR</span></button>
+                <button type="button" onclick="fillDemo('SEL-KMR','kmr123')" class="text-[10px] px-2 py-1 bg-rose-50 hover:bg-rose-100 text-rose-800 rounded-lg font-semibold transition active:scale-95 text-left"><span class="block leading-tight">Selling-Komersial</span><span class="block text-[8.5px] font-bold opacity-75 tabular-nums">SEL-KMR</span></button>
+                <button type="button" onclick="fillDemo('MKT-KMR','kmr123')" class="text-[10px] px-2 py-1 bg-brand-50 hover:bg-brand-100 text-brand-700 rounded-lg font-semibold transition active:scale-95 text-left"><span class="block leading-tight">Marketing-Komersial</span><span class="block text-[8.5px] font-bold opacity-75 tabular-nums">MKT-KMR</span></button>
               </div>
             </div>
           </form>
@@ -246,11 +246,12 @@
             <div class="grid grid-cols-2 gap-2.5">
               <div>
                 <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Lengkap</label>
-                <input type="text" id="regNama" required placeholder="Nama Lengkap" class="w-full px-2.5 py-1.5 text-xs bg-white border border-brand-200 rounded-xl focus:border-brand-500 outline-none" />
+                <input type="text" id="regNama" required oninput="updateSignupUserCode()" placeholder="Nama Lengkap" class="w-full px-2.5 py-1.5 text-xs bg-white border border-brand-200 rounded-xl focus:border-brand-500 outline-none" />
               </div>
               <div>
-                <label class="block text-[11px] font-semibold text-slate-600 mb-1">NIK</label>
-                <input type="text" id="regNik" required placeholder="20260412" class="w-full px-2.5 py-1.5 text-xs bg-white border border-brand-200 rounded-xl focus:border-brand-500 outline-none uppercase" />
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">User Code (Otomatis)</label>
+                <input type="text" id="regNik" required readonly placeholder="Otomatis" title="User Code singkat otomatis dari Nama, Divisi/Role & Cabang" class="w-full px-2.5 py-1.5 text-xs bg-slate-50 border border-brand-200 rounded-xl outline-none uppercase font-bold text-brand-700 tracking-wide cursor-not-allowed" />
+                <p class="text-[9px] text-slate-400 mt-0.5 leading-tight">Otomatis: Nama-Unit/Cabang</p>
               </div>
             </div>
 
@@ -276,12 +277,12 @@
 
             <div id="regSubDivisiWrap" class="hidden animate-fade-up">
               <label class="block text-[11px] font-semibold text-slate-600 mb-1">Jabatan / Plot Fungsi</label>
-              <select id="regSubDivisi" class="w-full px-2.5 py-1.5 text-xs bg-white border border-brand-200 rounded-xl focus:border-brand-500 outline-none"></select>
+              <select id="regSubDivisi" onchange="updateSignupUserCode()" class="w-full px-2.5 py-1.5 text-xs bg-white border border-brand-200 rounded-xl focus:border-brand-500 outline-none"></select>
             </div>
 
             <div id="regCabangWrap" class="animate-fade-up">
               <label class="block text-[11px] font-semibold text-slate-600 mb-1">Unit Cabang</label>
-              <select id="regCabang" class="w-full px-2.5 py-1.5 text-xs bg-white border border-brand-200 rounded-xl focus:border-brand-500 outline-none">
+              <select id="regCabang" onchange="updateSignupUserCode()" class="w-full px-2.5 py-1.5 text-xs bg-white border border-brand-200 rounded-xl focus:border-brand-500 outline-none">
                 <option value="Bogor">Bogor</option>
                 <option value="Yogya">Yogya</option>
                 <option value="Lampung">Lampung</option>
@@ -334,7 +335,7 @@
         </div>
 
         <div class="flex items-center gap-2 sm:gap-2.5">
-          <button onclick="toggleSopDrawer(true)" class="px-2.5 py-1.5 rounded-xl border border-brand-200 hover:bg-brand-50 text-brand-700 bg-white text-xs font-semibold flex items-center gap-1.5 transition active:scale-95">
+          <button id="btnSopDrawer" type="button" disabled aria-disabled="true" title="SOP sementara dinonaktifkan" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-100 text-slate-400 text-xs font-semibold flex items-center gap-1.5 cursor-not-allowed opacity-60">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
             <span class="hidden sm:inline">SOP</span>
           </button>
@@ -616,10 +617,14 @@
                 <span id="homeRoResumeMarginBadge" class="px-1.5 py-0.2 rounded-full bg-slate-100 border border-slate-200 text-[9px] font-bold text-slate-700 tabular-nums">Margin: 0%</span>
               </div>
 
-              <div class="grid grid-cols-3 gap-1 text-[10.5px]">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 text-[10.5px]">
                 <div class="bg-slate-50/90 rounded-md px-2 py-1 border border-slate-200/70 leading-tight">
                   <p class="text-[8.5px] text-slate-500 font-semibold">Jml Rombongan</p>
                   <div id="homeRoResCount" class="font-extrabold text-slate-800 tabular-nums">0</div>
+                </div>
+                <div class="bg-slate-50/90 rounded-md px-2 py-1 border border-slate-200/70 leading-tight" title="Jumlah siswa tanpa pendamping">
+                  <p class="text-[8.5px] text-slate-500 font-semibold">Jml Siswa</p>
+                  <div id="homeRoResSiswa" class="font-extrabold text-slate-800 tabular-nums">0</div>
                 </div>
                 <div class="bg-slate-50/90 rounded-md px-2 py-1 border border-slate-200/70 leading-tight">
                   <p class="text-[8.5px] text-slate-500 font-semibold">Pendapatan</p>
@@ -638,6 +643,7 @@
                       <tr>
                         <th class="py-1 px-1.5 whitespace-nowrap">Periode Selesai</th>
                         <th class="py-1 px-1.5 text-center whitespace-nowrap">Jml</th>
+                        <th class="py-1 px-1.5 text-center whitespace-nowrap" title="Jumlah siswa tanpa pendamping">Siswa</th>
                         <th class="py-1 px-1.5 text-right whitespace-nowrap">Pendapatan</th>
                         <th class="py-1 px-1.5 text-right whitespace-nowrap">Laba</th>
                         <th class="py-1 px-1.5 text-center whitespace-nowrap">Margin</th>
@@ -1643,7 +1649,7 @@
             <table class="w-full text-left border-collapse text-xs">
               <thead>
                 <tr class="bg-brand-100/40 border-b border-brand-200/60 text-[10px] font-bold uppercase text-slate-500">
-                  <th class="py-2.5 px-4">NIK &amp; Nama</th>
+                  <th class="py-2.5 px-4">User Code &amp; Nama</th>
                   <th class="py-2.5 px-4">Divisi</th>
                   <th class="py-2.5 px-4">Plot Anggaran</th>
                   <th class="py-2.5 px-4">Role Final</th>
@@ -1833,7 +1839,7 @@
               <thead>
                 <tr class="bg-brand-100/40 border-b border-brand-200/60 text-[10px] font-bold uppercase text-slate-500">
                   <th class="py-2.5 px-4">Waktu</th>
-                  <th class="py-2.5 px-4">NIK &amp; Nama</th>
+                  <th class="py-2.5 px-4">User Code &amp; Nama</th>
                   <th class="py-2.5 px-4">Divisi / Role</th>
                   <th class="py-2.5 px-4">Aktivitas</th>
                   <th class="py-2.5 px-4">Status</th>
@@ -2912,7 +2918,7 @@
     </div>
   </div>
 
-  <!-- MODAL: PROFIL PENGGUNA (NAMA, NIK, AKSES GANTI PASSWORD) -->
+  <!-- MODAL: PROFIL PENGGUNA (NAMA, USER CODE, AKSES GANTI PASSWORD) -->
   <div id="profileModal" class="hidden fixed inset-0 bg-slate-900/35 backdrop-blur-xs z-50 flex items-center justify-center p-4 no-print">
     <div class="bg-surface-card rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-xl border border-brand-200 animate-fade-up space-y-4">
       <div class="flex items-start justify-between gap-2 pb-3 border-b border-brand-100">
@@ -2922,7 +2928,7 @@
           </div>
           <div>
             <h3 class="font-display font-bold text-base text-slate-800 leading-tight">Profil Pengguna</h3>
-            <p class="text-[11px] text-slate-500">Perbarui nama lengkap, NIK, atau keamanan kata sandi akun Anda.</p>
+            <p class="text-[11px] text-slate-500">Perbarui nama lengkap, User Code, atau keamanan kata sandi akun Anda.</p>
           </div>
         </div>
         <button type="button" onclick="closeModal('profileModal')" class="p-1.5 rounded-lg text-slate-400 hover:bg-brand-100/60 hover:text-slate-700 transition">
@@ -2951,8 +2957,8 @@
           <input type="text" id="profileNameInput" required maxlength="120" placeholder="Masukkan nama lengkap" class="w-full px-3 py-2 text-xs bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-500" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">NIK</label>
-          <input type="text" id="profileNikInput" required maxlength="40" placeholder="Masukkan NIK" class="w-full px-3 py-2 text-xs bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-500 tabular-nums" />
+          <label class="block text-xs font-semibold text-slate-600 mb-1">User Code</label>
+          <input type="text" id="profileNikInput" required maxlength="40" placeholder="Masukkan User Code" class="w-full px-3 py-2 text-xs bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-500 uppercase font-semibold tracking-wide" />
         </div>
         <div class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-white border border-slate-200">
           <div class="flex items-center gap-2 min-w-0">
@@ -3137,23 +3143,121 @@
       });
     }
 
+    const USER_CODE_BRANCH_MAP = {
+      "Semua Cabang": "ALL",
+      "Bogor": "BGR",
+      "Yogya": "YGY",
+      "Yogyakarta": "YGY",
+      "Lampung": "LPG",
+      "Medan": "MDN",
+      "Makassar": "MKS",
+      "Bekasi": "BKS",
+      "Semarang": "SMG",
+      "Surabaya": "SBY",
+      "Solo": "SLO",
+      "Bandung": "BDG",
+      "Pare": "PRE"
+    };
+
+    function getUserCodeBranchSuffix(cabang) {
+      const clean = String(cabang || "").trim();
+      if (!clean || clean === "Semua Cabang") return "ALL";
+      if (USER_CODE_BRANCH_MAP[clean]) return USER_CODE_BRANCH_MAP[clean];
+      const alpha = clean.toUpperCase().replace(/[^A-Z0-9]/g, "");
+      return (alpha.slice(0, 3) || "CBG");
+    }
+
+    function getShortFirstName(namaLengkap) {
+      const cleaned = String(namaLengkap || "")
+        .replace(/\(.*?\)/g, "")
+        .trim()
+        .split(/\s+/)[0] || "";
+      const alpha = cleaned.toUpperCase().replace(/[^A-Z0-9]/g, "");
+      if (!alpha) return "";
+      return alpha.slice(0, 5);
+    }
+
+    function generateUserCode({ namaLengkap, divisi, subDivisi, role, cabang } = {}) {
+      const d = String(divisi || "").trim();
+      const s = String(subDivisi || "").trim();
+      const r = String(role || "").trim();
+      const nameTag = getShortFirstName(namaLengkap);
+      const isBranch = (d === "Cabang" || r === "Staf Cabang" || r === "Kepala Cabang" || r === "Cabang");
+
+      let suffix = "KEU";
+      if (isBranch) {
+        suffix = getUserCodeBranchSuffix(cabang);
+      } else if (d === "BOT") {
+        if (s === "GA-BOT") suffix = "GA";
+        else if (s === "Edukasi-BOT") suffix = "EDU";
+        else if (s === "HR-BOT") suffix = "HR";
+        else suffix = "BOT";
+      } else if (d === "Komersil") {
+        if (s === "Selling-Komersial") suffix = "SEL";
+        else if (s === "Marketing-Komersial") suffix = "MKT";
+        else suffix = "KMR";
+      } else if (d === "Keuangan") {
+        suffix = r === "Administrator" ? "ADM" : "KEU";
+      }
+
+      if (nameTag) return `${nameTag}-${suffix}`;
+
+      // Fallback singkat bila nama belum diisi
+      if (r === "Administrator") return "ADM-KEU";
+      if (s === "Manajer BOT") return "MGR-BOT";
+      if (s === "GA-BOT") return "GA-BOT";
+      if (s === "Edukasi-BOT") return "EDU-BOT";
+      if (s === "HR-BOT") return "HR-BOT";
+      if (s === "Manajer Komersial") return "MGR-KMR";
+      if (s === "Selling-Komersial") return "SEL-KMR";
+      if (s === "Marketing-Komersial") return "MKT-KMR";
+      if (r === "Kepala Cabang") return `KCB-${suffix}`;
+      if (isBranch) return `STF-${suffix}`;
+      if (d === "Keuangan" && r === "Manajemen") return "MGR-KEU";
+      return "STF-KEU";
+    }
+
+    function generateUniqueUserCode(opts, existingList) {
+      const base = generateUserCode(opts);
+      const list = Array.isArray(existingList) ? existingList : [];
+      const taken = new Set(list.map(a => String(a.nik || "").toUpperCase()));
+      if (!taken.has(base)) return base;
+      let idx = 2;
+      while (taken.has(`${base}${idx}`)) idx += 1;
+      return `${base}${idx}`;
+    }
+
+    function updateSignupUserCode() {
+      const regNikEl = document.getElementById("regNik");
+      if (!regNikEl) return;
+      const namaLengkap = document.getElementById("regNama")?.value || "";
+      const divisi = document.getElementById("regDivisi")?.value || "Cabang";
+      const isMgmtDiv = (divisi === "BOT" || divisi === "Komersil");
+      const subDivisi = isMgmtDiv ? (document.getElementById("regSubDivisi")?.value || "") : "";
+      const role = isMgmtDiv ? "Manajemen" : (document.getElementById("regRole")?.value || "Staf Cabang");
+      const cabang = (divisi === "Cabang" || role === "Staf Cabang" || role === "Kepala Cabang")
+        ? (document.getElementById("regCabang")?.value || "Bogor")
+        : "Semua Cabang";
+      regNikEl.value = generateUniqueUserCode({ namaLengkap, divisi, subDivisi, role, cabang }, demoAccounts);
+    }
+
     let demoAccounts = [
-      { nik: "ADMIN001", password: "admin123", namaLengkap: "Administrator Keuangan",    divisi: "Keuangan", subDivisi: "",                    roleDiajukan: "Administrator", roleFinal: "Administrator", cabang: "Semua Cabang", statusAkun: "Aktif" },
-      { nik: "BOT001",   password: "bot123",   namaLengkap: "Manajer BOT",               divisi: "BOT",      subDivisi: "Manajer BOT",         roleDiajukan: "Manajemen",     roleFinal: "Manajemen",     cabang: "Semua Cabang", statusAkun: "Aktif" },
-      { nik: "BOTGA01",  password: "bot123",   namaLengkap: "Staf GA-BOT",               divisi: "BOT",      subDivisi: "GA-BOT",              roleDiajukan: "Manajemen",     roleFinal: "Manajemen",     cabang: "Semua Cabang", statusAkun: "Aktif" },
-      { nik: "BOTEDU01", password: "bot123",   namaLengkap: "Staf Edukasi-BOT",          divisi: "BOT",      subDivisi: "Edukasi-BOT",         roleDiajukan: "Manajemen",     roleFinal: "Manajemen",     cabang: "Semua Cabang", statusAkun: "Aktif" },
-      { nik: "BOTHR01",  password: "bot123",   namaLengkap: "Staf HR-BOT",               divisi: "BOT",      subDivisi: "HR-BOT",              roleDiajukan: "Manajemen",     roleFinal: "Manajemen",     cabang: "Semua Cabang", statusAkun: "Aktif" },
-      { nik: "KMR001",   password: "kmr123",   namaLengkap: "Manajer Komersial",         divisi: "Komersil", subDivisi: "Manajer Komersial",   roleDiajukan: "Manajemen",     roleFinal: "Manajemen",     cabang: "Semua Cabang", statusAkun: "Aktif" },
-      { nik: "KMRSEL01", password: "kmr123",   namaLengkap: "Staf Selling-Komersial",    divisi: "Komersil", subDivisi: "Selling-Komersial",   roleDiajukan: "Manajemen",     roleFinal: "Manajemen",     cabang: "Semua Cabang", statusAkun: "Aktif" },
-      { nik: "KMRMKT01", password: "kmr123",   namaLengkap: "Staf Marketing-Komersial",  divisi: "Komersil", subDivisi: "Marketing-Komersial", roleDiajukan: "Manajemen",     roleFinal: "Manajemen",     cabang: "Semua Cabang", statusAkun: "Aktif" },
-      { nik: "KCB001",   password: "kcb123",   namaLengkap: "Kepala Cabang Bogor",       divisi: "Cabang",   subDivisi: "",                    roleDiajukan: "Kepala Cabang", roleFinal: "Kepala Cabang", cabang: "Bogor",        statusAkun: "Aktif" },
-      { nik: "STF001",   password: "stf123",   namaLengkap: "Staf Cabang Bogor",         divisi: "Cabang",   subDivisi: "",                    roleDiajukan: "Staf Cabang",   roleFinal: "Staf Cabang",   cabang: "Bogor",        statusAkun: "Aktif" },
-      { nik: "STF009",   password: "stf123",   namaLengkap: "Siti Aminah (Baru)",        divisi: "Cabang",   subDivisi: "",                    roleDiajukan: "Staf Cabang",   roleFinal: "Staf Cabang",   cabang: "Yogya",        statusAkun: "Pending" }
+      { nik: "ADM-KEU",  password: "admin123", namaLengkap: "Administrator Keuangan",    divisi: "Keuangan", subDivisi: "",                    roleDiajukan: "Administrator", roleFinal: "Administrator", cabang: "Semua Cabang", statusAkun: "Aktif" },
+      { nik: "MGR-BOT",  password: "bot123",   namaLengkap: "Manajer BOT",               divisi: "BOT",      subDivisi: "Manajer BOT",         roleDiajukan: "Manajemen",     roleFinal: "Manajemen",     cabang: "Semua Cabang", statusAkun: "Aktif" },
+      { nik: "GA-BOT",   password: "bot123",   namaLengkap: "Staf GA-BOT",               divisi: "BOT",      subDivisi: "GA-BOT",              roleDiajukan: "Manajemen",     roleFinal: "Manajemen",     cabang: "Semua Cabang", statusAkun: "Aktif" },
+      { nik: "EDU-BOT",  password: "bot123",   namaLengkap: "Staf Edukasi-BOT",          divisi: "BOT",      subDivisi: "Edukasi-BOT",         roleDiajukan: "Manajemen",     roleFinal: "Manajemen",     cabang: "Semua Cabang", statusAkun: "Aktif" },
+      { nik: "HR-BOT",   password: "bot123",   namaLengkap: "Staf HR-BOT",               divisi: "BOT",      subDivisi: "HR-BOT",              roleDiajukan: "Manajemen",     roleFinal: "Manajemen",     cabang: "Semua Cabang", statusAkun: "Aktif" },
+      { nik: "MGR-KMR",  password: "kmr123",   namaLengkap: "Manajer Komersial",         divisi: "Komersil", subDivisi: "Manajer Komersial",   roleDiajukan: "Manajemen",     roleFinal: "Manajemen",     cabang: "Semua Cabang", statusAkun: "Aktif" },
+      { nik: "SEL-KMR",  password: "kmr123",   namaLengkap: "Staf Selling-Komersial",    divisi: "Komersil", subDivisi: "Selling-Komersial",   roleDiajukan: "Manajemen",     roleFinal: "Manajemen",     cabang: "Semua Cabang", statusAkun: "Aktif" },
+      { nik: "MKT-KMR",  password: "kmr123",   namaLengkap: "Staf Marketing-Komersial",  divisi: "Komersil", subDivisi: "Marketing-Komersial", roleDiajukan: "Manajemen",     roleFinal: "Manajemen",     cabang: "Semua Cabang", statusAkun: "Aktif" },
+      { nik: "KCB-BGR",  password: "kcb123",   namaLengkap: "Kepala Cabang Bogor",       divisi: "Cabang",   subDivisi: "",                    roleDiajukan: "Kepala Cabang", roleFinal: "Kepala Cabang", cabang: "Bogor",        statusAkun: "Aktif" },
+      { nik: "STF-BGR",  password: "stf123",   namaLengkap: "Staf Cabang Bogor",         divisi: "Cabang",   subDivisi: "",                    roleDiajukan: "Staf Cabang",   roleFinal: "Staf Cabang",   cabang: "Bogor",        statusAkun: "Aktif" },
+      { nik: "SITI-YGY", password: "stf123",   namaLengkap: "Siti Aminah (Baru)",        divisi: "Cabang",   subDivisi: "",                    roleDiajukan: "Staf Cabang",   roleFinal: "Staf Cabang",   cabang: "Yogya",        statusAkun: "Pending" }
     ];
 
     let demoAuditLogs = [
-      { Timestamp: "17/12/2026 09:15:00", NIK: "ADMIN001", Nama_Lengkap: "Administrator Keuangan", Role: "Keuangan / Administrator", Aktivitas: "Login Dashboard", Status: "Berhasil" },
-      { Timestamp: "17/12/2026 09:30:12", NIK: "STF009",   Nama_Lengkap: "Siti Aminah (Baru)",     Role: "Cabang / Staf Cabang",     Aktivitas: "Pendaftaran Akun Baru", Status: "Pending" }
+      { Timestamp: "17/12/2026 09:15:00", NIK: "ADM-KEU",  Nama_Lengkap: "Administrator Keuangan", Role: "Keuangan / Administrator", Aktivitas: "Login Dashboard", Status: "Berhasil" },
+      { Timestamp: "17/12/2026 09:30:12", NIK: "SITI-YGY", Nama_Lengkap: "Siti Aminah (Baru)",     Role: "Cabang / Staf Cabang",     Aktivitas: "Pendaftaran Akun Baru", Status: "Pending" }
     ];
 
     const MONTH_NAMES = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
@@ -3892,47 +3996,63 @@
       });
     }
 
-    function loadDemoProposals(budgetSeed) {
+    const RAB_PROPOSAL_LS_KEY = "kilc_rab_proposal_v4";
+    const RAB_SETTLEMENT_LS_KEY = "kilc_rab_settlement_v4";
+    const RAB_LPJ_RESET_FLAG = "kilc_rab_lpj_anggaran_cleared_v1";
+
+    function runOnceClearLegacyRabLpjData() {
       try {
-        const storedV3 = JSON.parse(localStorage.getItem("kilc_rab_proposal_v3") || "null");
-        if (Array.isArray(storedV3) && storedV3.length) return normalizeProposalRecords(storedV3);
-        const storedLegacy = JSON.parse(localStorage.getItem("kilc_rab_proposal_v2") || localStorage.getItem("kilc_rab_proposal_v1") || "null");
-        if (Array.isArray(storedLegacy) && storedLegacy.length) {
-          const migrated = normalizeProposalRecords(storedLegacy);
-          saveDemoProposals(migrated);
-          return migrated;
+        if (localStorage.getItem(RAB_LPJ_RESET_FLAG) === "1") return;
+        ["kilc_rab_proposal_v1", "kilc_rab_proposal_v2", "kilc_rab_proposal_v3",
+         "kilc_rab_settlement_v1", "kilc_rab_settlement_v2", "kilc_rab_settlement_v3"].forEach(k => {
+          localStorage.removeItem(k);
+        });
+        const oldParafs = JSON.parse(localStorage.getItem("kilc_doc_paraf_v1") || "null");
+        if (oldParafs && typeof oldParafs === "object") {
+          const filteredParafs = {};
+          Object.keys(oldParafs).forEach(docNo => {
+            const isRoDoc = /\/(RAB|LPJ)-(RO|GOES|GOTO|ODV|Goes to)\//i.test(String(docNo || ""));
+            const isRegRabLpj = /\/(RAB|LPJ)-/i.test(String(docNo || "")) && !isRoDoc;
+            if (!isRegRabLpj) filteredParafs[docNo] = oldParafs[docNo];
+          });
+          localStorage.setItem("kilc_doc_paraf_v1", JSON.stringify(filteredParafs));
         }
+        localStorage.setItem(RAB_PROPOSAL_LS_KEY, JSON.stringify([]));
+        localStorage.setItem(RAB_SETTLEMENT_LS_KEY, JSON.stringify([]));
+        localStorage.setItem(RAB_LPJ_RESET_FLAG, "1");
       } catch (e) {}
-      const fresh = buildDemoProposals(budgetSeed || DEMO_BUDGET);
-      saveDemoProposals(fresh);
-      return fresh;
+    }
+
+    function loadDemoProposals() {
+      runOnceClearLegacyRabLpjData();
+      try {
+        const stored = JSON.parse(localStorage.getItem(RAB_PROPOSAL_LS_KEY) || "null");
+        if (Array.isArray(stored)) return normalizeProposalRecords(stored);
+      } catch (e) {}
+      saveDemoProposals([]);
+      return [];
     }
 
     function saveDemoProposals(list) {
-      try { localStorage.setItem("kilc_rab_proposal_v3", JSON.stringify(list)); } catch (e) {}
+      try { localStorage.setItem(RAB_PROPOSAL_LS_KEY, JSON.stringify(list)); } catch (e) {}
     }
 
-    function loadDemoSettlements(budgetSeed) {
+    function loadDemoSettlements() {
+      runOnceClearLegacyRabLpjData();
       try {
-        const storedV3 = JSON.parse(localStorage.getItem("kilc_rab_settlement_v3") || "null");
-        if (Array.isArray(storedV3) && storedV3.length) return normalizeSettlementRecords(storedV3);
-        const storedLegacy = JSON.parse(localStorage.getItem("kilc_rab_settlement_v2") || localStorage.getItem("kilc_rab_settlement_v1") || "null");
-        if (Array.isArray(storedLegacy) && storedLegacy.length) {
-          const migrated = normalizeSettlementRecords(storedLegacy);
-          saveDemoSettlements(migrated);
-          return migrated;
-        }
+        const stored = JSON.parse(localStorage.getItem(RAB_SETTLEMENT_LS_KEY) || "null");
+        if (Array.isArray(stored)) return normalizeSettlementRecords(stored);
       } catch (e) {}
-      const fresh = buildDemoSettlementsFromBudget(budgetSeed || DEMO_BUDGET);
-      saveDemoSettlements(fresh);
-      return fresh;
+      saveDemoSettlements([]);
+      return [];
     }
 
     function saveDemoSettlements(list) {
-      try { localStorage.setItem("kilc_rab_settlement_v3", JSON.stringify(list)); } catch (e) {}
+      try { localStorage.setItem(RAB_SETTLEMENT_LS_KEY, JSON.stringify(list)); } catch (e) {}
     }
 
     function loadDocParafs() {
+      runOnceClearLegacyRabLpjData();
       try {
         const stored = JSON.parse(localStorage.getItem("kilc_doc_paraf_v1") || "null");
         if (stored && typeof stored === "object") return stored;
@@ -4228,6 +4348,7 @@
           subEl.required = false;
         }
       }
+      updateSignupUserCode();
     }
 
     function togglePass(id) {
@@ -4254,7 +4375,7 @@
         if (IS_DEMO_MODE) {
           await new Promise(r => setTimeout(r, 300));
           const acc = demoAccounts.find(a => a.nik === nik && a.password === password);
-          if (!acc) throw new Error("NIK atau Kata Sandi tidak sesuai.");
+          if (!acc) throw new Error("User Code atau Kata Sandi tidak sesuai.");
           if (acc.statusAkun === "Pending") throw new Error("Akun masih PENDING. Menunggu persetujuan Admin.");
           if (acc.statusAkun !== "Aktif") throw new Error("Akses akun berstatus " + acc.statusAkun + ".");
 
@@ -4263,7 +4384,7 @@
           DEMO_PROPOSALS = loadDemoProposals(DEMO_BUDGET);
           DEMO_SETTLEMENTS = loadDemoSettlements(DEMO_BUDGET);
           state.user = { nik: acc.nik, namaLengkap: acc.namaLengkap, divisi: acc.divisi, subDivisi: acc.subDivisi || "", role: acc.roleFinal, cabang: acc.cabang, sessionKey: "demo-token" };
-          state.financeData = acc.divisi === "Cabang" ? DEMO_FINANCE.filter(f => f.Cabang === acc.cabang) : DEMO_FINANCE;
+          state.financeData = canViewFinanceReport(state.user) ? DEMO_FINANCE : [];
           state.budgetData = acc.divisi === "Cabang" ? DEMO_BUDGET.filter(b => b.Cabang === acc.cabang) : DEMO_BUDGET;
           state.proposals = acc.divisi === "Cabang" ? DEMO_PROPOSALS.filter(p => p.Cabang === acc.cabang) : DEMO_PROPOSALS;
           state.settlements = acc.divisi === "Cabang" ? DEMO_SETTLEMENTS.filter(s => s.Cabang === acc.cabang) : DEMO_SETTLEMENTS;
@@ -4313,13 +4434,15 @@
     async function handleSignUp(e) {
       e.preventDefault();
       const namaLengkap = document.getElementById("regNama").value.trim();
-      const nik = document.getElementById("regNik").value.trim().toUpperCase();
       const divisi = document.getElementById("regDivisi").value;
       const isMgmtDiv = (divisi === "BOT" || divisi === "Komersil");
       const subDivisi = isMgmtDiv ? (document.getElementById("regSubDivisi")?.value || "") : "";
       const role = isMgmtDiv ? "Manajemen" : document.getElementById("regRole").value;
       const cabang = (divisi === "Cabang" || role === "Staf Cabang" || role === "Cabang" || role === "Kepala Cabang")
         ? document.getElementById("regCabang").value : "Semua Cabang";
+      const nik = generateUniqueUserCode({ namaLengkap, divisi, subDivisi, role, cabang }, demoAccounts);
+      const regNikEl = document.getElementById("regNik");
+      if (regNikEl) regNikEl.value = nik;
       const password = document.getElementById("regPass").value;
       const confirm = document.getElementById("regPassConfirm").value;
       const alertBox = document.getElementById("signupAlert");
@@ -4334,11 +4457,12 @@
 
       try {
         if (IS_DEMO_MODE) {
-          if (demoAccounts.some(a => a.nik === nik)) throw new Error("NIK sudah terdaftar.");
+          if (demoAccounts.some(a => a.nik === nik)) throw new Error("User Code sudah terdaftar.");
           demoAccounts.push({ nik, password, namaLengkap, divisi, subDivisi, roleDiajukan: role, roleFinal: role, cabang, statusAkun: "Pending" });
-          showToast("Pendaftaran berhasil! Menunggu persetujuan Administrator.", "success");
+          showToast(`Pendaftaran berhasil! User Code Anda: ${nik} (menunggu persetujuan Admin).`, "success");
           e.target.reset();
           switchAuthTab("login");
+          document.getElementById("loginNik").value = nik;
         } else {
           const res = await fetch(WEB_APP_URL, {
             method: "POST",
@@ -4357,15 +4481,29 @@
       }
     }
 
+    function canViewFinanceReport(user = state.user) {
+      if (!user) return false;
+      const role = String(user.role || user.roleFinal || "");
+      const div = String(user.divisi || "");
+      const sub = String(user.subDivisi || "");
+      if (role === "Administrator") return true;
+      if (sub === "Manajer BOT" || sub === "Manajer Komersial" || sub === "Manajer Keuangan") return true;
+      if (div === "Keuangan" && role === "Manajemen") return true;
+      if (/^manajer\b/i.test(sub)) return true;
+      return false;
+    }
+
     function getAllowedMainTabs() {
       const u = state.user;
       if (!u) return ["launcher"];
-      if (u.role === "Administrator") return ["launcher", "finance", "budget", "rombongan", "tax", "compliance", "admin"];
-      if (u.divisi === "Keuangan") return ["launcher", "finance", "budget", "rombongan", "tax", "compliance"];
-      if (isStaffBranchUser()) return ["launcher", "budget", "rombongan", "tax"];
-      if (isHeadBranchUser()) return ["launcher", "finance", "budget", "rombongan", "tax", "compliance"];
-      // Manajemen (Divisi BOT & Divisi Komersial) = Viewer All Data Keuangan + Anggaran + Rombongan + Kalkulasi + Utama
-      return ["launcher", "finance", "budget", "rombongan", "tax"];
+      const tabs = ["launcher"];
+      if (canViewFinanceReport(u)) tabs.push("finance");
+      tabs.push("budget", "rombongan", "tax");
+      if (u.role === "Administrator" || u.divisi === "Keuangan" || isHeadBranchUser()) {
+        tabs.push("compliance");
+      }
+      if (u.role === "Administrator") tabs.push("admin");
+      return tabs;
     }
 
     function enterDashboard() {
@@ -4382,7 +4520,7 @@
 
       // Hanya Divisi Keuangan (Administrator/Keuangan) yang dapat mengedit data Keuangan & Pagu master
       const isFinanceDiv = (u.divisi === "Keuangan");
-      document.getElementById("btnEditFinance").classList.toggle("hidden", !isFinanceDiv);
+      document.getElementById("btnEditFinance").classList.toggle("hidden", !(isFinanceDiv && canViewFinanceReport(u)));
       document.getElementById("btnEditBudget").classList.toggle("hidden", !isFinanceDiv);
       const btnQuickAdd = document.getElementById("btnQuickAddBudgetMonth");
       if (btnQuickAdd) btnQuickAdd.classList.toggle("hidden", !isFinanceDiv);
@@ -4454,7 +4592,7 @@
         state.rombonganRabs = loadLocalRombonganRabs();
         state.rombonganLpjs = loadLocalRombonganLpjs();
       }
-      renderFinanceView();
+      if (canViewFinanceReport()) renderFinanceView();
       renderHomeResume();
       renderRombonganView();
       updateHomeRombonganStats();
@@ -4494,7 +4632,7 @@
     function refreshAllActiveViewsFromCloud() {
       syncBudgetUsedFromSettlements();
       updateBudgetSubBadges();
-      renderFinanceView();
+      if (canViewFinanceReport()) renderFinanceView();
       renderBudgetView();
       renderProposalView();
       renderSettlementView();
@@ -4853,6 +4991,7 @@
       if (!state.user) return;
       const isStaff = isStaffBranchUser();
       const isHead = isHeadBranchUser();
+      const canSeeFinance = canViewFinanceReport();
       const activeVal = getActiveHomePeriodValue();
       const months = getPeriodMonths(state.homePeriodMode, activeVal);
       const monthCount = months.length;
@@ -4864,14 +5003,14 @@
       const finWrap = document.getElementById("homeFinanceKpiWrap");
       const openFinBtn = document.getElementById("homeBtnOpenFinance");
 
-      if (titleEl) titleEl.textContent = isStaff ? "Resume Anggaran" : "Resume Keuangan";
+      if (titleEl) titleEl.textContent = canSeeFinance ? "Resume Keuangan" : "Resume Anggaran";
       if (scopeEl) scopeEl.textContent = (isStaff || isHead) ? `Cabang ${state.user.cabang}` : "Semua Cabang (Viewer)";
       if (scopeEl && state.user.role === "Administrator") scopeEl.textContent = "Semua Cabang (Admin)";
       if (periodEl) periodEl.textContent = `${periodLabel} • ${monthCount} Bulan • Ringkasan otomatis`;
-      if (finWrap) finWrap.classList.toggle("hidden", isStaff);
-      if (openFinBtn) openFinBtn.classList.toggle("hidden", isStaff);
+      if (finWrap) finWrap.classList.toggle("hidden", !canSeeFinance);
+      if (openFinBtn) openFinBtn.classList.toggle("hidden", !canSeeFinance);
 
-      if (!isStaff) {
+      if (canSeeFinance) {
         const rawRows = state.financeData.filter(r => Number(r.Tahun) === Number(state.homeYear) && months.includes(Number(r.Bulan)));
         const rows = aggregateFinanceByBranch(rawRows);
         const reg = rows.reduce((s, r) => s + Number(r.Pendapatan_Reguler || 0), 0);
@@ -4991,9 +5130,26 @@
       return null;
     }
 
+    function getRoLpjSiswaOnly(lpj) {
+      if (!lpj) return 0;
+      const fromLpj = Number(lpj?.payload?.pendapatan?.siswaQty);
+      if (Number.isFinite(fromLpj) && fromLpj > 0) return Math.round(fromLpj);
+      const fromPart = Number(lpj?.payload?.partisipan?.siswa);
+      if (Number.isFinite(fromPart) && fromPart > 0) return Math.round(fromPart);
+      if (lpj.rabNo) {
+        const refRab = (state.rombonganRabs || []).find(r => r.rabNo === lpj.rabNo);
+        if (refRab) {
+          const rSiswa = Number(refRab?.payload?.partisipan?.siswa ?? refRab?.payload?.pendapatan?.siswaQty ?? 0);
+          if (Number.isFinite(rSiswa) && rSiswa > 0) return Math.round(rSiswa);
+        }
+      }
+      return 0;
+    }
+
     function renderHomeRombonganResume() {
       const tbody = document.getElementById("homeRoResTbody");
       const elCount = document.getElementById("homeRoResCount");
+      const elSiswa = document.getElementById("homeRoResSiswa");
       const elRev = document.getElementById("homeRoResRev");
       const elProf = document.getElementById("homeRoResProfit");
       const elMargin = document.getElementById("homeRoResumeMarginBadge");
@@ -5010,27 +5166,31 @@
 
       // Kelompokkan berdasarkan periode selesai (tahun & bulan periodeAkhir)
       const periodMap = new Map();
-      let totCount = 0, totRev = 0, totProf = 0;
+      let totCount = 0, totSiswa = 0, totRev = 0, totProf = 0;
 
       lpjs.forEach(l => {
         const ym = getRoPeriodEndYm(l);
         if (!ym) return;
         if (ym.year !== activeYear || !allowedMonths.includes(ym.monthIdx)) return;
         const key = `${ym.year}-${String(ym.monthIdx + 1).padStart(2, "0")}`;
+        const siswaOnly = getRoLpjSiswaOnly(l);
         if (!periodMap.has(key)) {
-          periodMap.set(key, { key, year: ym.year, monthIdx: ym.monthIdx, count: 0, rev: 0, profit: 0 });
+          periodMap.set(key, { key, year: ym.year, monthIdx: ym.monthIdx, count: 0, siswa: 0, rev: 0, profit: 0 });
         }
         const g = periodMap.get(key);
         g.count += 1;
+        g.siswa += siswaOnly;
         g.rev += Number(l.totalPendapatan || 0);
         g.profit += Number(l.realisasiLaba || 0);
         totCount += 1;
+        totSiswa += siswaOnly;
         totRev += Number(l.totalPendapatan || 0);
         totProf += Number(l.realisasiLaba || 0);
       });
 
       const totMargin = totRev > 0 ? (totProf / totRev) * 100 : 0;
       if (elCount) elCount.textContent = String(totCount);
+      if (elSiswa) elSiswa.textContent = String(totSiswa);
       if (elRev) elRev.textContent = fmtShort(totRev);
       if (elProf) {
         elProf.textContent = fmtShort(totProf);
@@ -5047,7 +5207,7 @@
 
       const sorted = Array.from(periodMap.values()).sort((a, b) => a.key.localeCompare(b.key));
       if (!sorted.length) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-3 px-2 text-center text-[10px] text-slate-400">Belum ada LPJ rombongan selesai pada periode ini.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="py-3 px-2 text-center text-[10px] text-slate-400">Belum ada LPJ rombongan selesai pada periode ini.</td></tr>`;
         return;
       }
       const monthNames = (typeof MONTH_SHORT !== "undefined" && Array.isArray(MONTH_SHORT))
@@ -5061,6 +5221,7 @@
           <tr class="hover:bg-slate-50/80">
             <td class="py-1 px-1.5 font-semibold text-slate-700 whitespace-nowrap">${escHtml(mLabel)}</td>
             <td class="py-1 px-1.5 text-center font-bold text-slate-800 tabular-nums">${g.count}</td>
+            <td class="py-1 px-1.5 text-center font-bold text-slate-700 tabular-nums" title="Jumlah siswa tanpa pendamping">${g.siswa}</td>
             <td class="py-1 px-1.5 text-right text-slate-700 tabular-nums whitespace-nowrap">${fmtShort(g.rev)}</td>
             <td class="py-1 px-1.5 text-right font-bold tabular-nums whitespace-nowrap ${g.profit < 0 ? "text-brand-700" : "text-[#3F5246]"}">${fmtShort(g.profit)}</td>
             <td class="py-1 px-1.5 text-center whitespace-nowrap">
@@ -6071,6 +6232,7 @@
     }
 
     function renderFinanceView() {
+      if (!canViewFinanceReport()) return;
       const selected = document.getElementById("finBranchFilter").value;
       const activeVal = getActiveFinancePeriodValue();
       const months = getPeriodMonths(state.finPeriodMode, activeVal);
@@ -7500,8 +7662,8 @@
         const parafMapGrp = state.docParafs[rabNo] || {};
         const signedCount = RAB_SIG_ORDER.filter(k => !!parafMapGrp[k]).length;
         const nextSigKey = getNextRequiredSigKey(parafMapGrp);
-        const nextSigMeta = nextSigKey ? getRabSigColumns(effectivePosForSig).find(c => c.key === nextSigKey) : null;
-        const autoApproveSlots = getAutoSignSlotsForUser(state.user, effectivePosForSig, "approve");
+        const nextSigMeta = nextSigKey ? getRabSigColumns(effectivePosForSig, "pengajuan").find(c => c.key === nextSigKey) : null;
+        const autoApproveSlots = getAutoSignSlotsForUser(state.user, effectivePosForSig, "approve", rabNo);
         const canAutoApprove = Boolean(nextSigKey && autoApproveSlots.includes(nextSigKey) && !parafMapGrp[nextSigKey]);
         const waitingSeqLabel = (nextSigKey && !canAutoApprove) ? `Menunggu: ${nextSigMeta ? nextSigMeta.title : nextSigKey}` : "";
 
@@ -7949,7 +8111,7 @@
       const docPos = head.docPos || extractDocPosFromNo(rabNo) || normalizeBudgetPos(head.Pos_Anggaran);
       const hasOnlyLM = docPos === "Operasional" && items.every(i => i.isListrikMember);
       const effPos = hasOnlyLM ? "Member" : docPos;
-      const slots = getAutoSignSlotsForUser(state.user, effPos, "approve");
+      const slots = getAutoSignSlotsForUser(state.user, effPos, "approve", rabNo);
       if (!slots.length) {
         return showToast("Anda tidak memiliki otorisasi persetujuan untuk jenis anggaran RAB ini.", "error");
       }
@@ -7959,7 +8121,7 @@
         return showToast("Seluruh 4 tanda tangan digital pada RAB ini sudah lengkap (pengesahan Direktur Utama menggunakan tanda tangan basah).", "info");
       }
       if (!slots.includes(nextKey)) {
-        const nextCol = getRabSigColumns(effPos).find(c => c.key === nextKey);
+        const nextCol = getRabSigColumns(effPos, "pengajuan").find(c => c.key === nextKey);
         return showToast(`Urutan tanda tangan wajib berurutan: menunggu persetujuan ${nextCol ? nextCol.title : nextKey} terlebih dahulu.`, "error");
       }
       if (isBudgetManagementUser()) {
@@ -8887,10 +9049,30 @@
       return `${prefix}${terbilangId(Math.abs(n)).replace(/\s+/g, " ").trim()} Rupiah`;
     }
 
-    function getRabSigColumns(docPos, docType = "pengajuan") {
-      const isLpj = docType === "penyelesaian";
+    function isLpjDocNo(docNo) {
+      return /\/LPJ-/i.test(String(docNo || ""));
+    }
+
+    function isLpjDocType(docType, docNo) {
+      const t = String(docType || "").toLowerCase();
+      if (t === "penyelesaian" || t === "ro_lpj" || t === "lpj") return true;
+      if (t === "pengajuan" || t === "ro_rab" || t === "rab") return false;
+      return isLpjDocNo(docNo);
+    }
+
+    function getRabStaffTitleForPos(docPos, isLpj) {
+      if (isLpj) return "Staf Keuangan Cabang";
       const norm = docPos && docPos !== "ALL" ? normalizeBudgetPos(docPos) : "ALL";
-      const staffTitle = "Staf Keuangan Cabang";
+      if (norm === "Operasional" || norm === "Inventaris") return "GA-BOT";
+      if (norm === "Member") return "Edukasi-BOT";
+      if (norm === "Marketing") return "Marketing-Komersial";
+      return "GA-BOT / Komersial";
+    }
+
+    function getRabSigColumns(docPos, docType = "pengajuan") {
+      const isLpj = isLpjDocType(docType);
+      const norm = docPos && docPos !== "ALL" ? normalizeBudgetPos(docPos) : "ALL";
+      const staffTitle = getRabStaffTitleForPos(norm, isLpj);
       const mgrTitle = isLpj
         ? "Manajer Keuangan"
         : norm === "Marketing" ? "Manajer Komersial"
@@ -8905,10 +9087,11 @@
       ];
     }
 
-    function getAutoSignSlotsForUser(user, docPos, eventType) {
+    function getAutoSignSlotsForUser(user, docPos, eventType, docNo = "") {
       if (!user) return [];
       const norm = docPos && docPos !== "ALL" ? normalizeBudgetPos(docPos) : "ALL";
       const role = user.role || "";
+      const div = user.divisi || "";
       const sub = user.subDivisi || "";
       if (eventType === "submit") {
         if (role === "Kepala Cabang") return ["kacab"];
@@ -8916,22 +9099,36 @@
       }
       // eventType === "approve" (Direktur Utama tidak memiliki akun user / khusus tanda tangan basah)
       if (role === "Kepala Cabang") return ["kacab"];
+      const isLpj = isLpjDocNo(docNo);
+      if (isLpj) {
+        // Pemeriksa LPJ khusus Divisi Keuangan (Staf Keuangan Cabang -> bot, Manajer Keuangan -> komersil)
+        if (div === "Keuangan") {
+          return (role === "Manajemen" || sub === "Manajer Keuangan") ? ["komersil"] : ["bot"];
+        }
+        return [];
+      }
+      // RAB (Reguler & Rombongan): Staf Keuangan Cabang TIDAK memeriksa RAB.
       if (role === "Manajemen") {
         if (norm === "Marketing") {
           if (sub === "Manajer Komersial") return ["komersil"];
-          if (sub === "Marketing-Komersial" || sub === "Selling-Komersial") return ["bot"];
+          if (sub === "Marketing-Komersial") return ["bot"];
+          return [];
+        }
+        if (norm === "Member") {
+          if (sub === "Manajer BOT") return ["komersil"];
+          if (sub === "Edukasi-BOT") return ["bot"];
+          return [];
+        }
+        if (norm === "Operasional" || norm === "Inventaris") {
+          if (sub === "Manajer BOT") return ["komersil"];
+          if (sub === "GA-BOT") return ["bot"];
           return [];
         }
         if (norm === "ALL") {
           if (sub === "Manajer BOT" || sub === "Manajer Komersial") return ["komersil"];
-          if (["GA-BOT", "HR-BOT", "Edukasi-BOT", "Marketing-Komersial", "Selling-Komersial"].includes(sub)) return ["bot"];
-          return ["komersil"];
+          if (["GA-BOT", "Edukasi-BOT", "Marketing-Komersial"].includes(sub)) return ["bot"];
+          return [];
         }
-        // OPS / INV / MEM
-        if (sub === "Manajer BOT") return ["komersil"]; // Manajer Cabang
-        if (sub === "GA-BOT" && (norm === "Operasional" || norm === "Inventaris")) return ["bot"];
-        if (sub === "HR-BOT" && norm === "Operasional") return ["bot"];
-        if (sub === "Edukasi-BOT" && norm === "Member") return ["bot"];
       }
       return [];
     }
@@ -8975,7 +9172,7 @@
 
     function autoSignRabDoc(docNo, docPos, eventType, silent) {
       if (!docNo || docNo === "ALL" || !state.user) return false;
-      const slots = getAutoSignSlotsForUser(state.user, docPos, eventType);
+      const slots = getAutoSignSlotsForUser(state.user, docPos, eventType, docNo);
       if (!slots.length) return false;
       if (!state.docParafs[docNo]) state.docParafs[docNo] = {};
       const nowStamp = formatNowStamp();
@@ -9026,40 +9223,44 @@
       return true;
     }
 
-    function getParafAllowed(roleKey, docPos) {
+    function getParafAllowed(roleKey, docPos, docNo = "") {
       if (!state.user) return false;
       if (roleKey === "dirut") return false; // Khusus tanda tangan basah (tidak ada akun user)
       const norm = docPos && docPos !== "ALL" ? normalizeBudgetPos(docPos) : "ALL";
       const role = state.user.role || "";
       const div = state.user.divisi || "";
       const sub = state.user.subDivisi || "";
+      const isLpj = isLpjDocNo(docNo);
       if (roleKey === "pic") return true;
       if (roleKey === "kacab") return role === "Kepala Cabang" || role === "Administrator";
       if (roleKey === "bot") {
         if (role === "Administrator") return true;
-        if (norm === "Marketing") return sub === "Marketing-Komersial" || sub === "Selling-Komersial" || sub === "Manajer Komersial";
-        if (norm === "Inventaris") return sub === "GA-BOT" || sub === "Manajer BOT";
-        if (norm === "Member") return sub === "Edukasi-BOT" || sub === "Manajer BOT";
-        if (norm === "Operasional") return sub === "GA-BOT" || sub === "HR-BOT" || sub === "Manajer BOT";
-        return div === "Keuangan" || isBudgetManagementUser();
+        // Staf Keuangan Cabang HANYA memeriksa LPJ, tidak memeriksa RAB.
+        if (isLpj) return div === "Keuangan";
+        if (norm === "Marketing") return sub === "Marketing-Komersial";
+        if (norm === "Inventaris") return sub === "GA-BOT";
+        if (norm === "Member") return sub === "Edukasi-BOT";
+        if (norm === "Operasional") return sub === "GA-BOT";
+        return ["GA-BOT", "Edukasi-BOT", "Marketing-Komersial"].includes(sub);
       }
       if (roleKey === "komersil") {
         if (role === "Administrator") return true;
+        if (isLpj) return div === "Keuangan" && (role === "Manajemen" || sub === "Manajer Keuangan");
         if (norm === "Marketing") return sub === "Manajer Komersial";
-        if (norm === "ALL") return sub === "Manajer BOT" || sub === "Manajer Komersial" || div === "Keuangan";
+        if (norm === "ALL") return sub === "Manajer BOT" || sub === "Manajer Komersial";
         return sub === "Manajer BOT";
       }
       return false;
     }
 
     function signDocParaf(docNo, roleKey, docPos) {
-      if (!getParafAllowed(roleKey, docPos)) {
+      if (!getParafAllowed(roleKey, docPos, docNo)) {
         return showToast("Anda tidak memiliki otorisasi untuk tanda tangan bagian ini.", "error");
       }
       if (!state.docParafs[docNo]) state.docParafs[docNo] = {};
       if (!canSignSlotSequentially(roleKey, state.docParafs[docNo])) {
         const nextKey = getNextRequiredSigKey(state.docParafs[docNo]);
-        const nextCol = getRabSigColumns(docPos).find(c => c.key === nextKey);
+        const nextCol = getRabSigColumns(docPos, isLpjDocNo(docNo) ? "penyelesaian" : "pengajuan").find(c => c.key === nextKey);
         return showToast(`Wajib berurutan: ${nextCol ? nextCol.title : nextKey} harus menandatangani terlebih dahulu.`, "error");
       }
       const entry = {
@@ -9100,7 +9301,7 @@
     }
 
     function clearDocParaf(docNo, roleKey, docPos) {
-      if (!getParafAllowed(roleKey, docPos)) return;
+      if (!getParafAllowed(roleKey, docPos, docNo)) return;
       if (!state.docParafs[docNo]) return;
       if (!canClearSlotSequentially(roleKey, state.docParafs[docNo])) {
         return showToast("Pembatalan tanda tangan wajib dilakukan berurutan dari pihak paling kanan.", "error");
@@ -9386,9 +9587,15 @@
           </div>`;
       }
 
-      const sigDocPos = targetNo !== "ALL"
+      const rawSigDocPos = targetNo !== "ALL"
         ? (extractDocPosFromNo(targetNo) || "ALL")
         : "ALL";
+      const sigDocPos = (docType === "pengajuan" && rawSigDocPos === "Operasional" && targetNo !== "ALL")
+        ? (() => {
+            const pRows = state.proposals.filter(p => p.rabNo === targetNo);
+            return pRows.length && pRows.every(i => i.isListrikMember) ? "Member" : rawSigDocPos;
+          })()
+        : rawSigDocPos;
       const sigColumns = getRabSigColumns(sigDocPos, docType);
       const nextSigKey = getNextRequiredSigKey(parafMap);
       const nextSigCol = nextSigKey ? sigColumns.find(c => c.key === nextSigKey) : null;
@@ -9410,7 +9617,7 @@
           `;
         }
         const entry = parafMap[col.key];
-        const allowed = getParafAllowed(col.key, sigDocPos);
+        const allowed = getParafAllowed(col.key, sigDocPos, docNo);
         const seqOk = canSignSlotSequentially(col.key, parafMap);
         const clearOk = canClearSlotSequentially(col.key, parafMap);
         const midContent = entry
@@ -10074,7 +10281,7 @@
     }
 
     async function adminResetPass(targetNik) {
-      if (!confirm(`Reset password untuk NIK ${targetNik} menjadi "kilc1234"?`)) return;
+      if (!confirm(`Reset password untuk User Code ${targetNik} menjadi "kilc1234"?`)) return;
       if (IS_DEMO_MODE) {
         const idx = demoAccounts.findIndex(a => a.nik === targetNik);
         if (idx > -1) demoAccounts[idx].password = "kilc1234";
@@ -10088,7 +10295,12 @@
       showToast(json.message, json.status === "success" ? "success" : "error");
     }
 
+    const SOP_TEMPORARILY_DISABLED = true;
+
     function toggleSopDrawer(open) {
+      if (open && SOP_TEMPORARILY_DISABLED) {
+        return showToast("Fitur SOP sementara dinonaktifkan.", "info");
+      }
       document.getElementById("sopDrawerBackdrop").classList.toggle("hidden", !open);
       document.getElementById("sopDrawer").classList.toggle("translate-x-full", !open);
     }
@@ -10118,7 +10330,7 @@
       const namaLengkap = String(document.getElementById("profileNameInput")?.value || "").trim();
       const nik = String(document.getElementById("profileNikInput")?.value || "").trim();
       if (!namaLengkap) return showToast("Nama lengkap wajib diisi.", "error");
-      if (!nik) return showToast("NIK wajib diisi.", "error");
+      if (!nik) return showToast("User Code wajib diisi.", "error");
 
       const oldNik = state.user.nik;
       const btn = document.getElementById("profileSaveBtn");
@@ -11234,6 +11446,7 @@
       const rabTotalProfit = filteredRabs.reduce((s, r) => s + Number(r.estimasiLaba || 0), 0);
       const avgRabMargin = rabTotalRev > 0 ? (rabTotalProfit / rabTotalRev) * 100 : 0;
       const lpjTotalProfit = filteredLpjs.reduce((s, l) => s + Number(l.realisasiLaba || 0), 0);
+      const lpjTotalSiswa = filteredLpjs.reduce((s, l) => s + getRoLpjSiswaOnly(l), 0);
       const lowMarginCount = filteredRabs.filter(r => Number(r.marginPct || 0) < RO_MARGIN_MIN_PCT).length
         + filteredLpjs.filter(l => Number(l.marginPct || 0) < RO_MARGIN_MIN_PCT).length;
       const pendingCount = filteredRabs.filter(r => r.status === "Submit").length;
@@ -11244,7 +11457,7 @@
       setTxt("roKpiRabProfit", fmtRp(rabTotalProfit));
       setTxt("roKpiRabMargin", `Rata-rata Margin: ${fmtRoPct(avgRabMargin)}`);
       setTxt("roKpiLpjCount", String(filteredLpjs.length));
-      setTxt("roKpiLpjProfit", `Laba Realisasi: ${fmtRp(lpjTotalProfit)}`);
+      setTxt("roKpiLpjProfit", `Laba: ${fmtRp(lpjTotalProfit)} • ${lpjTotalSiswa} Siswa`);
       setTxt("roKpiAlertCount", String(lowMarginCount));
       setTxt("roKpiPendingCount", `Menunggu Approval: ${pendingCount}`);
       setTxt("roRabShowingBadge", `${filteredRabs.length} dokumen`);
@@ -13180,7 +13393,7 @@
       const cols = [
         { key: "pic",      role: "Disusun Oleh",   title: "PIC Rombongan" },
         { key: "kacab",    role: "Diketahui Oleh", title: "Kepala Cabang" },
-        { key: "bot",      role: "Staf Pemeriksa", title: "Staf Keuangan Cabang" },
+        { key: "bot",      role: "Staf Pemeriksa", title: isLpj ? "Staf Keuangan Cabang" : "GA-BOT / Komersial" },
         { key: "komersil", role: "Disetujui Oleh", title: isLpj ? "Manajer Keuangan" : "Manajer Cabang" },
         { key: "dirut",    role: "Mengesahkan",    title: "Direktur Utama", wetOnly: true }
       ];
@@ -13200,7 +13413,7 @@
           `;
         }
         const entry = parafMap[col.key];
-        const allowed = getParafAllowed(col.key, "ALL");
+        const allowed = getParafAllowed(col.key, "ALL", docNo);
         const seqOk = canSignSlotSequentially(col.key, parafMap);
         const clearOk = canClearSlotSequentially(col.key, parafMap);
         const midHtml = entry
