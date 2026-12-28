@@ -2051,100 +2051,101 @@
   </div>
 
   <!-- MODAL BUAT / EDIT DOKUMEN PENGAJUAN RAB (MULTI-ITEM, 1 JENIS TERKUNCI) -->
-  <div id="rabProposalModal" class="hidden fixed inset-0 bg-slate-900/35 backdrop-blur-xs z-50 flex items-center justify-center p-2 sm:p-4 no-print">
-    <div class="bg-surface-card rounded-2xl max-w-6xl w-full p-4 sm:p-6 shadow-2xl border border-brand-200 animate-fade-up max-h-[94vh] flex flex-col">
-      <div class="flex flex-wrap items-start justify-between gap-2 mb-3 pb-3 border-b border-brand-100">
-        <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <h3 id="rabModalTitle" class="font-display font-bold text-base text-slate-800">Buat Dokumen Pengajuan RAB</h3>
-            <span id="rabFormDocNoBadge" class="px-2.5 py-0.5 rounded-lg bg-brand-50 border border-brand-200 text-[11px] font-extrabold text-brand-700 tabular-nums">KILC/Bogor/RAB-OPS/2026/12/001</span>
+  <div id="rabProposalModal" class="hidden fixed inset-0 bg-slate-900/35 backdrop-blur-xs z-50 flex items-center justify-center p-2 sm:p-3 no-print">
+    <div class="bg-surface-card rounded-2xl max-w-6xl w-full p-3 sm:p-4 shadow-2xl border border-brand-200 animate-fade-up max-h-[94vh] flex flex-col overflow-y-auto">
+      <div class="flex items-start justify-between gap-2 mb-2 pb-2 border-b border-brand-100 shrink-0">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <h3 id="rabModalTitle" class="font-display font-bold text-sm sm:text-base text-slate-800">Buat Dokumen Pengajuan RAB</h3>
+            <span id="rabFormDocNoBadge" class="px-2 py-0.5 rounded-md bg-brand-50 border border-brand-200 text-[10.5px] font-extrabold text-brand-700 tabular-nums">KILC/Bogor/RAB-OPS/2026/12/001</span>
             <span id="rabFormDocPosBadge" class="px-2 py-0.5 rounded-md border text-[10px] font-bold">Operasional</span>
             <span id="rabFormRoutingBadge" class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">→ GA-BOT</span>
           </div>
-          <p class="text-[11px] text-slate-500 mt-0.5">Isi item dalam satu jenis RAB. Khusus <strong>OPS</strong>, gunakan tombol <strong>+ Listrik Member</strong> bila ada tagihan listrik member.</p>
+          <p class="text-[10px] text-slate-500 mt-0.5 leading-tight truncate">Isi item dalam satu jenis RAB. Khusus <strong>OPS</strong>, gunakan <strong>+ MEM</strong> bila ada tagihan listrik member.</p>
         </div>
-        <button type="button" onclick="closeModal('rabProposalModal')" class="p-1.5 rounded-lg hover:bg-brand-100 text-slate-500">✕</button>
+        <button type="button" onclick="closeModal('rabProposalModal')" class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-brand-100 text-slate-500 shrink-0" title="Tutup">✕</button>
       </div>
-      <form onsubmit="saveProposalDoc(event)" class="flex-1 flex flex-col min-h-0 space-y-3 text-xs">
+      <form onsubmit="saveProposalDoc(event)" class="flex-1 flex flex-col min-h-0 gap-2 text-xs">
         <input type="hidden" id="rabEditDocNo" />
         <input type="hidden" id="rabFormDocPos" />
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 bg-surface-muted/40 p-3 rounded-xl border border-brand-100">
-          <div>
-            <label class="block font-semibold text-slate-600 mb-1">Cabang</label>
-            <select id="rabFormCabang" onchange="onProposalHeaderMetaChange()" class="w-full px-3 py-1.5 bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-500 font-semibold"></select>
+        <div class="shrink-0 bg-surface-muted/40 p-2 rounded-xl border border-brand-100 space-y-1.5">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Cabang</label>
+              <select id="rabFormCabang" onchange="onProposalHeaderMetaChange()" class="w-full px-2.5 py-1 bg-white border border-brand-200 rounded-lg outline-none focus:border-brand-500 font-semibold text-[11px]"></select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Bulan</label>
+              <select id="rabFormMonth" onchange="onProposalHeaderMetaChange()" class="w-full px-2.5 py-1 bg-white border border-brand-200 rounded-lg outline-none focus:border-brand-500 font-semibold text-[11px]"></select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Tahun</label>
+              <select id="rabFormYear" onchange="onProposalHeaderMetaChange()" class="w-full px-2.5 py-1 bg-white border border-brand-200 rounded-lg outline-none focus:border-brand-500 font-semibold text-[11px] tabular-nums"></select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">PIC / Team (1 Dokumen)</label>
+              <input type="text" id="rabFormPic" required placeholder="Contoh: Mr Irsad / Tim Member" class="w-full px-2.5 py-1 bg-white border border-brand-200 rounded-lg outline-none focus:border-brand-500 text-[11px]" />
+            </div>
           </div>
-          <div>
-            <label class="block font-semibold text-slate-600 mb-1">Bulan</label>
-            <select id="rabFormMonth" onchange="onProposalHeaderMetaChange()" class="w-full px-3 py-1.5 bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-500 font-semibold"></select>
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-600 mb-1">Tahun</label>
-            <select id="rabFormYear" onchange="onProposalHeaderMetaChange()" class="w-full px-3 py-1.5 bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-500 font-semibold tabular-nums"></select>
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-600 mb-1">PIC / Team (1 Dokumen)</label>
-            <input type="text" id="rabFormPic" required placeholder="Contoh: Mr Irsad / Tim Member" class="w-full px-3 py-1.5 bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-500" />
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1.5 border-t border-brand-100/80">
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Pencairan — Nama Bank</label>
+              <input type="text" id="rabFormBankName" placeholder="Contoh: BCA / BRI / Mandiri" class="w-full px-2.5 py-1 bg-white border border-slate-300 rounded-lg outline-none focus:border-brand-500 text-[11px]" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Nomor Rekening</label>
+              <input type="text" id="rabFormBankAccount" placeholder="Contoh: 1234567890" class="w-full px-2.5 py-1 bg-white border border-slate-300 rounded-lg outline-none focus:border-brand-500 text-[11px] tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Nama Pemilik Rekening</label>
+              <input type="text" id="rabFormBankHolder" placeholder="Atas nama pemilik rekening" class="w-full px-2.5 py-1 bg-white border border-slate-300 rounded-lg outline-none focus:border-brand-500 text-[11px]" />
+            </div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#F6F6F6] p-3 rounded-xl border border-[#DDDDDD]">
-          <div>
-            <label class="block font-semibold text-slate-600 mb-1">Pencairan — Nama Bank</label>
-            <input type="text" id="rabFormBankName" placeholder="Contoh: BCA / BRI / Mandiri" class="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-xl outline-none focus:border-brand-500" />
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-600 mb-1">Nomor Rekening</label>
-            <input type="text" id="rabFormBankAccount" placeholder="Contoh: 1234567890" class="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-xl outline-none focus:border-brand-500 tabular-nums" />
-          </div>
-          <div>
-            <label class="block font-semibold text-slate-600 mb-1">Nama Pemilik Rekening</label>
-            <input type="text" id="rabFormBankHolder" placeholder="Atas nama pemilik rekening" class="w-full px-3 py-1.5 bg-white border border-slate-300 rounded-xl outline-none focus:border-brand-500" />
-          </div>
-        </div>
-
-        <div class="flex-1 overflow-auto border border-brand-200/80 rounded-xl bg-white">
-          <table class="w-full text-left border-collapse text-[11px] min-w-[920px]">
-            <thead class="sticky top-0 z-10 bg-amber-50 border-b border-brand-200 text-[10px] font-bold uppercase text-slate-700">
+        <div class="flex-1 min-h-[200px] sm:min-h-[240px] max-h-[48vh] overflow-auto border border-brand-200/80 rounded-xl bg-white">
+          <table class="w-full text-left border-collapse text-[11px] min-w-[860px]">
+            <thead class="sticky top-0 z-10 bg-amber-50 border-b border-brand-200 text-[9.5px] font-bold uppercase text-slate-700">
               <tr>
-                <th class="py-2 px-2 text-center w-9">No.</th>
-                <th class="py-2 px-2 w-40">Kategori (Terkunci)</th>
-                <th class="py-2 px-2 min-w-[180px]">Deskripsi Item</th>
-                <th class="py-2 px-2 text-center w-16">Qty</th>
-                <th class="py-2 px-2 text-right w-32">Harga Satuan (Rp)</th>
-                <th class="py-2 px-2 text-right w-32">Total (Auto)</th>
-                <th class="py-2 px-2 w-36">Vendor</th>
-                <th class="py-2 px-2 min-w-[150px]">Keterangan Item (Notes)</th>
-                <th class="py-2 px-2 text-center w-12">Hapus</th>
+                <th class="py-1.5 px-1.5 text-center w-8 whitespace-nowrap">No.</th>
+                <th class="py-1.5 px-1.5 w-24 whitespace-nowrap">Kategori</th>
+                <th class="py-1.5 px-1.5 min-w-[180px] whitespace-nowrap">Deskripsi Item</th>
+                <th class="py-1.5 px-1.5 text-center w-14 whitespace-nowrap">Qty</th>
+                <th class="py-1.5 px-1.5 text-right w-28 whitespace-nowrap">Harga Satuan (Rp)</th>
+                <th class="py-1.5 px-1.5 text-right w-28 whitespace-nowrap">Total (Auto)</th>
+                <th class="py-1.5 px-1.5 w-32 whitespace-nowrap">Vendor</th>
+                <th class="py-1.5 px-1.5 min-w-[140px] whitespace-nowrap">Keterangan Item</th>
+                <th class="py-1.5 px-1.5 text-center w-12 whitespace-nowrap">Hapus</th>
               </tr>
             </thead>
             <tbody id="rabModalItemsTbody" class="divide-y divide-brand-100"></tbody>
           </table>
         </div>
 
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="shrink-0 flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" onclick="addProposalDraftRow()" title="Tambah Item Selanjutnya" aria-label="Tambah Item Selanjutnya" class="px-3 py-1.5 bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 rounded-xl text-xs font-bold transition active:scale-95 inline-flex items-center gap-1">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <button type="button" onclick="addProposalDraftRow()" title="Tambah Item Selanjutnya" aria-label="Tambah Item Selanjutnya" class="px-2.5 py-1 bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 rounded-lg text-[11px] font-bold transition active:scale-95 inline-flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
               <span>Item</span>
             </button>
-            <button type="button" id="btnAddListrikMemberRab" onclick="addProposalDraftRow(true)" title="Tambah Listrik Member (Auto → MEM)" aria-label="Tambah Listrik Member" class="hidden px-3 py-1.5 bg-[#EDF1EE] hover:bg-[#DFE6E1] text-[#3F5246] border border-[#CBD5CE] rounded-xl text-xs font-bold transition active:scale-95 inline-flex items-center gap-1">
+            <button type="button" id="btnAddListrikMemberRab" onclick="addProposalDraftRow(true)" title="Tambah Listrik Member (Auto → MEM)" aria-label="Tambah Listrik Member" class="hidden px-2.5 py-1 bg-[#EDF1EE] hover:bg-[#DFE6E1] text-[#3F5246] border border-[#CBD5CE] rounded-lg text-[11px] font-bold transition active:scale-95 inline-flex items-center gap-1">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
               <span>MEM</span>
             </button>
           </div>
-          <div class="flex items-center gap-4 px-4 py-2 rounded-xl bg-brand-50/80 border border-brand-200">
+          <div class="flex items-center gap-3 px-3 py-1 rounded-lg bg-brand-50/80 border border-brand-200">
             <span id="rabFormRowCount" class="text-[11px] font-semibold text-slate-600 tabular-nums">1 Item</span>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1.5">
               <span class="text-[10px] font-bold uppercase text-slate-500">Grand Total RAB:</span>
-              <span id="rabFormTotalPreview" class="font-extrabold text-brand-700 text-sm tabular-nums"></span>
+              <span id="rabFormTotalPreview" class="font-extrabold text-brand-700 text-xs tabular-nums"></span>
             </div>
           </div>
         </div>
 
-        <div id="rabMgmtFieldsWrap" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-xl bg-amber-50/60 border border-amber-200/80">
+        <div id="rabMgmtFieldsWrap" class="hidden shrink-0 grid grid-cols-1 sm:grid-cols-2 gap-2 px-2.5 py-2 rounded-xl bg-amber-50/60 border border-amber-200/80">
           <div>
-            <label class="block font-semibold text-amber-900 mb-1">Status Persetujuan RAB (Khusus Manajemen)</label>
-            <select id="rabFormStatus" class="w-full px-3 py-1.5 bg-white border border-amber-200 rounded-xl outline-none focus:border-brand-500 font-semibold">
+            <label class="block text-[10px] font-semibold text-amber-900 mb-0.5">Status Persetujuan RAB (Khusus Manajemen)</label>
+            <select id="rabFormStatus" class="w-full px-2.5 py-1 bg-white border border-amber-200 rounded-lg outline-none focus:border-brand-500 font-semibold text-[11px]">
               <option value="Pending">Pending</option>
               <option value="Submit">Submit</option>
               <option value="Approved">Approved</option>
@@ -2152,15 +2153,15 @@
             </select>
           </div>
           <div>
-            <label class="block font-semibold text-amber-900 mb-1">Catatan Manajemen (Khusus Manajemen)</label>
-            <input type="text" id="rabFormMgmtNote" placeholder="Arahan / catatan revisi untuk dokumen RAB ini..." class="w-full px-3 py-1.5 bg-white border border-amber-200 rounded-xl outline-none focus:border-brand-500" />
+            <label class="block text-[10px] font-semibold text-amber-900 mb-0.5">Catatan Manajemen (Khusus Manajemen)</label>
+            <input type="text" id="rabFormMgmtNote" placeholder="Arahan / catatan revisi untuk dokumen RAB ini..." class="w-full px-2.5 py-1 bg-white border border-amber-200 rounded-lg outline-none focus:border-brand-500 text-[11px]" />
           </div>
         </div>
 
-        <div class="flex justify-end gap-2 pt-1 border-t border-brand-100">
-          <button type="button" onclick="closeModal('rabProposalModal')" class="px-4 py-2 text-slate-600 hover:bg-brand-100/60 rounded-xl font-semibold">Batal</button>
-          <button type="submit" title="Simpan Dokumen RAB" aria-label="Simpan Dokumen RAB" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl transition active:scale-95 inline-flex items-center gap-1.5">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        <div class="shrink-0 flex justify-end gap-2 pt-2 border-t border-brand-100">
+          <button type="button" onclick="closeModal('rabProposalModal')" class="px-3.5 py-1.5 text-xs text-slate-600 hover:bg-brand-100/60 rounded-lg font-semibold">Batal</button>
+          <button type="submit" title="Simpan Dokumen RAB" aria-label="Simpan Dokumen RAB" class="px-3.5 py-1.5 text-xs bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-lg transition active:scale-95 inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
             <span>Simpan</span>
           </button>
         </div>
@@ -2169,92 +2170,92 @@
   </div>
 
   <!-- MODAL BUAT / EDIT DOKUMEN PENYELESAIAN / LPJ (MULTI-ITEM, 1 JENIS TERKUNCI) -->
-  <div id="rabSettlementModal" class="hidden fixed inset-0 bg-slate-900/35 backdrop-blur-xs z-50 flex items-center justify-center p-2 sm:p-4 no-print">
-    <div class="bg-surface-card rounded-2xl max-w-6xl w-full p-4 sm:p-6 shadow-2xl border border-brand-200 animate-fade-up max-h-[94vh] flex flex-col">
-      <div class="flex flex-wrap items-start justify-between gap-2 mb-3 pb-3 border-b border-brand-100">
-        <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <h3 id="lpjModalTitle" class="font-display font-bold text-base text-slate-800">Buat Dokumen Penyelesaian (LPJ)</h3>
-            <span id="lpjFormDocNoBadge" class="px-2.5 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] font-extrabold text-emerald-800 tabular-nums">KILC/Bogor/LPJ-OPS/2026/12/001</span>
+  <div id="rabSettlementModal" class="hidden fixed inset-0 bg-slate-900/35 backdrop-blur-xs z-50 flex items-center justify-center p-2 sm:p-3 no-print">
+    <div class="bg-surface-card rounded-2xl max-w-6xl w-full p-3 sm:p-4 shadow-2xl border border-brand-200 animate-fade-up max-h-[94vh] flex flex-col overflow-y-auto">
+      <div class="flex items-start justify-between gap-2 mb-2 pb-2 border-b border-brand-100 shrink-0">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <h3 id="lpjModalTitle" class="font-display font-bold text-sm sm:text-base text-slate-800">Buat Dokumen Penyelesaian (LPJ)</h3>
+            <span id="lpjFormDocNoBadge" class="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-[10.5px] font-extrabold text-emerald-800 tabular-nums">KILC/Bogor/LPJ-OPS/2026/12/001</span>
             <span id="lpjFormDocPosBadge" class="px-2 py-0.5 rounded-md border text-[10px] font-bold">Operasional</span>
             <span id="lpjFormRoutingBadge" class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[10px] font-bold text-slate-700">→ GA-BOT</span>
           </div>
-          <p class="text-[11px] text-slate-500 mt-0.5">Isi realisasi sesuai jenis LPJ. Nomor otomatis sinkron dengan RAB dan masuk ke Laporan.</p>
+          <p class="text-[10px] text-slate-500 mt-0.5 leading-tight truncate">Isi realisasi sesuai jenis LPJ. Nomor otomatis sinkron dengan RAB dan masuk ke Laporan.</p>
         </div>
-        <button type="button" onclick="closeModal('rabSettlementModal')" class="p-1.5 rounded-lg hover:bg-brand-100 text-slate-500">✕</button>
+        <button type="button" onclick="closeModal('rabSettlementModal')" class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-brand-100 text-slate-500 shrink-0" title="Tutup">✕</button>
       </div>
-      <form onsubmit="saveSettlementDoc(event)" class="flex-1 flex flex-col min-h-0 space-y-3 text-xs">
+      <form onsubmit="saveSettlementDoc(event)" class="flex-1 flex flex-col min-h-0 gap-2 text-xs">
         <input type="hidden" id="lpjEditDocNo" />
         <input type="hidden" id="lpjFormDocPos" />
-        <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 bg-surface-muted/40 p-3 rounded-xl border border-brand-100">
+        <div class="shrink-0 grid grid-cols-2 sm:grid-cols-5 gap-2 bg-surface-muted/40 p-2 rounded-xl border border-brand-100">
           <div>
-            <label class="block font-semibold text-slate-600 mb-1">Cabang</label>
-            <select id="lpjFormCabang" onchange="onSettlementHeaderMetaChange()" class="w-full px-2.5 py-1.5 bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-500 font-semibold"></select>
+            <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Cabang</label>
+            <select id="lpjFormCabang" onchange="onSettlementHeaderMetaChange()" class="w-full px-2.5 py-1 bg-white border border-brand-200 rounded-lg outline-none focus:border-brand-500 font-semibold text-[11px]"></select>
           </div>
           <div>
-            <label class="block font-semibold text-slate-600 mb-1">Bulan</label>
-            <select id="lpjFormMonth" onchange="onSettlementHeaderMetaChange()" class="w-full px-2.5 py-1.5 bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-500 font-semibold"></select>
+            <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Bulan</label>
+            <select id="lpjFormMonth" onchange="onSettlementHeaderMetaChange()" class="w-full px-2.5 py-1 bg-white border border-brand-200 rounded-lg outline-none focus:border-brand-500 font-semibold text-[11px]"></select>
           </div>
           <div>
-            <label class="block font-semibold text-slate-600 mb-1">Tahun</label>
-            <select id="lpjFormYear" onchange="onSettlementHeaderMetaChange()" class="w-full px-2.5 py-1.5 bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-500 font-semibold tabular-nums"></select>
+            <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Tahun</label>
+            <select id="lpjFormYear" onchange="onSettlementHeaderMetaChange()" class="w-full px-2.5 py-1 bg-white border border-brand-200 rounded-lg outline-none focus:border-brand-500 font-semibold text-[11px] tabular-nums"></select>
           </div>
           <div>
-            <label class="block font-semibold text-slate-600 mb-1">Ref. No. RAB (Sinkron)</label>
-            <select id="lpjFormRefRabNo" onchange="onSettlementRefRabChange()" class="w-full px-2.5 py-1.5 bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-500 font-semibold text-[11px] tabular-nums"></select>
+            <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">Ref. No. RAB (Sinkron)</label>
+            <select id="lpjFormRefRabNo" onchange="onSettlementRefRabChange()" class="w-full px-2.5 py-1 bg-white border border-brand-200 rounded-lg outline-none focus:border-brand-500 font-semibold text-[11px] tabular-nums"></select>
           </div>
-          <div>
-            <label class="block font-semibold text-slate-600 mb-1">PIC / Team (1 Dokumen)</label>
-            <input type="text" id="lpjFormPic" required placeholder="Nama penanggung jawab" class="w-full px-2.5 py-1.5 bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-500" />
+          <div class="col-span-2 sm:col-span-1">
+            <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">PIC / Team (1 Dokumen)</label>
+            <input type="text" id="lpjFormPic" required placeholder="Nama penanggung jawab" class="w-full px-2.5 py-1 bg-white border border-brand-200 rounded-lg outline-none focus:border-brand-500 text-[11px]" />
           </div>
         </div>
 
-        <div class="flex-1 overflow-auto border border-brand-200/80 rounded-xl bg-white">
-          <table class="w-full text-left border-collapse text-[11px] min-w-[1020px]">
-            <thead class="sticky top-0 z-10 bg-emerald-50 border-b border-brand-200 text-[10px] font-bold uppercase text-slate-700">
+        <div class="flex-1 min-h-[200px] sm:min-h-[240px] max-h-[48vh] overflow-auto border border-brand-200/80 rounded-xl bg-white">
+          <table class="w-full text-left border-collapse text-[11px] min-w-[960px]">
+            <thead class="sticky top-0 z-10 bg-emerald-50 border-b border-brand-200 text-[9.5px] font-bold uppercase text-slate-700">
               <tr>
-                <th class="py-2 px-2 text-center w-9">No.</th>
-                <th class="py-2 px-2 w-40">Kategori (Terkunci)</th>
-                <th class="py-2 px-2 min-w-[170px]">Deskripsi Realisasi</th>
-                <th class="py-2 px-2 text-center w-16">Qty</th>
-                <th class="py-2 px-2 text-right w-32">Harga Satuan (Rp)</th>
-                <th class="py-2 px-2 text-right w-32">Total (Auto)</th>
-                <th class="py-2 px-2 w-32">Vendor</th>
-                <th class="py-2 px-2 min-w-[140px]">Link Bukti Bayar</th>
-                <th class="py-2 px-2 min-w-[130px]">Keterangan Item</th>
-                <th class="py-2 px-2 text-center w-16">Status/Hapus</th>
+                <th class="py-1.5 px-1.5 text-center w-8 whitespace-nowrap">No.</th>
+                <th class="py-1.5 px-1.5 w-24 whitespace-nowrap">Kategori</th>
+                <th class="py-1.5 px-1.5 min-w-[170px] whitespace-nowrap">Deskripsi Realisasi</th>
+                <th class="py-1.5 px-1.5 text-center w-14 whitespace-nowrap">Qty</th>
+                <th class="py-1.5 px-1.5 text-right w-28 whitespace-nowrap">Harga Satuan (Rp)</th>
+                <th class="py-1.5 px-1.5 text-right w-28 whitespace-nowrap">Total (Auto)</th>
+                <th class="py-1.5 px-1.5 w-28 whitespace-nowrap">Vendor</th>
+                <th class="py-1.5 px-1.5 min-w-[130px] whitespace-nowrap">Link Bukti Bayar</th>
+                <th class="py-1.5 px-1.5 min-w-[125px] whitespace-nowrap">Keterangan Item</th>
+                <th class="py-1.5 px-1.5 text-center w-16 whitespace-nowrap">Status</th>
               </tr>
             </thead>
             <tbody id="lpjModalItemsTbody" class="divide-y divide-brand-100"></tbody>
           </table>
         </div>
 
-        <div id="lpjOverBudgetBanner" class="hidden px-3.5 py-2 rounded-xl border text-[11px] font-semibold flex flex-wrap items-center justify-between gap-2"></div>
+        <div id="lpjOverBudgetBanner" class="hidden shrink-0 px-3 py-1.5 rounded-lg border text-[10.5px] font-semibold flex flex-wrap items-center justify-between gap-2"></div>
 
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="shrink-0 flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" onclick="addSettlementDraftRow()" title="Tambah Item Selanjutnya" aria-label="Tambah Item Selanjutnya" class="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl text-xs font-bold transition active:scale-95 inline-flex items-center gap-1">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <button type="button" onclick="addSettlementDraftRow()" title="Tambah Item Selanjutnya" aria-label="Tambah Item Selanjutnya" class="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg text-[11px] font-bold transition active:scale-95 inline-flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
               <span>Item</span>
             </button>
-            <button type="button" id="btnAddListrikMemberLpj" onclick="addSettlementDraftRow(true)" title="Tambah Listrik Member (Auto → MEM)" aria-label="Tambah Listrik Member" class="hidden px-3 py-1.5 bg-[#EDF1EE] hover:bg-[#DFE6E1] text-[#3F5246] border border-[#CBD5CE] rounded-xl text-xs font-bold transition active:scale-95 inline-flex items-center gap-1">
+            <button type="button" id="btnAddListrikMemberLpj" onclick="addSettlementDraftRow(true)" title="Tambah Listrik Member (Auto → MEM)" aria-label="Tambah Listrik Member" class="hidden px-2.5 py-1 bg-[#EDF1EE] hover:bg-[#DFE6E1] text-[#3F5246] border border-[#CBD5CE] rounded-lg text-[11px] font-bold transition active:scale-95 inline-flex items-center gap-1">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
               <span>MEM</span>
             </button>
           </div>
-          <div class="flex items-center gap-4 px-4 py-2 rounded-xl bg-emerald-50/70 border border-emerald-200">
+          <div class="flex items-center gap-3 px-3 py-1 rounded-lg bg-emerald-50/70 border border-emerald-200">
             <span id="lpjFormRowCount" class="text-[11px] font-semibold text-slate-600 tabular-nums">1 Item</span>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-1.5">
               <span class="text-[10px] font-bold uppercase text-slate-500">Grand Total LPJ:</span>
-              <span id="lpjFormTotalPreview" class="font-extrabold text-brand-700 text-sm tabular-nums"></span>
+              <span id="lpjFormTotalPreview" class="font-extrabold text-brand-700 text-xs tabular-nums"></span>
             </div>
           </div>
         </div>
 
-        <div class="flex justify-end gap-2 pt-1 border-t border-brand-100">
-          <button type="button" onclick="closeModal('rabSettlementModal')" class="px-4 py-2 text-slate-600 hover:bg-brand-100/60 rounded-xl font-semibold">Batal</button>
-          <button type="submit" title="Simpan Dokumen LPJ" aria-label="Simpan Dokumen LPJ" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl transition active:scale-95 inline-flex items-center gap-1.5">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        <div class="shrink-0 flex justify-end gap-2 pt-2 border-t border-brand-100">
+          <button type="button" onclick="closeModal('rabSettlementModal')" class="px-3.5 py-1.5 text-xs text-slate-600 hover:bg-brand-100/60 rounded-lg font-semibold">Batal</button>
+          <button type="submit" title="Simpan Dokumen LPJ" aria-label="Simpan Dokumen LPJ" class="px-3.5 py-1.5 text-xs bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-lg transition active:scale-95 inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
             <span>Simpan</span>
           </button>
         </div>
@@ -7978,34 +7979,34 @@
         const disAttr = row.locked ? "disabled" : "";
         const rowCls = row.locked ? "bg-[#F3F6F4]/60" : row.isListrikMember ? "bg-[#EDF1EE]/60" : "bg-white hover:bg-brand-50/20";
         const catHtml = row.isListrikMember
-          ? `<div class="flex flex-col gap-0.5"><span class="inline-block px-2 py-0.5 rounded-md bg-[#EDF1EE] text-[#3F5246] border border-[#CBD5CE] text-[10px] font-bold w-fit">MEM (Auto)</span><span class="text-[9px] text-[#3F5246] font-semibold">→ Edukasi-BOT</span></div>`
-          : `<div class="flex flex-col gap-0.5"><span class="inline-block px-2 py-0.5 rounded-md border text-[10px] font-bold w-fit ${docMeta.badgeCls}">${docMeta.label} (${docMeta.code})</span><span class="text-[9px] text-slate-400">Terkunci • ${docMeta.owner}</span></div>`;
+          ? `<span title="Listrik Member (Auto → Edukasi-BOT)" class="inline-flex items-center px-2 py-0.5 rounded-md bg-[#EDF1EE] text-[#3F5246] border border-[#CBD5CE] text-[10px] font-bold whitespace-nowrap">MEM • Auto</span>`
+          : `<span title="${escHtml(docMeta.label)} · Terkunci • ${escHtml(docMeta.owner)}" class="inline-flex items-center px-2 py-0.5 rounded-md border text-[10px] font-bold whitespace-nowrap ${docMeta.badgeCls}">${escHtml(docMeta.code)}</span>`;
         return `
           <tr class="${rowCls}">
-            <td class="py-1.5 px-2 text-center font-bold text-slate-500 tabular-nums">${idx + 1}</td>
-            <td class="py-1.5 px-2" id="rabDraftCatCell-${idx}">${catHtml}</td>
-            <td class="py-1.5 px-2">
-              <input type="text" ${disAttr} required value="${escHtml(row.deskripsi)}" oninput="updateProposalDraftField(${idx}, 'deskripsi', this.value)" placeholder="${row.isListrikMember ? 'Listrik Member Camp...' : 'Uraian item...'}" class="w-full px-2 py-1 border border-brand-200 rounded-lg outline-none focus:border-brand-500 disabled:bg-slate-100" />
+            <td class="py-1 px-1.5 text-center font-bold text-slate-500 tabular-nums">${idx + 1}</td>
+            <td class="py-1 px-1.5 whitespace-nowrap" id="rabDraftCatCell-${idx}">${catHtml}</td>
+            <td class="py-1 px-1.5">
+              <input type="text" ${disAttr} required value="${escHtml(row.deskripsi)}" oninput="updateProposalDraftField(${idx}, 'deskripsi', this.value)" placeholder="${row.isListrikMember ? 'Listrik Member Camp...' : 'Uraian item...'}" class="w-full px-2 py-1 text-[11px] border border-brand-200 rounded-lg outline-none focus:border-brand-500 disabled:bg-slate-100" />
             </td>
-            <td class="py-1.5 px-2">
-              <input type="number" ${disAttr} min="1" step="1" required value="${row.qty}" oninput="updateProposalDraftField(${idx}, 'qty', this.value)" class="w-full px-2 py-1 border border-brand-200 rounded-lg text-center tabular-nums outline-none focus:border-brand-500 disabled:bg-slate-100" />
+            <td class="py-1 px-1.5">
+              <input type="number" ${disAttr} min="1" step="1" required value="${row.qty}" oninput="updateProposalDraftField(${idx}, 'qty', this.value)" class="w-full px-1.5 py-1 text-[11px] border border-brand-200 rounded-lg text-center tabular-nums outline-none focus:border-brand-500 disabled:bg-slate-100" />
             </td>
-            <td class="py-1.5 px-2">
-              <input type="text" inputmode="numeric" ${disAttr} required value="${row.harga ? formatThousandDot(row.harga) : ""}" placeholder="0" oninput="handleRupiahInput(this, () => updateProposalDraftField(${idx}, 'harga', this.value))" class="rupiah-input w-full px-2 py-1 border border-brand-200 rounded-lg text-right tabular-nums outline-none focus:border-brand-500 disabled:bg-slate-100" />
+            <td class="py-1 px-1.5">
+              <input type="text" inputmode="numeric" ${disAttr} required value="${row.harga ? formatThousandDot(row.harga) : ""}" placeholder="0" oninput="handleRupiahInput(this, () => updateProposalDraftField(${idx}, 'harga', this.value))" class="rupiah-input w-full px-2 py-1 text-[11px] border border-brand-200 rounded-lg text-right tabular-nums outline-none focus:border-brand-500 disabled:bg-slate-100" />
             </td>
-            <td class="py-1.5 px-2 text-right font-bold text-slate-800 whitespace-nowrap" id="rabDraftLineTotal-${idx}">
-              ${renderRpAligned(lineTotal, { widthClass: "w-28" })}
+            <td class="py-1 px-1.5 text-right font-bold text-slate-800 whitespace-nowrap" id="rabDraftLineTotal-${idx}">
+              ${renderRpAligned(lineTotal, { widthClass: "w-24" })}
             </td>
-            <td class="py-1.5 px-2">
-              <input type="text" ${disAttr} required value="${escHtml(row.vendor)}" oninput="updateProposalDraftField(${idx}, 'vendor', this.value)" placeholder="Nama vendor..." class="w-full px-2 py-1 border border-brand-200 rounded-lg outline-none focus:border-brand-500 disabled:bg-slate-100" />
+            <td class="py-1 px-1.5">
+              <input type="text" ${disAttr} required value="${escHtml(row.vendor)}" oninput="updateProposalDraftField(${idx}, 'vendor', this.value)" placeholder="Nama vendor..." class="w-full px-2 py-1 text-[11px] border border-brand-200 rounded-lg outline-none focus:border-brand-500 disabled:bg-slate-100" />
             </td>
-            <td class="py-1.5 px-2">
-              <input type="text" ${disAttr} value="${escHtml(row.itemNote)}" oninput="updateProposalDraftField(${idx}, 'itemNote', this.value)" placeholder="Detail / catatan item..." class="w-full px-2 py-1 border border-brand-200 rounded-lg outline-none focus:border-brand-500 disabled:bg-slate-100" />
+            <td class="py-1 px-1.5">
+              <input type="text" ${disAttr} value="${escHtml(row.itemNote)}" oninput="updateProposalDraftField(${idx}, 'itemNote', this.value)" placeholder="Detail / catatan..." class="w-full px-2 py-1 text-[11px] border border-brand-200 rounded-lg outline-none focus:border-brand-500 disabled:bg-slate-100" />
             </td>
-            <td class="py-1.5 px-2 text-center">
+            <td class="py-1 px-1.5 text-center">
               ${row.locked
-                ? `<span class="text-[9px] font-bold text-emerald-700">Lock</span>`
-                : `<button type="button" onclick="removeProposalDraftRow(${idx})" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-600 text-slate-500 hover:text-white font-bold transition" title="Hapus baris">✕</button>`}
+                ? `<span class="inline-block px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[9px] font-bold whitespace-nowrap">Lock</span>`
+                : `<button type="button" onclick="removeProposalDraftRow(${idx})" class="w-6 h-6 inline-flex items-center justify-center rounded-md bg-slate-100 hover:bg-rose-600 text-slate-500 hover:text-white text-[11px] font-bold transition" title="Hapus baris">✕</button>`}
             </td>
           </tr>
         `;
@@ -8059,14 +8060,14 @@
           if (catCell) {
             const docMeta = getBudgetPosMeta(docPos);
             catCell.innerHTML = row.isListrikMember
-              ? `<div class="flex flex-col gap-0.5"><span class="inline-block px-2 py-0.5 rounded-md bg-[#EDF1EE] text-[#3F5246] border border-[#CBD5CE] text-[10px] font-bold w-fit">MEM (Auto)</span><span class="text-[9px] text-[#3F5246] font-semibold">→ Edukasi-BOT</span></div>`
-              : `<div class="flex flex-col gap-0.5"><span class="inline-block px-2 py-0.5 rounded-md border text-[10px] font-bold w-fit ${docMeta.badgeCls}">${docMeta.label} (${docMeta.code})</span><span class="text-[9px] text-slate-400">Terkunci • ${docMeta.owner}</span></div>`;
+              ? `<span title="Listrik Member (Auto → Edukasi-BOT)" class="inline-flex items-center px-2 py-0.5 rounded-md bg-[#EDF1EE] text-[#3F5246] border border-[#CBD5CE] text-[10px] font-bold whitespace-nowrap">MEM • Auto</span>`
+              : `<span title="${escHtml(docMeta.label)} · Terkunci • ${escHtml(docMeta.owner)}" class="inline-flex items-center px-2 py-0.5 rounded-md border text-[10px] font-bold whitespace-nowrap ${docMeta.badgeCls}">${escHtml(docMeta.code)}</span>`;
           }
         }
       }
       if (field === "qty" || field === "harga") {
         const lineEl = document.getElementById(`rabDraftLineTotal-${idx}`);
-        if (lineEl) lineEl.innerHTML = renderRpAligned(row.qty * row.harga, { widthClass: "w-28" });
+        if (lineEl) lineEl.innerHTML = renderRpAligned(row.qty * row.harga, { widthClass: "w-24" });
         updateProposalModalTotal();
       }
     }
@@ -8706,37 +8707,37 @@
         const disAttr = isLockedRow ? "disabled" : "";
         const rowCls = isLockedRow ? "bg-[#F3F6F4]/60" : row.isListrikMember ? "bg-[#EDF1EE]/60" : "bg-white hover:bg-slate-50/50";
         const catHtml = row.isListrikMember
-          ? `<div class="flex flex-col gap-0.5"><span class="inline-block px-2 py-0.5 rounded-md bg-[#EDF1EE] text-[#3F5246] border border-[#CBD5CE] text-[10px] font-bold w-fit">MEM (Auto)</span><span class="text-[9px] text-[#3F5246] font-semibold">→ Edukasi-BOT</span></div>`
-          : `<div class="flex flex-col gap-0.5"><span class="inline-block px-2 py-0.5 rounded-md border text-[10px] font-bold w-fit ${docMeta.badgeCls}">${docMeta.label} (${docMeta.code})</span><span class="text-[9px] text-slate-400">Terkunci • ${docMeta.owner}</span></div>`;
+          ? `<span title="Listrik Member (Auto → Edukasi-BOT)" class="inline-flex items-center px-2 py-0.5 rounded-md bg-[#EDF1EE] text-[#3F5246] border border-[#CBD5CE] text-[10px] font-bold whitespace-nowrap">MEM • Auto</span>`
+          : `<span title="${escHtml(docMeta.label)} · Terkunci • ${escHtml(docMeta.owner)}" class="inline-flex items-center px-2 py-0.5 rounded-md border text-[10px] font-bold whitespace-nowrap ${docMeta.badgeCls}">${escHtml(docMeta.code)}</span>`;
         return `
           <tr class="${rowCls}">
-            <td class="py-1.5 px-2 text-center font-bold text-slate-500 tabular-nums">${idx + 1}</td>
-            <td class="py-1.5 px-2" id="lpjDraftCatCell-${idx}">${catHtml}</td>
-            <td class="py-1.5 px-2">
-              <input type="text" ${disAttr} required value="${escHtml(row.deskripsi)}" oninput="updateSettlementDraftField(${idx}, 'deskripsi', this.value)" placeholder="${row.isListrikMember ? 'Listrik Member Camp...' : 'Uraian realisasi...'}" class="w-full px-2 py-1 border border-brand-200 rounded-lg outline-none focus:border-brand-500 disabled:bg-slate-100" />
+            <td class="py-1 px-1.5 text-center font-bold text-slate-500 tabular-nums">${idx + 1}</td>
+            <td class="py-1 px-1.5 whitespace-nowrap" id="lpjDraftCatCell-${idx}">${catHtml}</td>
+            <td class="py-1 px-1.5">
+              <input type="text" ${disAttr} required value="${escHtml(row.deskripsi)}" oninput="updateSettlementDraftField(${idx}, 'deskripsi', this.value)" placeholder="${row.isListrikMember ? 'Listrik Member Camp...' : 'Uraian realisasi...'}" class="w-full px-2 py-1 text-[11px] border border-brand-200 rounded-lg outline-none focus:border-brand-500 disabled:bg-slate-100" />
             </td>
-            <td class="py-1.5 px-2">
-              <input type="number" ${disAttr} min="1" step="1" required value="${row.qty}" oninput="updateSettlementDraftField(${idx}, 'qty', this.value)" class="w-full px-2 py-1 border border-brand-200 rounded-lg text-center tabular-nums outline-none focus:border-brand-500 disabled:bg-slate-100" />
+            <td class="py-1 px-1.5">
+              <input type="number" ${disAttr} min="1" step="1" required value="${row.qty}" oninput="updateSettlementDraftField(${idx}, 'qty', this.value)" class="w-full px-1.5 py-1 text-[11px] border border-brand-200 rounded-lg text-center tabular-nums outline-none focus:border-brand-500 disabled:bg-slate-100" />
             </td>
-            <td class="py-1.5 px-2">
-              <input type="text" inputmode="numeric" ${disAttr} required value="${row.harga ? formatThousandDot(row.harga) : ""}" placeholder="0" oninput="handleRupiahInput(this, () => updateSettlementDraftField(${idx}, 'harga', this.value))" class="rupiah-input w-full px-2 py-1 border border-brand-200 rounded-lg text-right tabular-nums outline-none focus:border-brand-500 disabled:bg-slate-100" />
+            <td class="py-1 px-1.5">
+              <input type="text" inputmode="numeric" ${disAttr} required value="${row.harga ? formatThousandDot(row.harga) : ""}" placeholder="0" oninput="handleRupiahInput(this, () => updateSettlementDraftField(${idx}, 'harga', this.value))" class="rupiah-input w-full px-2 py-1 text-[11px] border border-brand-200 rounded-lg text-right tabular-nums outline-none focus:border-brand-500 disabled:bg-slate-100" />
             </td>
-            <td class="py-1.5 px-2 text-right font-bold text-brand-700 whitespace-nowrap" id="lpjDraftLineTotal-${idx}">
-              ${renderRpAligned(lineTotal, { widthClass: "w-28" })}
+            <td class="py-1 px-1.5 text-right font-bold text-brand-700 whitespace-nowrap" id="lpjDraftLineTotal-${idx}">
+              ${renderRpAligned(lineTotal, { widthClass: "w-24" })}
             </td>
-            <td class="py-1.5 px-2">
-              <input type="text" ${disAttr} required value="${escHtml(row.vendor)}" oninput="updateSettlementDraftField(${idx}, 'vendor', this.value)" placeholder="Nama vendor..." class="w-full px-2 py-1 border border-brand-200 rounded-lg outline-none focus:border-brand-500 disabled:bg-slate-100" />
+            <td class="py-1 px-1.5">
+              <input type="text" ${disAttr} required value="${escHtml(row.vendor)}" oninput="updateSettlementDraftField(${idx}, 'vendor', this.value)" placeholder="Nama vendor..." class="w-full px-2 py-1 text-[11px] border border-brand-200 rounded-lg outline-none focus:border-brand-500 disabled:bg-slate-100" />
             </td>
-            <td class="py-1.5 px-2">
-              <input type="url" ${disAttr} value="${escHtml(row.buktiUrl)}" oninput="updateSettlementDraftField(${idx}, 'buktiUrl', this.value)" placeholder="https://drive.google.com/..." class="w-full px-2 py-1 border border-brand-200 rounded-lg outline-none focus:border-brand-500 disabled:bg-slate-100" />
+            <td class="py-1 px-1.5">
+              <input type="url" ${disAttr} value="${escHtml(row.buktiUrl)}" oninput="updateSettlementDraftField(${idx}, 'buktiUrl', this.value)" placeholder="https://drive.google.com/..." class="w-full px-2 py-1 text-[11px] border border-brand-200 rounded-lg outline-none focus:border-brand-500 disabled:bg-slate-100" />
             </td>
-            <td class="py-1.5 px-2">
-              <input type="text" ${disAttr} value="${escHtml(row.itemNote)}" oninput="updateSettlementDraftField(${idx}, 'itemNote', this.value)" placeholder="Keterangan..." class="w-full px-2 py-1 border border-brand-200 rounded-lg outline-none focus:border-brand-500 disabled:bg-slate-100" />
+            <td class="py-1 px-1.5">
+              <input type="text" ${disAttr} value="${escHtml(row.itemNote)}" oninput="updateSettlementDraftField(${idx}, 'itemNote', this.value)" placeholder="Keterangan..." class="w-full px-2 py-1 text-[11px] border border-brand-200 rounded-lg outline-none focus:border-brand-500 disabled:bg-slate-100" />
             </td>
-            <td class="py-1.5 px-2 text-center">
+            <td class="py-1 px-1.5 text-center">
               ${isLockedRow
-                ? `<span class="inline-block px-1.5 py-0.5 rounded ${row.cek ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'} text-[9px] font-bold">${row.cek ? 'Terkunci' : 'Plot Lain'}</span>`
-                : `<button type="button" onclick="removeSettlementDraftRow(${idx})" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-600 text-slate-500 hover:text-white font-bold transition" title="Hapus baris">✕</button>`}
+                ? `<span class="inline-block px-1.5 py-0.5 rounded whitespace-nowrap ${row.cek ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'} text-[9px] font-bold">${row.cek ? 'Terkunci' : 'Plot Lain'}</span>`
+                : `<button type="button" onclick="removeSettlementDraftRow(${idx})" class="w-6 h-6 inline-flex items-center justify-center rounded-md bg-slate-100 hover:bg-rose-600 text-slate-500 hover:text-white text-[11px] font-bold transition" title="Hapus baris">✕</button>`}
             </td>
           </tr>
         `;
@@ -8793,14 +8794,14 @@
           if (catCell) {
             const docMeta = getBudgetPosMeta(docPos);
             catCell.innerHTML = row.isListrikMember
-              ? `<div class="flex flex-col gap-0.5"><span class="inline-block px-2 py-0.5 rounded-md bg-[#EDF1EE] text-[#3F5246] border border-[#CBD5CE] text-[10px] font-bold w-fit">MEM (Auto)</span><span class="text-[9px] text-[#3F5246] font-semibold">→ Edukasi-BOT</span></div>`
-              : `<div class="flex flex-col gap-0.5"><span class="inline-block px-2 py-0.5 rounded-md border text-[10px] font-bold w-fit ${docMeta.badgeCls}">${docMeta.label} (${docMeta.code})</span><span class="text-[9px] text-slate-400">Terkunci • ${docMeta.owner}</span></div>`;
+              ? `<span title="Listrik Member (Auto → Edukasi-BOT)" class="inline-flex items-center px-2 py-0.5 rounded-md bg-[#EDF1EE] text-[#3F5246] border border-[#CBD5CE] text-[10px] font-bold whitespace-nowrap">MEM • Auto</span>`
+              : `<span title="${escHtml(docMeta.label)} · Terkunci • ${escHtml(docMeta.owner)}" class="inline-flex items-center px-2 py-0.5 rounded-md border text-[10px] font-bold whitespace-nowrap ${docMeta.badgeCls}">${escHtml(docMeta.code)}</span>`;
           }
         }
       }
       if (field === "qty" || field === "harga") {
         const lineEl = document.getElementById(`lpjDraftLineTotal-${idx}`);
-        if (lineEl) lineEl.innerHTML = renderRpAligned(row.qty * row.harga, { widthClass: "w-28" });
+        if (lineEl) lineEl.innerHTML = renderRpAligned(row.qty * row.harga, { widthClass: "w-24" });
         updateSettlementModalTotal();
       }
     }
