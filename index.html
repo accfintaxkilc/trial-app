@@ -3588,28 +3588,117 @@
       return rows;
     }
 
-    function loadDemoFinance() {
+    const FINANCE_LS_KEY = "kilc_finance_records_v2";
+    const FINANCE_RO_RESET_FLAG = "kilc_finance_ro_zeroed_v1";
+
+    function buildZeroFinanceAllMonths() {
+      const rows = [];
+      for (let m = 0; m < 12; m++) {
+        CABANG_LIST.forEach(cbg => {
+          rows.push({
+            Periode: formatPeriodLabel(m, DEFAULT_YEAR),
+            Bulan: m,
+            Tahun: DEFAULT_YEAR,
+            Cabang: cbg,
+            Pendapatan_Reguler: 0,
+            Pendapatan_Rombongan: 0,
+            Total_Beban: 0,
+            MoM_Persen: 0,
+            YoY_Persen: 0,
+            Status_Closing: "Belum",
+            Catatan_Analisa: "",
+            Rekomendasi: "",
+            Update_Terakhir: "-"
+          });
+        });
+      }
+      return rows;
+    }
+
+    function runOnceResetFinanceAndRombonganData() {
       try {
-        const stored = JSON.parse(localStorage.getItem("kilc_finance_records_v1") || "null");
+        if (localStorage.getItem(FINANCE_RO_RESET_FLAG) === "1") return;
+        localStorage.removeItem("kilc_finance_records_v1");
+        localStorage.removeItem("kilc_rombongan_rabs_v1");
+        localStorage.removeItem("kilc_rombongan_lpjs_v1");
+        const oldParafs = JSON.parse(localStorage.getItem("kilc_doc_paraf_v1") || "null");
+        if (oldParafs && typeof oldParafs === "object") {
+          const filteredParafs = {};
+          Object.keys(oldParafs).forEach(docNo => {
+            const isRoDoc = /\/(RAB|LPJ)-(RO|GOES|GOTO|ODV|Goes to)\//i.test(String(docNo || ""));
+            if (!isRoDoc) filteredParafs[docNo] = oldParafs[docNo];
+          });
+          localStorage.setItem("kilc_doc_paraf_v1", JSON.stringify(filteredParafs));
+        }
+        const zeroRows = buildZeroFinanceAllMonths();
+        localStorage.setItem(FINANCE_LS_KEY, JSON.stringify(zeroRows));
+        localStorage.setItem("kilc_rombongan_rabs_v2", JSON.stringify([]));
+        localStorage.setItem("kilc_rombongan_lpjs_v2", JSON.stringify([]));
+        localStorage.setItem(FINANCE_RO_RESET_FLAG, "1");
+      } catch (e) {}
+    }
+
+    function loadDemoFinance() {
+      runOnceResetFinanceAndRombonganData();
+      try {
+        const stored = JSON.parse(localStorage.getItem(FINANCE_LS_KEY) || "null");
         if (Array.isArray(stored) && stored.length) return normalizeFinanceRecords(stored);
       } catch (e) {}
-      return buildDemoFinanceAllMonths();
+      const zeroRows = buildZeroFinanceAllMonths();
+      saveDemoFinance(zeroRows);
+      return normalizeFinanceRecords(zeroRows);
     }
 
     function saveDemoFinance(list) {
-      try { localStorage.setItem("kilc_finance_records_v1", JSON.stringify(list)); } catch (e) {}
+      try { localStorage.setItem(FINANCE_LS_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+
+    const BUDGET_LS_KEY = "kilc_budget_records_v2";
+    const BUDGET_RESET_FLAG = "kilc_budget_zeroed_v1";
+
+    function buildZeroBudgetAllMonths() {
+      const rows = [];
+      for (let m = 0; m < 12; m++) {
+        CABANG_LIST.forEach(cbg => {
+          ALL_BUDGET_POS.forEach(pos => {
+            rows.push({
+              Cabang: cbg,
+              Pos_Anggaran: pos,
+              Bulan: m,
+              Tahun: DEFAULT_YEAR,
+              Periode: formatPeriodLabel(m, DEFAULT_YEAR),
+              Pagu_Awal: 0,
+              Realisasi_Terpakai: 0
+            });
+          });
+        });
+      }
+      return rows;
+    }
+
+    function runOnceResetBudgetData() {
+      try {
+        if (localStorage.getItem(BUDGET_RESET_FLAG) === "1") return;
+        localStorage.removeItem("kilc_budget_records_v1");
+        const zeroRows = buildZeroBudgetAllMonths();
+        localStorage.setItem(BUDGET_LS_KEY, JSON.stringify(zeroRows));
+        localStorage.setItem(BUDGET_RESET_FLAG, "1");
+      } catch (e) {}
     }
 
     function loadDemoBudget() {
+      runOnceResetBudgetData();
       try {
-        const stored = JSON.parse(localStorage.getItem("kilc_budget_records_v1") || "null");
+        const stored = JSON.parse(localStorage.getItem(BUDGET_LS_KEY) || "null");
         if (Array.isArray(stored) && stored.length) return normalizeBudgetRecords(stored);
       } catch (e) {}
-      return buildDemoBudgetAllMonths();
+      const zeroRows = buildZeroBudgetAllMonths();
+      saveDemoBudget(zeroRows);
+      return normalizeBudgetRecords(zeroRows);
     }
 
     function saveDemoBudget(list) {
-      try { localStorage.setItem("kilc_budget_records_v1", JSON.stringify(list)); } catch (e) {}
+      try { localStorage.setItem(BUDGET_LS_KEY, JSON.stringify(list)); } catch (e) {}
     }
 
     const RAB_STATUS_LIST = ["Pending", "Submit", "Approved", "Revision"];
@@ -10897,8 +10986,8 @@
     const RO_MARGIN_MIN_PCT = 40;
     const RO_PAJAK_RATE = 0.02;
     const RO_TIPE_LIST = ["Rombongan", "KILC Goes to", "One Day Visit"];
-    const RO_LS_RAB_KEY = "kilc_rombongan_rabs_v1";
-    const RO_LS_LPJ_KEY = "kilc_rombongan_lpjs_v1";
+    const RO_LS_RAB_KEY = "kilc_rombongan_rabs_v2";
+    const RO_LS_LPJ_KEY = "kilc_rombongan_lpjs_v2";
     const ROMBONGAN_FASILITAS_LIST = [
       "Asrama", "Modul", "Kaos KILC", "Goodie Bag",
       "Sertifikat Lembaga", "Sertifikat Partisipan", "Catering", "Laundry"
@@ -11162,13 +11251,13 @@
     }
 
     function loadLocalRombonganRabs() {
+      runOnceResetFinanceAndRombonganData();
       try {
         const stored = JSON.parse(localStorage.getItem(RO_LS_RAB_KEY) || "null");
         if (Array.isArray(stored)) return normalizeRombonganRabList(stored);
       } catch (e) {}
-      const seed = buildDemoRombonganSeed();
-      try { localStorage.setItem(RO_LS_RAB_KEY, JSON.stringify(seed)); } catch (e) {}
-      return normalizeRombonganRabList(seed);
+      try { localStorage.setItem(RO_LS_RAB_KEY, JSON.stringify([])); } catch (e) {}
+      return [];
     }
 
     function saveLocalRombonganRabs(list) {
@@ -11176,10 +11265,12 @@
     }
 
     function loadLocalRombonganLpjs() {
+      runOnceResetFinanceAndRombonganData();
       try {
         const stored = JSON.parse(localStorage.getItem(RO_LS_LPJ_KEY) || "null");
         if (Array.isArray(stored)) return normalizeRombonganLpjList(stored);
       } catch (e) {}
+      try { localStorage.setItem(RO_LS_LPJ_KEY, JSON.stringify([])); } catch (e) {}
       return [];
     }
 
