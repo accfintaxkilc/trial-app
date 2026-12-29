@@ -40,28 +40,104 @@
     }
   </script>
   <style>
-    body { font-family: 'Inter', sans-serif; background-color: #F4EFEF; color: #2D2628; }
+    :root {
+      --surface-base: #F5F1F2;
+      --surface-card: #FFFFFF;
+      --surface-subtle: #FAF7F8;
+      --border-hairline: #E8DCE0;
+      --border-strong: #D9C4CB;
+      --brand-accent: #881337;
+      --brand-accent-soft: #FAF2F4;
+      --shadow-card: 0 1px 2px rgba(45, 38, 40, 0.04), 0 4px 12px rgba(136, 19, 55, 0.03);
+      --shadow-card-hover: 0 2px 4px rgba(45, 38, 40, 0.05), 0 8px 20px rgba(136, 19, 55, 0.06);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--surface-base);
+      color: #262022;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
     .tabular-nums { font-variant-numeric: tabular-nums; }
 
+    /* Sleek uniform slim scrollbars across all menus & tables */
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(136, 19, 55, 0.24) transparent;
+    }
+    *::-webkit-scrollbar { width: 7px; height: 7px; }
+    *::-webkit-scrollbar-track { background: transparent; }
+    *::-webkit-scrollbar-thumb {
+      background-color: rgba(136, 19, 55, 0.2);
+      border-radius: 9999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+    *::-webkit-scrollbar-thumb:hover {
+      background-color: rgba(136, 19, 55, 0.36);
+    }
+
+    /* Smooth unified focus-visible rings */
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    button:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(136, 19, 55, 0.14);
+    }
+
+    /* Uniform single-elevation crisp cards across every menu (compositor-only, smooth) */
+    .spotlight-card {
+      position: relative;
+      background-color: var(--surface-card);
+      border-color: var(--border-hairline);
+      box-shadow: var(--shadow-card);
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+    .spotlight-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    /* Smooth uniform table typography & row feedback across all menus */
+    #mainApp table thead th {
+      letter-spacing: 0.03em;
+    }
+    #mainApp table tbody tr {
+      transition: background-color 120ms ease;
+    }
+
+    /* Smooth button feedback */
+    #mainApp button {
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease;
+    }
+
+    /* Uniform header surface */
+    #mainApp > header {
+      box-shadow: 0 1px 0 rgba(136, 19, 55, 0.06), 0 4px 12px rgba(45, 38, 40, 0.025);
+    }
+
     @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .animate-fade-up { animation: fadeSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-fade-up { animation: fadeSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
     @keyframes slideInRight {
-      from { opacity: 0; transform: translateX(24px); }
+      from { opacity: 0; transform: translateX(20px); }
       to { opacity: 1; transform: translateX(0); }
     }
-    .animate-toast { animation: slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-toast { animation: slideInRight 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
     .bg-soft-elegant {
-      background-color: #F2ECEE;
+      background-color: #F4EFF1;
       background-image:
-        radial-gradient(at 0% 0%, rgba(209, 157, 168, 0.32) 0px, transparent 52%),
-        radial-gradient(at 100% 100%, rgba(159, 18, 57, 0.12) 0px, transparent 55%),
-        linear-gradient(to right, rgba(136, 19, 55, 0.035) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(136, 19, 55, 0.035) 1px, transparent 1px);
+        radial-gradient(at 0% 0%, rgba(209, 157, 168, 0.26) 0px, transparent 52%),
+        radial-gradient(at 100% 100%, rgba(159, 18, 57, 0.1) 0px, transparent 55%),
+        linear-gradient(to right, rgba(136, 19, 55, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(136, 19, 55, 0.028) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
     }
 
@@ -77,9 +153,16 @@
     }
     .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
 
-    .spotlight-card { position: relative; }
+    .pill-slider { transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
 
-    .pill-slider { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
 
     /* Hilangkan alat bantu panah naik/turun (stepper) pada seluruh kolom angka */
     input[type="number"]::-webkit-outer-spin-button,
@@ -139,7 +222,7 @@
       <!-- PANEL KIRI: INFORMASI RINGKAS & MINIMALIS -->
       <div class="lg:col-span-6 p-4 sm:p-6 space-y-5">
         <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-brand-100 border border-brand-200 text-[10px] font-bold tracking-wider uppercase text-brand-700">
-          <span class="w-1.5 h-1.5 rounded-full bg-brand-600 animate-pulse"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-600"></span>
           Portal Internal • Akuntansi, Keuangan &amp; Pajak
         </div>
 
@@ -172,7 +255,7 @@
 
       <!-- PANEL KANAN: KARTU LOGIN / DAFTAR MINIMALIS -->
       <div class="lg:col-span-6">
-        <div class="spotlight-card bg-surface-card/95 backdrop-blur-md border border-brand-200/80 rounded-2xl shadow-xl shadow-brand-200/40 p-5 sm:p-6 max-w-sm mx-auto">
+        <div class="spotlight-card bg-white border border-brand-200/80 rounded-2xl shadow-lg shadow-brand-200/35 p-5 sm:p-6 max-w-sm mx-auto">
 
           <div class="relative grid grid-cols-2 bg-brand-100/80 p-1 rounded-xl mb-5 border border-brand-200/60">
             <div id="authPillSlider" class="pill-slider absolute top-1 left-1 w-[calc(50%-4px)] h-[calc(100%-8px)] bg-brand-600 rounded-lg shadow-xs"></div>
@@ -491,7 +574,7 @@
             <div id="appLauncherGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
 
             <!-- MENU KHUSUS CABANG DI HALAMAN UTAMA: RAB & LPJ ROMBONGAN -->
-            <div id="homeRombonganPanel" class="hidden mt-4 rounded-2xl border border-slate-200 border-l-4 border-l-brand-600 bg-white p-4 shadow-xs space-y-3">
+            <div id="homeRombonganPanel" class="hidden mt-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs space-y-3">
               <div class="flex items-start justify-between gap-2">
                 <div>
                   <div class="flex items-center gap-2 flex-wrap">
@@ -607,7 +690,7 @@
             </div>
 
             <!-- RESUME ROMBONGAN BERDASARKAN PERIODE SELESAI (LPJ) -->
-            <div id="homeRombonganResumeCard" class="p-2 rounded-xl bg-white border border-slate-200/90 border-l-4 border-l-brand-600 space-y-1.5">
+            <div id="homeRombonganResumeCard" class="p-2.5 rounded-xl bg-white border border-slate-200/90 space-y-1.5">
               <div class="flex flex-wrap items-center justify-between gap-1.5">
                 <div class="flex items-center gap-1.5 flex-wrap leading-none">
                   <p class="text-[9.5px] font-bold uppercase tracking-wider text-slate-800">Resume Rombongan</p>
@@ -718,7 +801,7 @@
         <div id="managementWidgets" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="spotlight-card bg-surface-card border border-brand-200/70 rounded-2xl p-4 shadow-xs print-card">
             <div class="flex items-center gap-2 mb-2.5">
-              <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
+              <span class="w-2 h-2 rounded-full bg-brand-600"></span>
               <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800">Early Warning Alert</h3>
             </div>
             <div id="earlyWarningList" class="space-y-1.5 text-xs"></div>
@@ -2133,6 +2216,10 @@
               <span>MEM</span>
             </button>
           </div>
+          <div id="rabFormSisaPaguWrap" title="Sisa pagu setelah dikurangi item yang telah di-entry" class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] tabular-nums">
+            <span class="text-[10px] font-bold uppercase text-slate-500">Sisa Pagu:</span>
+            <span id="rabFormSisaPagu" class="font-extrabold text-slate-700">Rp 0</span>
+          </div>
           <div class="flex items-center gap-3 px-3 py-1 rounded-lg bg-brand-50/80 border border-brand-200">
             <span id="rabFormRowCount" class="text-[11px] font-semibold text-slate-600 tabular-nums">1 Item</span>
             <div class="flex items-center gap-1.5">
@@ -2289,7 +2376,7 @@
   <!-- MODAL: FORM RAB ROMBONGAN (SESUAI TEMPLATE PDF + AUTO HIDE BARIS KOSONG SAAT CETAK) -->
   <div id="rabRombonganModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-2 sm:p-4 no-print">
     <div class="bg-white rounded-2xl max-w-5xl w-full max-h-[94vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden animate-fade-up">
-      <div class="px-5 py-3.5 border-b border-slate-200 border-l-4 border-l-brand-600 bg-[#FAF8F6] flex flex-wrap items-center justify-between gap-2">
+      <div class="px-5 py-3.5 border-b border-slate-200 bg-[#FAF8F6] flex flex-wrap items-center justify-between gap-2">
         <div>
           <div class="flex items-center gap-2 flex-wrap">
             <h3 id="roRabModalTitle" class="font-display font-bold text-sm text-slate-800">Buat RAB Rombongan</h3>
@@ -2347,11 +2434,11 @@
                   <input id="roRabLembaga" type="text" placeholder="Nama sekolah / instansi / perusahaan" class="w-full h-[34px] px-2.5 bg-white border border-slate-200 rounded-lg outline-none focus:border-brand-500" />
                 </div>
                 <div>
-                  <label class="block text-[10px] font-bold text-slate-600 mb-1">Periode Mulai (DD-MM-YYYY)</label>
+                  <label class="block text-[10px] font-bold text-slate-600 mb-1">Periode Mulai</label>
                   <input id="roRabMulai" type="text" inputmode="numeric" maxlength="10" placeholder="DD-MM-YYYY" oninput="formatRoDateInput(this); refreshRombonganRabDocNo();" class="w-full h-[34px] px-2.5 bg-white border border-slate-200 rounded-lg tabular-nums outline-none focus:border-brand-500" />
                 </div>
                 <div>
-                  <label class="block text-[10px] font-bold text-slate-600 mb-1">Periode Akhir (DD-MM-YYYY)</label>
+                  <label class="block text-[10px] font-bold text-slate-600 mb-1">Periode Akhir</label>
                   <input id="roRabAkhir" type="text" inputmode="numeric" maxlength="10" placeholder="DD-MM-YYYY" oninput="formatRoDateInput(this)" class="w-full h-[34px] px-2.5 bg-white border border-slate-200 rounded-lg tabular-nums outline-none focus:border-brand-500" />
                 </div>
                 <div class="col-span-2">
@@ -2384,7 +2471,7 @@
               <h4 class="text-[11px] font-extrabold uppercase tracking-wider text-slate-700 border-b border-slate-200 pb-1.5">Jadwal &amp; Rekening Pembayaran</h4>
               <div class="grid grid-cols-2 gap-2.5 items-end">
                 <div>
-                  <label class="block text-[10px] font-bold text-slate-600 mb-1">Tanggal DP (DD-MM-YYYY)</label>
+                  <label class="block text-[10px] font-bold text-slate-600 mb-1">Tanggal DP</label>
                   <input id="roRabDpDate" type="text" inputmode="numeric" maxlength="10" placeholder="DD-MM-YYYY" oninput="formatRoDateInput(this)" class="w-full h-[34px] px-2.5 bg-white border border-slate-200 rounded-lg tabular-nums outline-none focus:border-brand-500" />
                 </div>
                 <div>
@@ -2395,7 +2482,7 @@
                   </div>
                 </div>
                 <div>
-                  <label class="block text-[10px] font-bold text-slate-600 mb-1">Tanggal Pelunasan (DD-MM-YYYY)</label>
+                  <label class="block text-[10px] font-bold text-slate-600 mb-1">Tanggal Pelunasan</label>
                   <input id="roRabPelDate" type="text" inputmode="numeric" maxlength="10" placeholder="DD-MM-YYYY" oninput="formatRoDateInput(this)" class="w-full h-[34px] px-2.5 bg-white border border-slate-200 rounded-lg tabular-nums outline-none focus:border-brand-500" />
                 </div>
                 <div>
@@ -2584,7 +2671,7 @@
   <!-- MODAL: ENTRY LPJ ROMBONGAN (WAJIB PILIH RAB ROMBONGAN TERLEBIH DAHULU) -->
   <div id="lpjRombonganModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-2 sm:p-4 no-print">
     <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[94vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden animate-fade-up">
-      <div class="px-5 py-3.5 border-b border-slate-200 border-l-4 border-l-brand-600 bg-[#FAF8F6] flex flex-wrap items-center justify-between gap-2">
+      <div class="px-5 py-3.5 border-b border-slate-200 bg-[#FAF8F6] flex flex-wrap items-center justify-between gap-2">
         <div>
           <div class="flex items-center gap-2 flex-wrap">
             <h3 id="roLpjModalTitle" class="font-display font-bold text-sm text-slate-800">Entry LPJ Rombongan</h3>
@@ -2822,7 +2909,7 @@
   <!-- MODAL: PEMERIKSAAN & VERIFIKASI LPJ ROMBONGAN (SINKRON REAL-TIME KE SELURUH USER) -->
   <div id="roInspectLpjModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-[56] flex items-center justify-center p-2 sm:p-4 no-print">
     <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[94vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden animate-fade-up">
-      <div class="px-5 py-3.5 border-b border-slate-200 border-l-4 border-l-[#3F5246] bg-[#FAF8F6] flex flex-wrap items-center justify-between gap-2">
+      <div class="px-5 py-3.5 border-b border-slate-200 bg-[#FAF8F6] flex flex-wrap items-center justify-between gap-2">
         <div>
           <div class="flex items-center gap-2 flex-wrap">
             <h3 class="font-display font-bold text-sm text-slate-800">Pemeriksaan LPJ Rombongan</h3>
@@ -2921,7 +3008,7 @@
 
   <!-- MODAL: PROFIL PENGGUNA (NAMA, USER CODE, AKSES GANTI PASSWORD) -->
   <div id="profileModal" class="hidden fixed inset-0 bg-slate-900/35 backdrop-blur-xs z-50 flex items-center justify-center p-4 no-print">
-    <div class="bg-surface-card rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-xl border border-brand-200 animate-fade-up space-y-4">
+    <div class="bg-surface-card rounded-2xl max-w-md w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-xl border border-brand-200 animate-fade-up space-y-4">
       <div class="flex items-start justify-between gap-2 pb-3 border-b border-brand-100">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0">
@@ -2960,6 +3047,43 @@
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">User Code</label>
           <input type="text" id="profileNikInput" required maxlength="40" placeholder="Masukkan User Code" class="w-full px-3 py-2 text-xs bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-500 uppercase font-semibold tracking-wide" />
+        </div>
+        <div id="profileBankDefaultsWrap" class="hidden space-y-2.5 p-3 rounded-xl bg-brand-50/40 border border-brand-200/80">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[10.5px] font-bold uppercase tracking-wider text-brand-700">Rekening Default Cabang</p>
+            <span class="text-[9.5px] text-slate-500">RAB &amp; RAB Rombongan</span>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Bank</label>
+            <input type="text" id="profileBankNameInput" maxlength="80" placeholder="Contoh: BCA / BRI / Mandiri" class="w-full px-3 py-2 text-xs bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nomor Rekening</label>
+            <input type="text" id="profileBankAccountInput" maxlength="60" placeholder="Contoh: 1234567890" class="w-full px-3 py-2 text-xs bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-500 tabular-nums" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nama Pemilik Rekening</label>
+            <input type="text" id="profileBankHolderInput" maxlength="120" placeholder="Atas nama pemilik rekening" class="w-full px-3 py-2 text-xs bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-500" />
+          </div>
+          <p class="text-[10px] text-slate-500 leading-snug">Otomatis mengisi form pengajuan RAB &amp; RAB Rombongan baru.</p>
+        </div>
+        <div class="space-y-2 p-3 rounded-xl bg-white border border-slate-200">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[10.5px] font-bold uppercase tracking-wider text-slate-700">Paraf Digital</p>
+            <span id="profileSigStatusBadge" class="px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-slate-100 text-slate-500 border border-slate-200">Belum diatur</span>
+          </div>
+          <div class="relative rounded-lg border border-dashed border-slate-300 bg-[#FDFBFC] overflow-hidden">
+            <canvas id="profileSigCanvas" width="320" height="96" class="w-full h-[96px] block cursor-crosshair touch-none"></canvas>
+            <span id="profileSigPlaceholder" class="pointer-events-none absolute inset-0 flex items-center justify-center text-[10.5px] text-slate-400 select-none">Goreskan paraf di sini</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <label class="px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-200 text-[10.5px] font-semibold cursor-pointer transition inline-flex items-center gap-1">
+              <span>Upload</span>
+              <input id="profileSigFileInput" type="file" accept="image/png,image/jpeg,image/webp" onchange="handleProfileSigUpload(event)" class="hidden" />
+            </label>
+            <button type="button" onclick="clearProfileSigCanvas()" class="px-2.5 py-1 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 hover:border-rose-200 text-[10.5px] font-semibold transition">Hapus</button>
+          </div>
+          <p class="text-[10px] text-slate-500 leading-snug">Otomatis sinkron ke kolom tanda tangan saat submit / setujui RAB &amp; LPJ.</p>
         </div>
         <div class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-white border border-slate-200">
           <div class="flex items-center gap-2 min-w-0">
@@ -4035,7 +4159,8 @@
           bankHolder: String(r.bankHolder || ""),
           status: RAB_STATUS_LIST.includes(r.status) ? r.status : "Pending",
           createdBy: r.createdBy || "",
-          updatedAt: r.updatedAt || ""
+          updatedAt: r.updatedAt || "",
+          sortOrder: Number.isFinite(Number(r.sortOrder)) ? Number(r.sortOrder) : undefined
         };
       });
     }
@@ -4081,7 +4206,8 @@
           lockedAt: String(r.lockedAt || ""),
           catatanKeuangan: String(r.catatanKeuangan || ""),
           createdBy: r.createdBy || "",
-          updatedAt: r.updatedAt || ""
+          updatedAt: r.updatedAt || "",
+          sortOrder: Number.isFinite(Number(r.sortOrder)) ? Number(r.sortOrder) : undefined
         };
       });
     }
@@ -4473,7 +4599,19 @@
           DEMO_BUDGET = loadDemoBudget();
           DEMO_PROPOSALS = loadDemoProposals(DEMO_BUDGET);
           DEMO_SETTLEMENTS = loadDemoSettlements(DEMO_BUDGET);
-          state.user = { nik: acc.nik, namaLengkap: acc.namaLengkap, divisi: acc.divisi, subDivisi: acc.subDivisi || "", role: acc.roleFinal, cabang: acc.cabang, sessionKey: "demo-token" };
+          state.user = {
+            nik: acc.nik,
+            namaLengkap: acc.namaLengkap,
+            divisi: acc.divisi,
+            subDivisi: acc.subDivisi || "",
+            role: acc.roleFinal,
+            cabang: acc.cabang,
+            defaultBankName: acc.defaultBankName || "",
+            defaultBankAccount: acc.defaultBankAccount || "",
+            defaultBankHolder: acc.defaultBankHolder || "",
+            digitalSignature: acc.digitalSignature || "",
+            sessionKey: "demo-token"
+          };
           state.financeData = canViewFinanceReport(state.user) ? DEMO_FINANCE : [];
           state.budgetData = acc.divisi === "Cabang" ? DEMO_BUDGET.filter(b => b.Cabang === acc.cabang) : DEMO_BUDGET;
           state.proposals = acc.divisi === "Cabang" ? DEMO_PROPOSALS.filter(p => p.Cabang === acc.cabang) : DEMO_PROPOSALS;
@@ -4859,6 +4997,10 @@
           subDivisi: profile.subDivisi || "",
           role: profile.roleFinal,
           cabang: profile.cabang,
+          defaultBankName: profile.defaultBankName || "",
+          defaultBankAccount: profile.defaultBankAccount || "",
+          defaultBankHolder: profile.defaultBankHolder || "",
+          digitalSignature: profile.digitalSignature || "",
           sessionKey: "firebase-cloud"
         };
         state.proposals = [];
@@ -7656,6 +7798,24 @@
       renderSettlementView();
     }
 
+    function getDocItemSeq(row) {
+      if (row && Number.isFinite(Number(row.sortOrder))) return Number(row.sortOrder);
+      const idStr = String(row?.id || "");
+      const m = idStr.match(/-(\d+)$/);
+      if (m) return Number(m[1]);
+      return Number.MAX_SAFE_INTEGER;
+    }
+
+    function sortDocItemsByEntryOrder(items) {
+      return (Array.isArray(items) ? items : [])
+        .map((item, idx) => ({ item, idx, seq: getDocItemSeq(item) }))
+        .sort((a, b) => {
+          if (a.seq !== b.seq) return a.seq - b.seq;
+          return a.idx - b.idx;
+        })
+        .map(entry => entry.item);
+    }
+
     function groupRowsByDocNo(rows, keyName) {
       const map = new Map();
       rows.forEach(r => {
@@ -7664,7 +7824,9 @@
         if (!map.has(k)) map.set(k, []);
         map.get(k).push(r);
       });
-      return Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+      return Array.from(map.entries())
+        .map(([docNo, list]) => [docNo, sortDocItemsByEntryOrder(list)])
+        .sort((a, b) => a[0].localeCompare(b[0]));
     }
 
     function renderProposalView() {
@@ -7873,6 +8035,7 @@
       if (!badge) return;
       if (editDocNo) {
         badge.textContent = editDocNo;
+        updateProposalModalTotal();
         return;
       }
       const cbg = isBudgetBranchUser() ? state.user.cabang : document.getElementById("rabFormCabang").value;
@@ -7880,6 +8043,7 @@
       const y = Number(document.getElementById("rabFormYear").value);
       const docPos = normalizeBudgetPos(document.getElementById("rabFormDocPos")?.value || getAllowedBudgetPos()[0]);
       badge.textContent = generateNextDocNumber("RAB", cbg, y, m, state.proposals, docPos);
+      updateProposalModalTotal();
     }
 
     function openProposalModal(editRabNo, appendBlankRow, selectedDocPos) {
@@ -7897,7 +8061,7 @@
       const allowedPos = getAllowedBudgetPos();
 
       if (editRabNo) {
-        const items = state.proposals.filter(p => p.rabNo === editRabNo);
+        const items = sortDocItemsByEntryOrder(state.proposals.filter(p => p.rabNo === editRabNo));
         if (!items.length) return;
         const head = items[0];
         const docPos = head.docPos || extractDocPosFromNo(editRabNo) || normalizeBudgetPos(head.Pos_Anggaran);
@@ -7950,9 +8114,10 @@
         mEl.value = String(defaultMonth); mEl.disabled = false;
         yEl.value = String(state.bgtYear); yEl.disabled = false;
         document.getElementById("rabFormPic").value = state.user?.namaLengkap || "";
-        document.getElementById("rabFormBankName").value = "";
-        document.getElementById("rabFormBankAccount").value = "";
-        document.getElementById("rabFormBankHolder").value = "";
+        const bankDef = getProfileBankDefaults(state.user);
+        document.getElementById("rabFormBankName").value = bankDef.bankName || "";
+        document.getElementById("rabFormBankAccount").value = bankDef.bankAccount || "";
+        document.getElementById("rabFormBankHolder").value = bankDef.bankHolder || "";
         document.getElementById("rabFormStatus").value = "Pending";
         document.getElementById("rabFormMgmtNote").value = "";
         rabDraftRows = [{
@@ -8026,7 +8191,7 @@
         qty: 1,
         harga: 0,
         vendor: isLM ? "PLN Corporate" : (last && !last.isListrikMember ? last.vendor : ""),
-        itemNote: isLM ? "Pengecualian Listrik Member → otomatis kategori MEM" : "",
+        itemNote: "",
         status: "Pending",
         catatanMgmt: "",
         createdBy: state.user.nik,
@@ -8065,9 +8230,11 @@
           }
         }
       }
-      if (field === "qty" || field === "harga") {
-        const lineEl = document.getElementById(`rabDraftLineTotal-${idx}`);
-        if (lineEl) lineEl.innerHTML = renderRpAligned(row.qty * row.harga, { widthClass: "w-24" });
+      if (field === "qty" || field === "harga" || field === "deskripsi") {
+        if (field === "qty" || field === "harga") {
+          const lineEl = document.getElementById(`rabDraftLineTotal-${idx}`);
+          if (lineEl) lineEl.innerHTML = renderRpAligned(row.qty * row.harga, { widthClass: "w-24" });
+        }
         updateProposalModalTotal();
       }
     }
@@ -8078,6 +8245,51 @@
       const cntEl = document.getElementById("rabFormRowCount");
       if (totEl) totEl.innerHTML = renderRpAligned(grand, { widthClass: "w-32" });
       if (cntEl) cntEl.textContent = `${rabDraftRows.length} Item`;
+
+      const sisaWrap = document.getElementById("rabFormSisaPaguWrap");
+      const sisaEl = document.getElementById("rabFormSisaPagu");
+      if (!sisaEl || !sisaWrap) return;
+
+      const editDocNo = document.getElementById("rabEditDocNo")?.value || "";
+      const cbg = (isBudgetBranchUser() && state.user?.cabang && state.user.cabang !== "Semua Cabang")
+        ? state.user.cabang
+        : (document.getElementById("rabFormCabang")?.value || "");
+      const m = Number(document.getElementById("rabFormMonth")?.value);
+      const y = Number(document.getElementById("rabFormYear")?.value);
+      const docPos = normalizeBudgetPos(document.getElementById("rabFormDocPos")?.value || getAllowedBudgetPos()[0]);
+
+      const pagu = (state.budgetData || [])
+        .filter(b => b.Cabang === cbg && Number(b.Tahun) === y && Number(b.Bulan) === m && normalizeBudgetPos(b.Pos_Anggaran) === docPos)
+        .reduce((s, b) => s + Math.max(0, Number(b.Pagu_Awal || 0)), 0);
+
+      const otherEntered = (state.proposals || [])
+        .filter(p =>
+          p.Cabang === cbg &&
+          Number(p.Tahun) === y &&
+          Number(p.Bulan) === m &&
+          normalizeBudgetPos(p.Pos_Anggaran) === docPos &&
+          p.status !== "Revision" &&
+          (!editDocNo || p.rabNo !== editDocNo)
+        )
+        .reduce((s, p) => s + (Math.max(0, Number(p.qty || 0)) * Math.max(0, Number(p.harga || 0))), 0);
+
+      const draftEntered = rabDraftRows.reduce((s, r) => {
+        const eff = getEffectiveItemPos(docPos, r.deskripsi, r.isListrikMember);
+        if (eff.Pos_Anggaran !== docPos) return s;
+        return s + (Math.max(0, Number(r.qty || 0)) * Math.max(0, Number(r.harga || 0)));
+      }, 0);
+
+      const sisa = pagu - otherEntered - draftEntered;
+      const isNeg = sisa < 0;
+      const formatted = isNeg ? `-${fmtRp(Math.abs(sisa))}` : fmtRp(sisa);
+      sisaEl.textContent = formatted;
+      sisaEl.className = isNeg
+        ? "font-extrabold text-rose-600"
+        : (pagu > 0 ? "font-extrabold text-emerald-700" : "font-extrabold text-slate-600");
+      sisaWrap.className = isNeg
+        ? "flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-[11px] tabular-nums"
+        : "flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] tabular-nums";
+      sisaWrap.title = `Pagu ${docPos}: ${fmtRp(pagu)} • Terinput lain: ${fmtRp(otherEntered)} • Draft ini: ${fmtRp(draftEntered)}`;
     }
 
     function persistProposalChange(record, mode = "upsert") {
@@ -8093,14 +8305,14 @@
         }
       } else {
         const idx = state.proposals.findIndex(p => p.id === record.id);
-        if (idx > -1) state.proposals[idx] = record; else state.proposals.unshift(record);
+        if (idx > -1) state.proposals[idx] = record; else state.proposals.push(record);
         if (isCloudLive()) {
           window.KILC_CLOUD.upsertProposal(record).catch(() => {});
           return;
         }
         if (IS_DEMO_MODE) {
           const dIdx = DEMO_PROPOSALS.findIndex(p => p.id === record.id);
-          if (dIdx > -1) DEMO_PROPOSALS[dIdx] = record; else DEMO_PROPOSALS.unshift(record);
+          if (dIdx > -1) DEMO_PROPOSALS[dIdx] = record; else DEMO_PROPOSALS.push(record);
           saveDemoProposals(DEMO_PROPOSALS);
         }
       }
@@ -8141,10 +8353,14 @@
       }
 
       rabDraftRows.forEach((row, idx) => {
-        if (row.locked) return;
+        if (row.locked) {
+          const existingIdx = state.proposals.findIndex(p => p.id === row.id);
+          if (existingIdx > -1) state.proposals[existingIdx].sortOrder = idx;
+          return;
+        }
         const eff = getEffectiveItemPos(docPos, row.deskripsi, row.isListrikMember);
         const record = {
-          id: row.id || `RAB-${Tahun}${String(Bulan + 1).padStart(2, "0")}-${String(Date.now() + idx).slice(-5)}-${idx}`,
+          id: row.id || `RAB-${Tahun}${String(Bulan + 1).padStart(2, "0")}-${String(Date.now() + idx).slice(-5)}-${String(idx).padStart(3, "0")}`,
           rabNo,
           docPos,
           isListrikMember: eff.isListrikMember,
@@ -8164,7 +8380,8 @@
           bankHolder,
           status: isMgmt ? mgmtStatus : (row.status || "Pending"),
           createdBy: row.createdBy || state.user.nik,
-          updatedAt: nowStamp
+          updatedAt: nowStamp,
+          sortOrder: idx
         };
         persistProposalChange(record, "upsert");
       });
@@ -8581,7 +8798,7 @@
       if (refRabNo) {
         badge.textContent = syncLpjNoFromRabNo(refRabNo);
         const allBlank = lpjDraftRows.length === 1 && !lpjDraftRows[0].deskripsi.trim() && !lpjDraftRows[0].harga;
-        const refItems = (state.proposals || []).filter(p => p.rabNo === refRabNo);
+        const refItems = sortDocItemsByEntryOrder((state.proposals || []).filter(p => p.rabNo === refRabNo));
         if (allBlank && refItems.length) {
           document.getElementById("lpjFormPic").value = refItems[0].pic || document.getElementById("lpjFormPic").value;
           lpjDraftRows = refItems.map(p => ({
@@ -8624,7 +8841,7 @@
       const allowedPos = getAllowedBudgetPos();
 
       if (editLpjNo) {
-        const items = state.settlements.filter(s => s.lpjNo === editLpjNo);
+        const items = sortDocItemsByEntryOrder(state.settlements.filter(s => s.lpjNo === editLpjNo));
         if (!items.length) return;
         const head = items[0];
         const docPos = head.docPos || extractDocPosFromNo(editLpjNo) || normalizeBudgetPos(head.Pos_Anggaran);
@@ -8759,7 +8976,7 @@
         harga: 0,
         vendor: isLM ? "PLN Corporate" : (last && !last.isListrikMember ? last.vendor : ""),
         buktiUrl: last ? last.buktiUrl : "",
-        itemNote: isLM ? "Pengecualian Listrik Member → otomatis masuk realisasi MEM" : "",
+        itemNote: "",
         cek: false,
         lockedBy: "",
         lockedAt: "",
@@ -8862,7 +9079,7 @@
         }
       } else {
         const idx = state.settlements.findIndex(s => s.id === record.id);
-        if (idx > -1) state.settlements[idx] = record; else state.settlements.unshift(record);
+        if (idx > -1) state.settlements[idx] = record; else state.settlements.push(record);
         if (isCloudLive()) {
           window.KILC_CLOUD.upsertSettlement(record).catch(() => {});
           syncBudgetUsedFromSettlements();
@@ -8870,7 +9087,7 @@
         }
         if (IS_DEMO_MODE) {
           const dIdx = DEMO_SETTLEMENTS.findIndex(s => s.id === record.id);
-          if (dIdx > -1) DEMO_SETTLEMENTS[dIdx] = record; else DEMO_SETTLEMENTS.unshift(record);
+          if (dIdx > -1) DEMO_SETTLEMENTS[dIdx] = record; else DEMO_SETTLEMENTS.push(record);
           saveDemoSettlements(DEMO_SETTLEMENTS);
         }
       }
@@ -8916,10 +9133,14 @@
       }
 
       lpjDraftRows.forEach((row, idx) => {
-        if (row.cek || row.scopeLocked) return;
+        if (row.cek || row.scopeLocked) {
+          const existingIdx = state.settlements.findIndex(s => s.id === row.id);
+          if (existingIdx > -1) state.settlements[existingIdx].sortOrder = idx;
+          return;
+        }
         const eff = getEffectiveItemPos(docPos, row.deskripsi, row.isListrikMember);
         const record = {
-          id: row.id || `LPJ-${Tahun}${String(Bulan + 1).padStart(2, "0")}-${String(Date.now() + idx).slice(-5)}-${idx}`,
+          id: row.id || `LPJ-${Tahun}${String(Bulan + 1).padStart(2, "0")}-${String(Date.now() + idx).slice(-5)}-${String(idx).padStart(3, "0")}`,
           lpjNo,
           rabNo,
           docPos,
@@ -8941,7 +9162,8 @@
           lockedAt: "",
           catatanKeuangan: row.catatanKeuangan || "",
           createdBy: row.createdBy || state.user.nik,
-          updatedAt: nowStamp
+          updatedAt: nowStamp,
+          sortOrder: idx
         };
         persistSettlementChange(record, "upsert");
       });
@@ -8984,17 +9206,20 @@
     function pullApprovedProposalsToSettlement() {
       const approved = getScopedProposalsForActivePeriod().filter(p => p.status === "Approved");
       const existingRefs = new Set((state.settlements || []).map(s => s.sourceRabId).filter(Boolean));
-      const toPull = approved.filter(p => !existingRefs.has(p.id));
+      const toPull = sortDocItemsByEntryOrder(approved.filter(p => !existingRefs.has(p.id)));
       if (!toPull.length) {
         return showToast("Tidak ada RAB Approved baru yang belum ditarik ke Penyelesaian.", "info");
       }
-      toPull.forEach((p, idx) => {
+      const perDocIdx = new Map();
+      toPull.forEach((p) => {
         const docPos = p.docPos || extractDocPosFromNo(p.rabNo) || normalizeBudgetPos(p.Pos_Anggaran);
         const rabNo = p.rabNo || formatDocNumber(p.Cabang, "RAB", p.Tahun, p.Bulan, 1, docPos);
         const lpjNo = syncLpjNoFromRabNo(rabNo);
+        const docIdx = perDocIdx.get(lpjNo) || 0;
+        perDocIdx.set(lpjNo, docIdx + 1);
         const eff = getEffectiveItemPos(docPos, p.deskripsi, p.isListrikMember);
         const record = {
-          id: `LPJ-${p.Tahun}${String(p.Bulan + 1).padStart(2, "0")}-${String(Date.now() + idx).slice(-5)}-${idx}`,
+          id: `LPJ-${p.Tahun}${String(p.Bulan + 1).padStart(2, "0")}-${String(Date.now() + docIdx).slice(-5)}-${String(docIdx).padStart(3, "0")}`,
           lpjNo,
           rabNo,
           docPos,
@@ -9016,7 +9241,8 @@
           lockedAt: "",
           catatanKeuangan: "",
           createdBy: state.user.nik,
-          updatedAt: formatNowStamp()
+          updatedAt: formatNowStamp(),
+          sortOrder: docIdx
         };
         persistSettlementChange(record, "upsert");
       });
@@ -9269,6 +9495,8 @@
       let signedAny = false;
       const branch = getDocBranchFromNo(docNo);
 
+      const userSig = getUserDigitalSignature(state.user);
+
       // Saat Kepala Cabang submit dokumen baru, otomatis isi slot pic lebih dulu bila kosong agar urutan tetap valid.
       if (eventType === "submit" && !state.docParafs[docNo].pic && slots.includes("kacab")) {
         const picEntry = {
@@ -9279,6 +9507,7 @@
           timestamp: nowStamp,
           auto: true
         };
+        if (userSig) picEntry.signature = userSig;
         state.docParafs[docNo].pic = picEntry;
         if (isCloudLive()) window.KILC_CLOUD.upsertDocParaf(docNo, docPos, branch, "pic", picEntry).catch(() => {});
         signedAny = true;
@@ -9294,6 +9523,7 @@
           timestamp: nowStamp,
           auto: true
         };
+        if (userSig) entry.signature = userSig;
         state.docParafs[docNo][roleKey] = entry;
         signedAny = true;
         if (isCloudLive()) {
@@ -9353,6 +9583,7 @@
         const nextCol = getRabSigColumns(docPos, isLpjDocNo(docNo) ? "penyelesaian" : "pengajuan").find(c => c.key === nextKey);
         return showToast(`Wajib berurutan: ${nextCol ? nextCol.title : nextKey} harus menandatangani terlebih dahulu.`, "error");
       }
+      const userSig = getUserDigitalSignature(state.user);
       const entry = {
         name: state.user.namaLengkap,
         nik: state.user.nik,
@@ -9361,6 +9592,7 @@
         timestamp: formatNowStamp(),
         auto: false
       };
+      if (userSig) entry.signature = userSig;
       state.docParafs[docNo][roleKey] = entry;
       saveDocParafs(state.docParafs);
       if (isCloudLive()) {
@@ -9710,9 +9942,12 @@
         const allowed = getParafAllowed(col.key, sigDocPos, docNo);
         const seqOk = canSignSlotSequentially(col.key, parafMap);
         const clearOk = canClearSlotSequentially(col.key, parafMap);
+        const safeEntrySig = getSafeSignatureDataUrl(entry?.signature);
         const midContent = entry
           ? `<div class="text-center">
-               <div class="inline-block px-1.5 py-0.5 border border-[#5C7063] text-[#3F5246] bg-[#EDF1EE] text-[7px] font-bold uppercase tracking-wider rounded-sm mb-0.5">${entry.auto ? "TTD OTOMATIS" : "TERPARAF"}</div>
+               ${safeEntrySig
+                 ? `<img src="${safeEntrySig}" alt="Paraf ${escHtml(entry.name)}" class="max-h-[30px] max-w-[108px] mx-auto object-contain block mb-0.5" />`
+                 : `<div class="inline-block px-1.5 py-0.5 border border-[#5C7063] text-[#3F5246] bg-[#EDF1EE] text-[7px] font-bold uppercase tracking-wider rounded-sm mb-0.5">${entry.auto ? "TTD OTOMATIS" : "TERPARAF"}</div>`}
                <div class="text-[7px] text-slate-500 tabular-nums">${escHtml(formatDateTimeDMY(entry.timestamp))}</div>
                ${allowed && clearOk ? `<button type="button" onclick="clearDocParaf('${escHtml(docNo)}', '${col.key}', '${escHtml(sigDocPos)}')" title="Batal Tanda Tangan" class="no-print mt-1 px-1.5 py-0.5 text-[7.5px] text-rose-600 hover:underline">Batal</button>` : ""}
              </div>`
@@ -10398,6 +10633,271 @@
     function openChangePassModal() { document.getElementById("changePassModal").classList.remove("hidden"); }
     function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
 
+    const PROFILE_BANK_DEFAULTS_LS_KEY = "kilc_profile_bank_defaults_v1";
+
+    function canManageProfileBankDefaults(u) {
+      return Boolean(u && u.divisi === "Cabang");
+    }
+
+    function getProfileBankStoreKey(u) {
+      if (!u) return "";
+      return String(u.uid || u.cabang || u.nik || "").trim();
+    }
+
+    function getProfileBankDefaults(u) {
+      if (!u || !canManageProfileBankDefaults(u)) {
+        return { bankName: "", bankAccount: "", bankHolder: "" };
+      }
+      const fromUser = {
+        bankName: String(u.defaultBankName || "").trim(),
+        bankAccount: String(u.defaultBankAccount || "").trim(),
+        bankHolder: String(u.defaultBankHolder || "").trim()
+      };
+      if (fromUser.bankName || fromUser.bankAccount || fromUser.bankHolder) return fromUser;
+      try {
+        const raw = localStorage.getItem(PROFILE_BANK_DEFAULTS_LS_KEY);
+        const map = raw ? JSON.parse(raw) : {};
+        const key = getProfileBankStoreKey(u);
+        const entry = (key && map[key]) || (u.cabang && map[`branch:${u.cabang}`]) || null;
+        if (entry && typeof entry === "object") {
+          return {
+            bankName: String(entry.bankName || "").trim(),
+            bankAccount: String(entry.bankAccount || "").trim(),
+            bankHolder: String(entry.bankHolder || "").trim()
+          };
+        }
+      } catch (_) {}
+      return { bankName: "", bankAccount: "", bankHolder: "" };
+    }
+
+    function saveProfileBankDefaults(u, bank) {
+      if (!u || !canManageProfileBankDefaults(u)) return;
+      const clean = {
+        bankName: String(bank?.bankName || "").trim(),
+        bankAccount: String(bank?.bankAccount || "").trim(),
+        bankHolder: String(bank?.bankHolder || "").trim()
+      };
+      try {
+        const raw = localStorage.getItem(PROFILE_BANK_DEFAULTS_LS_KEY);
+        const map = raw ? JSON.parse(raw) : {};
+        const key = getProfileBankStoreKey(u);
+        if (key) map[key] = clean;
+        if (u.cabang) map[`branch:${u.cabang}`] = clean;
+        localStorage.setItem(PROFILE_BANK_DEFAULTS_LS_KEY, JSON.stringify(map));
+      } catch (_) {}
+    }
+
+    const PROFILE_SIGNATURES_LS_KEY = "kilc_profile_signatures_v1";
+    const SIGNATURE_DATA_URL_RE = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
+    const MAX_SIGNATURE_LEN = 24000;
+    let profileSigPadReady = false;
+    let profileSigDrawing = false;
+    let profileSigDirty = false;
+    let profileSigHasInk = false;
+    let profileSigLoadedDataUrl = "";
+
+    function getSafeSignatureDataUrl(raw) {
+      const s = String(raw || "").trim();
+      if (!s || s.length > MAX_SIGNATURE_LEN) return "";
+      return SIGNATURE_DATA_URL_RE.test(s) ? s : "";
+    }
+
+    function getProfileSigStoreKey(u) {
+      if (!u) return "";
+      return String(u.uid || u.nik || "").trim();
+    }
+
+    function getUserDigitalSignature(u) {
+      if (!u) return "";
+      const direct = getSafeSignatureDataUrl(u.digitalSignature);
+      if (direct) return direct;
+      try {
+        const raw = localStorage.getItem(PROFILE_SIGNATURES_LS_KEY);
+        const map = raw ? JSON.parse(raw) : {};
+        const byUid = u.uid ? getSafeSignatureDataUrl(map[u.uid]) : "";
+        if (byUid) return byUid;
+        const byNik = u.nik ? getSafeSignatureDataUrl(map[u.nik]) : "";
+        if (byNik) return byNik;
+      } catch (_) {}
+      return "";
+    }
+
+    function saveUserDigitalSignatureLocal(u, sigDataUrl) {
+      if (!u) return;
+      const clean = getSafeSignatureDataUrl(sigDataUrl);
+      try {
+        const raw = localStorage.getItem(PROFILE_SIGNATURES_LS_KEY);
+        const map = raw ? JSON.parse(raw) : {};
+        const keys = [u.uid, u.nik].filter(Boolean);
+        keys.forEach(k => {
+          if (clean) map[k] = clean;
+          else delete map[k];
+        });
+        localStorage.setItem(PROFILE_SIGNATURES_LS_KEY, JSON.stringify(map));
+      } catch (_) {}
+    }
+
+    function updateProfileSigBadge() {
+      const badge = document.getElementById("profileSigStatusBadge");
+      const placeholder = document.getElementById("profileSigPlaceholder");
+      if (placeholder) placeholder.classList.toggle("hidden", profileSigHasInk);
+      if (!badge) return;
+      if (profileSigHasInk) {
+        badge.textContent = profileSigDirty ? "Belum disimpan" : "Tersimpan";
+        badge.className = profileSigDirty
+          ? "px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-amber-50 text-amber-700 border border-amber-200"
+          : "px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200";
+      } else {
+        badge.textContent = "Belum diatur";
+        badge.className = "px-2 py-0.5 rounded-full text-[9.5px] font-bold bg-slate-100 text-slate-500 border border-slate-200";
+      }
+    }
+
+    function initProfileSigPad() {
+      const canvas = document.getElementById("profileSigCanvas");
+      if (!canvas || profileSigPadReady) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      profileSigPadReady = true;
+
+      const getPos = (ev) => {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / Math.max(1, rect.width);
+        const scaleY = canvas.height / Math.max(1, rect.height);
+        return {
+          x: (ev.clientX - rect.left) * scaleX,
+          y: (ev.clientY - rect.top) * scaleY
+        };
+      };
+
+      canvas.addEventListener("pointerdown", (ev) => {
+        if (ev.button !== 0 && ev.pointerType === "mouse") return;
+        ev.preventDefault();
+        canvas.setPointerCapture?.(ev.pointerId);
+        const p = getPos(ev);
+        profileSigDrawing = true;
+        ctx.strokeStyle = "#1E293B";
+        ctx.lineWidth = 2.1;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(p.x + 0.1, p.y + 0.1);
+        ctx.stroke();
+        profileSigHasInk = true;
+        profileSigDirty = true;
+        updateProfileSigBadge();
+      });
+
+      canvas.addEventListener("pointermove", (ev) => {
+        if (!profileSigDrawing) return;
+        ev.preventDefault();
+        const p = getPos(ev);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      });
+
+      const endDraw = () => { profileSigDrawing = false; };
+      canvas.addEventListener("pointerup", endDraw);
+      canvas.addEventListener("pointercancel", endDraw);
+      canvas.addEventListener("pointerleave", endDraw);
+    }
+
+    function loadProfileSigCanvas(dataUrl) {
+      const canvas = document.getElementById("profileSigCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const safe = getSafeSignatureDataUrl(dataUrl);
+      profileSigLoadedDataUrl = safe;
+      profileSigDirty = false;
+      profileSigHasInk = Boolean(safe);
+      if (safe) {
+        const img = new Image();
+        img.onload = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          const scale = Math.min((canvas.width - 12) / img.width, (canvas.height - 10) / img.height, 1);
+          const w = img.width * scale;
+          const h = img.height * scale;
+          ctx.drawImage(img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+        };
+        img.src = safe;
+      }
+      updateProfileSigBadge();
+    }
+
+    function clearProfileSigCanvas() {
+      const canvas = document.getElementById("profileSigCanvas");
+      if (canvas) {
+        const ctx = canvas.getContext("2d");
+        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      const fi = document.getElementById("profileSigFileInput");
+      if (fi) fi.value = "";
+      profileSigHasInk = false;
+      profileSigLoadedDataUrl = "";
+      profileSigDirty = true;
+      updateProfileSigBadge();
+    }
+
+    function exportProfileSigDataUrl() {
+      if (!profileSigDirty) return profileSigLoadedDataUrl;
+      if (!profileSigHasInk) return "";
+      const canvas = document.getElementById("profileSigCanvas");
+      if (!canvas) return "";
+      const out = document.createElement("canvas");
+      out.width = 240;
+      out.height = 72;
+      const octx = out.getContext("2d");
+      if (!octx) return "";
+      octx.drawImage(canvas, 0, 0, out.width, out.height);
+      let url = out.toDataURL("image/png");
+      if (url.length <= MAX_SIGNATURE_LEN) return url;
+      const jCanvas = document.createElement("canvas");
+      jCanvas.width = 220;
+      jCanvas.height = 66;
+      const jctx = jCanvas.getContext("2d");
+      if (jctx) {
+        jctx.fillStyle = "#FFFFFF";
+        jctx.fillRect(0, 0, jCanvas.width, jCanvas.height);
+        jctx.drawImage(canvas, 0, 0, jCanvas.width, jCanvas.height);
+        url = jCanvas.toDataURL("image/webp", 0.72);
+        if (url.length <= MAX_SIGNATURE_LEN) return url;
+        url = jCanvas.toDataURL("image/jpeg", 0.68);
+        if (url.length <= MAX_SIGNATURE_LEN) return url;
+      }
+      return "";
+    }
+
+    function handleProfileSigUpload(e) {
+      const file = e.target?.files?.[0];
+      if (!file) return;
+      if (!/^image\/(png|jpeg|webp)$/i.test(file.type)) {
+        return showToast("Gunakan file gambar PNG, JPG, atau WEBP.", "error");
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.getElementById("profileSigCanvas");
+          if (!canvas) return;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          const scale = Math.min((canvas.width - 12) / img.width, (canvas.height - 10) / img.height);
+          const w = img.width * scale;
+          const h = img.height * scale;
+          ctx.drawImage(img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+          profileSigHasInk = true;
+          profileSigDirty = true;
+          updateProfileSigBadge();
+        };
+        img.src = String(reader.result || "");
+      };
+      reader.readAsDataURL(file);
+    }
+
     function openProfileModal() {
       if (!state.user) return;
       const u = state.user;
@@ -10406,11 +10906,25 @@
       const emailEl = document.getElementById("profileMetaEmail");
       const nameEl = document.getElementById("profileNameInput");
       const nikEl = document.getElementById("profileNikInput");
+      const bankWrap = document.getElementById("profileBankDefaultsWrap");
+      const showBank = canManageProfileBankDefaults(u);
       if (roleEl) roleEl.textContent = `${u.divisi || "-"}${u.role ? " • " + u.role : ""}`;
       if (branchEl) branchEl.textContent = u.cabang || "-";
       if (emailEl) emailEl.textContent = u.email || u.googleEmail || (IS_DEMO_MODE ? "Mode Lokal / Demo" : "-");
       if (nameEl) nameEl.value = u.namaLengkap || u.name || "";
       if (nikEl) nikEl.value = u.nik || "";
+      if (bankWrap) bankWrap.classList.toggle("hidden", !showBank);
+      if (showBank) {
+        const bankDef = getProfileBankDefaults(u);
+        const bNameEl = document.getElementById("profileBankNameInput");
+        const bAccEl = document.getElementById("profileBankAccountInput");
+        const bHoldEl = document.getElementById("profileBankHolderInput");
+        if (bNameEl) bNameEl.value = bankDef.bankName;
+        if (bAccEl) bAccEl.value = bankDef.bankAccount;
+        if (bHoldEl) bHoldEl.value = bankDef.bankHolder;
+      }
+      initProfileSigPad();
+      loadProfileSigCanvas(getUserDigitalSignature(u));
       document.getElementById("profileModal")?.classList.remove("hidden");
     }
 
@@ -10422,29 +10936,55 @@
       if (!namaLengkap) return showToast("Nama lengkap wajib diisi.", "error");
       if (!nik) return showToast("User Code wajib diisi.", "error");
 
+      const showBank = canManageProfileBankDefaults(state.user);
+      const bankName = showBank ? String(document.getElementById("profileBankNameInput")?.value || "").trim() : undefined;
+      const bankAccount = showBank ? String(document.getElementById("profileBankAccountInput")?.value || "").trim() : undefined;
+      const bankHolder = showBank ? String(document.getElementById("profileBankHolderInput")?.value || "").trim() : undefined;
+      const digitalSignature = exportProfileSigDataUrl();
+
       const oldNik = state.user.nik;
       const btn = document.getElementById("profileSaveBtn");
       if (btn) { btn.disabled = true; btn.textContent = "Menyimpan..."; }
       try {
+        const patch = showBank
+          ? { namaLengkap, nik, defaultBankName: bankName, defaultBankAccount: bankAccount, defaultBankHolder: bankHolder, digitalSignature }
+          : { namaLengkap, nik, digitalSignature };
         if (isCloudLive() && window.KILC_CLOUD?.updateMyProfile) {
-          await window.KILC_CLOUD.updateMyProfile({ namaLengkap, nik });
+          await window.KILC_CLOUD.updateMyProfile(patch);
         } else if (IS_DEMO_MODE && Array.isArray(demoAccounts)) {
           const acc = demoAccounts.find(a => a.nik === oldNik);
           if (acc) {
             acc.namaLengkap = namaLengkap;
             acc.nik = nik;
+            acc.digitalSignature = digitalSignature;
+            if (showBank) {
+              acc.defaultBankName = bankName;
+              acc.defaultBankAccount = bankAccount;
+              acc.defaultBankHolder = bankHolder;
+            }
           }
         }
         state.user.namaLengkap = namaLengkap;
         state.user.name = namaLengkap;
         state.user.nik = nik;
+        state.user.digitalSignature = digitalSignature;
+        saveUserDigitalSignatureLocal(state.user, digitalSignature);
+        if (showBank) {
+          state.user.defaultBankName = bankName;
+          state.user.defaultBankAccount = bankAccount;
+          state.user.defaultBankHolder = bankHolder;
+          saveProfileBankDefaults(state.user, { bankName, bankAccount, bankHolder });
+        }
+        profileSigLoadedDataUrl = digitalSignature;
+        profileSigDirty = false;
+        updateProfileSigBadge();
         const navNameEl = document.getElementById("navUserName");
         if (navNameEl) navNameEl.textContent = namaLengkap;
         try {
           if (typeof updateAuthUI === "function") updateAuthUI();
         } catch (_) {}
         closeModal("profileModal");
-        showToast("Profil berhasil diperbarui.", "success");
+        showToast("Profil & paraf digital berhasil diperbarui.", "success");
       } catch (err) {
         showToast(err?.message || "Gagal memperbarui profil.", "error");
       } finally {
@@ -12032,9 +12572,10 @@
         const autoPelEl = document.getElementById("roAutoPelunasan");
         if (autoPelEl) autoPelEl.checked = true;
         document.getElementById("roRabRekBayar").value = "BRI - Language Center - 0555-0100-2014-307";
-        document.getElementById("roRabBankName").value = "";
-        document.getElementById("roRabBankAcc").value = "";
-        document.getElementById("roRabBankHolder").value = "";
+        const roBankDef = getProfileBankDefaults(state.user);
+        document.getElementById("roRabBankName").value = roBankDef.bankName || "";
+        document.getElementById("roRabBankAcc").value = roBankDef.bankAccount || "";
+        document.getElementById("roRabBankHolder").value = roBankDef.bankHolder || "";
         document.getElementById("roRabNotes").value = "";
         const kpEl = document.getElementById("roRabKenaPajak");
         const npwpEl = document.getElementById("roRabNpwp");
@@ -13508,9 +14049,12 @@
         const allowed = getParafAllowed(col.key, "ALL", docNo);
         const seqOk = canSignSlotSequentially(col.key, parafMap);
         const clearOk = canClearSlotSequentially(col.key, parafMap);
+        const safeEntrySig = getSafeSignatureDataUrl(entry?.signature);
         const midHtml = entry
           ? `<div class="text-center">
-               <div class="inline-block px-1.5 py-0.5 border border-[#5C7063] text-[#3F5246] bg-[#EDF1EE] text-[6.5px] font-bold uppercase tracking-wider rounded-sm mb-0.5">${entry.auto ? "TTD OTOMATIS" : "TERPARAF"}</div>
+               ${safeEntrySig
+                 ? `<img src="${safeEntrySig}" alt="Paraf ${escHtml(entry.name)}" class="max-h-[28px] max-w-[100px] mx-auto object-contain block mb-0.5" />`
+                 : `<div class="inline-block px-1.5 py-0.5 border border-[#5C7063] text-[#3F5246] bg-[#EDF1EE] text-[6.5px] font-bold uppercase tracking-wider rounded-sm mb-0.5">${entry.auto ? "TTD OTOMATIS" : "TERPARAF"}</div>`}
                <div class="text-[6.5px] text-slate-500 tabular-nums">${escHtml(formatDateTimeDMY(entry.timestamp))}</div>
                ${allowed && clearOk ? `<button type="button" onclick="clearDocParaf('${escHtml(docNo)}', '${col.key}', 'ALL')" title="Batal Tanda Tangan" class="no-print mt-0.5 px-1 py-0.5 text-[7px] text-rose-600 hover:underline">Batal</button>` : ""}
              </div>`
