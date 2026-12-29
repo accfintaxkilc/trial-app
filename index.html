@@ -1465,6 +1465,7 @@
                 <tr class="bg-[#F2EAE4] border-b border-slate-200 text-[10px] font-bold uppercase text-slate-700">
                   <th class="py-2.5 px-3 whitespace-nowrap">Cabang</th>
                   <th class="py-2.5 px-3 text-center whitespace-nowrap">Jml RAB</th>
+                  <th class="py-2.5 px-3 text-center whitespace-nowrap" title="Jumlah siswa tanpa pendamping">Jml Siswa</th>
                   <th class="py-2.5 px-3 text-right whitespace-nowrap">Pendapatan RAB</th>
                   <th class="py-2.5 px-3 text-right whitespace-nowrap">Anggaran RAB</th>
                   <th class="py-2.5 px-3 text-right whitespace-nowrap">Est. Laba RAB</th>
@@ -1581,6 +1582,161 @@
             </div>
 
             <div id="taxExplainBox" class="p-3 rounded-xl bg-brand-50/60 border border-brand-200/70 text-[11px] text-slate-600 leading-relaxed"></div>
+          </div>
+
+          <!-- KALKULASI MINIMAL MEMBER (TARGET LABA 50% DARI ESTIMASI OMZET) -->
+          <div id="minMemCalcCard" class="lg:col-span-2 spotlight-card bg-surface-card border border-brand-200/70 rounded-2xl p-5 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-brand-100">
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800">Kalkulasi Minimal Member</h3>
+                <p class="text-[11px] text-slate-500 mt-0.5">Hitung jumlah minimal member agar estimasi laba mencapai target 50% dari estimasi omzet.</p>
+              </div>
+              <button type="button" onclick="resetMinMemberCalc()" class="px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200 text-[10.5px] font-semibold transition">Reset</button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+              <!-- INPUT PANEL -->
+              <div class="lg:col-span-7 space-y-3 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                  <div class="sm:col-span-5">
+                    <label class="block text-[10px] font-semibold text-slate-600 mb-1">Program</label>
+                    <input type="text" id="minMemProgram" value="Program Reguler / Rombongan" oninput="calculateMinMemberSim()" placeholder="Nama program..." class="w-full px-2.5 py-1.5 bg-white border border-brand-200 rounded-xl focus:border-brand-500 outline-none" />
+                  </div>
+                  <div class="sm:col-span-3">
+                    <label class="block text-[10px] font-semibold text-slate-600 mb-1">Harga Program (Rp)</label>
+                    <input type="text" inputmode="numeric" id="minMemHarga" value="1.500.000" oninput="handleRupiahInput(this, calculateMinMemberSim)" class="rupiah-input w-full px-2.5 py-1.5 bg-white border border-brand-200 rounded-xl focus:border-brand-500 outline-none tabular-nums text-right font-semibold" />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="block text-[10px] font-semibold text-slate-600 mb-1">Simulasi Member</label>
+                    <input type="number" id="minMemQty" min="0" step="1" value="20" oninput="calculateMinMemberSim()" class="w-full px-2.5 py-1.5 bg-white border border-brand-200 rounded-xl focus:border-brand-500 outline-none tabular-nums text-center font-semibold" />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="block text-[10px] font-semibold text-slate-600 mb-1">Target Laba (%)</label>
+                    <input type="number" id="minMemTargetPct" min="1" max="95" step="1" value="50" oninput="calculateMinMemberSim()" class="w-full px-2.5 py-1.5 bg-white border border-brand-200 rounded-xl focus:border-brand-500 outline-none tabular-nums text-center font-semibold" />
+                  </div>
+                </div>
+
+                <div class="rounded-xl border border-slate-200 bg-white overflow-hidden">
+                  <div class="px-3 py-1.5 bg-[#FAF8F6] border-b border-slate-200 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                    <span>Komponen Biaya &amp; Diskon</span>
+                    <span>Nominal &amp; Satuan Hitung</span>
+                  </div>
+                  <div class="divide-y divide-slate-100 p-2.5 space-y-2">
+                    <div class="grid grid-cols-12 gap-2 items-center pt-0.5">
+                      <label class="col-span-4 text-[11px] font-semibold text-slate-700">Teacher</label>
+                      <div class="col-span-5">
+                        <input type="text" inputmode="numeric" id="minMemTeacher" value="2.000.000" oninput="handleRupiahInput(this, calculateMinMemberSim)" class="rupiah-input w-full px-2.5 py-1 bg-white border border-slate-200 rounded-lg focus:border-brand-500 outline-none tabular-nums text-right text-[11px]" />
+                      </div>
+                      <div class="col-span-3">
+                        <select id="minMemTeacherMode" onchange="calculateMinMemberSim()" class="w-full px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-[10.5px] font-semibold outline-none focus:border-brand-500">
+                          <option value="fixed" selected>Total / Tetap</option>
+                          <option value="per">Per Member</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-12 gap-2 items-center pt-2">
+                      <label class="col-span-4 text-[11px] font-semibold text-slate-700">Sewa Gedung</label>
+                      <div class="col-span-5">
+                        <input type="text" inputmode="numeric" id="minMemSewa" value="3.000.000" oninput="handleRupiahInput(this, calculateMinMemberSim)" class="rupiah-input w-full px-2.5 py-1 bg-white border border-slate-200 rounded-lg focus:border-brand-500 outline-none tabular-nums text-right text-[11px]" />
+                      </div>
+                      <div class="col-span-3">
+                        <select id="minMemSewaMode" onchange="calculateMinMemberSim()" class="w-full px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-[10.5px] font-semibold outline-none focus:border-brand-500">
+                          <option value="fixed" selected>Total / Tetap</option>
+                          <option value="per">Per Member</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-12 gap-2 items-center pt-2">
+                      <label class="col-span-4 text-[11px] font-semibold text-slate-700">Toolkit</label>
+                      <div class="col-span-5">
+                        <input type="text" inputmode="numeric" id="minMemToolkit" value="150.000" oninput="handleRupiahInput(this, calculateMinMemberSim)" class="rupiah-input w-full px-2.5 py-1 bg-white border border-slate-200 rounded-lg focus:border-brand-500 outline-none tabular-nums text-right text-[11px]" />
+                      </div>
+                      <div class="col-span-3">
+                        <select id="minMemToolkitMode" onchange="calculateMinMemberSim()" class="w-full px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-[10.5px] font-semibold outline-none focus:border-brand-500">
+                          <option value="per" selected>Per Member</option>
+                          <option value="fixed">Total / Tetap</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-12 gap-2 items-center pt-2">
+                      <label class="col-span-4 text-[11px] font-semibold text-slate-700">Biaya Kegiatan</label>
+                      <div class="col-span-5">
+                        <input type="text" inputmode="numeric" id="minMemKegiatan" value="200.000" oninput="handleRupiahInput(this, calculateMinMemberSim)" class="rupiah-input w-full px-2.5 py-1 bg-white border border-slate-200 rounded-lg focus:border-brand-500 outline-none tabular-nums text-right text-[11px]" />
+                      </div>
+                      <div class="col-span-3">
+                        <select id="minMemKegiatanMode" onchange="calculateMinMemberSim()" class="w-full px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-[10.5px] font-semibold outline-none focus:border-brand-500">
+                          <option value="per" selected>Per Member</option>
+                          <option value="fixed">Total / Tetap</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-12 gap-2 items-center pt-2">
+                      <label class="col-span-4 text-[11px] font-semibold text-slate-700">Diskon</label>
+                      <div class="col-span-5">
+                        <input type="text" inputmode="numeric" id="minMemDiskon" value="0" oninput="handleMinMemDiskonInput(this)" class="w-full px-2.5 py-1 bg-white border border-slate-200 rounded-lg focus:border-brand-500 outline-none tabular-nums text-right text-[11px]" />
+                      </div>
+                      <div class="col-span-3">
+                        <select id="minMemDiskonMode" onchange="calculateMinMemberSim()" class="w-full px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-[10.5px] font-semibold outline-none focus:border-brand-500">
+                          <option value="pct" selected>% Omzet</option>
+                          <option value="per">Rp / Member</option>
+                          <option value="fixed">Rp / Total</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- RESULT & BREAKDOWN PANEL -->
+              <div class="lg:col-span-5 space-y-3 text-xs">
+                <div id="minMemHeroBox" class="p-4 rounded-xl bg-brand-50/75 border border-brand-200 flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <p id="minMemHeroLabel" class="text-[10px] font-bold uppercase tracking-wider text-brand-700">Minimal Member (Target Laba 50%)</p>
+                    <p id="minMemHeroValue" class="text-2xl font-extrabold text-brand-700 tabular-nums mt-0.5 leading-tight">-</p>
+                    <p id="minMemHeroSub" class="text-[10.5px] text-slate-600 mt-1 leading-snug">-</p>
+                  </div>
+                  <button type="button" id="btnApplyMinMem" onclick="applyMinMemberToSim()" class="hidden px-2.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-[10.5px] font-bold transition shrink-0">Terapkan</button>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-surface-muted/60 border border-brand-100 space-y-1.5">
+                  <div class="flex items-center justify-between gap-2 text-slate-600 pb-1.5 border-b border-brand-100/80">
+                    <span id="minMemBreakTitle" class="font-bold text-slate-800 truncate min-w-0">Rincian Simulasi</span>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <span id="minMemBreakQtyBadge" class="px-2 py-0.5 rounded-full bg-white border border-slate-200 text-[10px] font-bold text-slate-600 tabular-nums shrink-0">20 Member</span>
+                      <button type="button" id="btnCopyMinMem" onclick="copyMinMemberBreakdown()" title="Salin rincian perhitungan" class="px-2 py-0.5 rounded-lg bg-white hover:bg-brand-50 text-slate-600 hover:text-brand-700 border border-slate-200 hover:border-brand-200 text-[10px] font-semibold transition inline-flex items-center gap-1 shrink-0 active:scale-95">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                        <span id="btnCopyMinMemLabel">Salin</span>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 text-slate-700 font-semibold">
+                    <span>Estimasi Omzet</span>
+                    <strong id="minMemOutOmzet" class="text-slate-900 text-xs shrink-0"></strong>
+                  </div>
+                  <div class="pl-2.5 space-y-1 text-[11px] text-slate-600 border-l-2 border-slate-200">
+                    <div class="flex items-center justify-between gap-2"><span>Teacher</span><span id="minMemOutTeacher" class="shrink-0"></span></div>
+                    <div class="flex items-center justify-between gap-2"><span>Sewa Gedung</span><span id="minMemOutSewa" class="shrink-0"></span></div>
+                    <div class="flex items-center justify-between gap-2"><span>Toolkit</span><span id="minMemOutToolkit" class="shrink-0"></span></div>
+                    <div class="flex items-center justify-between gap-2"><span>Biaya Kegiatan</span><span id="minMemOutKegiatan" class="shrink-0"></span></div>
+                    <div class="flex items-center justify-between gap-2"><span>Diskon</span><span id="minMemOutDiskon" class="shrink-0"></span></div>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 text-slate-700 font-semibold pt-1 border-t border-brand-100/80">
+                    <span>Estimasi Biaya</span>
+                    <strong id="minMemOutBiaya" class="text-slate-900 text-xs shrink-0"></strong>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 font-bold pt-1 border-t border-brand-200/80">
+                    <span>Estimasi Laba</span>
+                    <span id="minMemOutLaba" class="text-brand-700 text-xs shrink-0"></span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 text-[10.5px] text-slate-500">
+                    <span>Rasio Laba terhadap Omzet</span>
+                    <strong id="minMemOutMargin" class="tabular-nums text-slate-700">0%</strong>
+                  </div>
+                </div>
+
+                <div id="minMemExplainBox" class="p-3 rounded-xl bg-white border border-slate-200 text-[11px] text-slate-600 leading-relaxed"></div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -2435,11 +2591,23 @@
                 </div>
                 <div>
                   <label class="block text-[10px] font-bold text-slate-600 mb-1">Periode Mulai</label>
-                  <input id="roRabMulai" type="text" inputmode="numeric" maxlength="10" placeholder="DD-MM-YYYY" oninput="formatRoDateInput(this); refreshRombonganRabDocNo();" class="w-full h-[34px] px-2.5 bg-white border border-slate-200 rounded-lg tabular-nums outline-none focus:border-brand-500" />
+                  <div class="relative flex items-center">
+                    <input id="roRabMulai" type="text" inputmode="numeric" maxlength="10" placeholder="DD-MM-YYYY" oninput="formatRoDateInput(this); refreshRombonganRabDocNo();" class="w-full h-[34px] pl-2.5 pr-8 bg-white border border-slate-200 rounded-lg tabular-nums outline-none focus:border-brand-500" />
+                    <input type="date" id="roRabMulaiPicker" tabindex="-1" aria-hidden="true" onchange="applyRoDatePicker('roRabMulai', this.value)" class="sr-only" />
+                    <button type="button" onclick="openRoDatePicker('roRabMulai')" title="Pilih tanggal dari kalender" aria-label="Pilih tanggal mulai" class="absolute right-1.5 w-6 h-6 rounded-md text-slate-400 hover:text-brand-700 hover:bg-brand-50 inline-flex items-center justify-center transition">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    </button>
+                  </div>
                 </div>
                 <div>
                   <label class="block text-[10px] font-bold text-slate-600 mb-1">Periode Akhir</label>
-                  <input id="roRabAkhir" type="text" inputmode="numeric" maxlength="10" placeholder="DD-MM-YYYY" oninput="formatRoDateInput(this)" class="w-full h-[34px] px-2.5 bg-white border border-slate-200 rounded-lg tabular-nums outline-none focus:border-brand-500" />
+                  <div class="relative flex items-center">
+                    <input id="roRabAkhir" type="text" inputmode="numeric" maxlength="10" placeholder="DD-MM-YYYY" oninput="formatRoDateInput(this)" class="w-full h-[34px] pl-2.5 pr-8 bg-white border border-slate-200 rounded-lg tabular-nums outline-none focus:border-brand-500" />
+                    <input type="date" id="roRabAkhirPicker" tabindex="-1" aria-hidden="true" onchange="applyRoDatePicker('roRabAkhir', this.value)" class="sr-only" />
+                    <button type="button" onclick="openRoDatePicker('roRabAkhir')" title="Pilih tanggal dari kalender" aria-label="Pilih tanggal akhir" class="absolute right-1.5 w-6 h-6 rounded-md text-slate-400 hover:text-brand-700 hover:bg-brand-50 inline-flex items-center justify-center transition">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    </button>
+                  </div>
                 </div>
                 <div class="col-span-2">
                   <label class="block text-[10px] font-bold text-slate-600 mb-1">PIC Rombongan</label>
@@ -2472,7 +2640,13 @@
               <div class="grid grid-cols-2 gap-2.5 items-end">
                 <div>
                   <label class="block text-[10px] font-bold text-slate-600 mb-1">Tanggal DP</label>
-                  <input id="roRabDpDate" type="text" inputmode="numeric" maxlength="10" placeholder="DD-MM-YYYY" oninput="formatRoDateInput(this)" class="w-full h-[34px] px-2.5 bg-white border border-slate-200 rounded-lg tabular-nums outline-none focus:border-brand-500" />
+                  <div class="relative flex items-center">
+                    <input id="roRabDpDate" type="text" inputmode="numeric" maxlength="10" placeholder="DD-MM-YYYY" oninput="formatRoDateInput(this)" class="w-full h-[34px] pl-2.5 pr-8 bg-white border border-slate-200 rounded-lg tabular-nums outline-none focus:border-brand-500" />
+                    <input type="date" id="roRabDpDatePicker" tabindex="-1" aria-hidden="true" onchange="applyRoDatePicker('roRabDpDate', this.value)" class="sr-only" />
+                    <button type="button" onclick="openRoDatePicker('roRabDpDate')" title="Pilih tanggal dari kalender" aria-label="Pilih tanggal DP" class="absolute right-1.5 w-6 h-6 rounded-md text-slate-400 hover:text-brand-700 hover:bg-brand-50 inline-flex items-center justify-center transition">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    </button>
+                  </div>
                 </div>
                 <div>
                   <label class="block text-[10px] font-bold text-slate-600 mb-1">Nominal DP</label>
@@ -2483,7 +2657,13 @@
                 </div>
                 <div>
                   <label class="block text-[10px] font-bold text-slate-600 mb-1">Tanggal Pelunasan</label>
-                  <input id="roRabPelDate" type="text" inputmode="numeric" maxlength="10" placeholder="DD-MM-YYYY" oninput="formatRoDateInput(this)" class="w-full h-[34px] px-2.5 bg-white border border-slate-200 rounded-lg tabular-nums outline-none focus:border-brand-500" />
+                  <div class="relative flex items-center">
+                    <input id="roRabPelDate" type="text" inputmode="numeric" maxlength="10" placeholder="DD-MM-YYYY" oninput="formatRoDateInput(this)" class="w-full h-[34px] pl-2.5 pr-8 bg-white border border-slate-200 rounded-lg tabular-nums outline-none focus:border-brand-500" />
+                    <input type="date" id="roRabPelDatePicker" tabindex="-1" aria-hidden="true" onchange="applyRoDatePicker('roRabPelDate', this.value)" class="sr-only" />
+                    <button type="button" onclick="openRoDatePicker('roRabPelDate')" title="Pilih tanggal dari kalender" aria-label="Pilih tanggal pelunasan" class="absolute right-1.5 w-6 h-6 rounded-md text-slate-400 hover:text-brand-700 hover:bg-brand-50 inline-flex items-center justify-center transition">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    </button>
+                  </div>
                 </div>
                 <div>
                   <div class="flex items-center justify-between gap-1 mb-1">
@@ -2733,7 +2913,13 @@
                 <div class="md:col-span-2 font-bold text-slate-700 h-[34px] flex items-center">Pembayaran DP</div>
                 <div class="md:col-span-3">
                   <label class="block text-[10px] font-bold text-slate-600 mb-1">Tanggal Bayar DP</label>
-                  <input id="roLpjDpDate" type="text" inputmode="numeric" maxlength="10" placeholder="DD-MM-YYYY" oninput="formatRoDateInput(this)" class="w-full h-[34px] px-2.5 bg-white border border-slate-200 rounded-lg tabular-nums outline-none focus:border-brand-500" />
+                  <div class="relative flex items-center">
+                    <input id="roLpjDpDate" type="text" inputmode="numeric" maxlength="10" placeholder="DD-MM-YYYY" oninput="formatRoDateInput(this)" class="w-full h-[34px] pl-2.5 pr-8 bg-white border border-slate-200 rounded-lg tabular-nums outline-none focus:border-brand-500" />
+                    <input type="date" id="roLpjDpDatePicker" tabindex="-1" aria-hidden="true" onchange="applyRoDatePicker('roLpjDpDate', this.value)" class="sr-only" />
+                    <button type="button" onclick="openRoDatePicker('roLpjDpDate')" title="Pilih tanggal dari kalender" aria-label="Pilih tanggal bayar DP" class="absolute right-1.5 w-6 h-6 rounded-md text-slate-400 hover:text-brand-700 hover:bg-brand-50 inline-flex items-center justify-center transition">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    </button>
+                  </div>
                 </div>
                 <div class="md:col-span-4">
                   <label class="block text-[10px] font-bold text-slate-600 mb-1">Rekening Tujuan DP</label>
@@ -2751,7 +2937,13 @@
                 <div class="md:col-span-2 font-bold text-slate-700 h-[34px] flex items-center">Pelunasan</div>
                 <div class="md:col-span-3">
                   <label class="block text-[10px] font-bold text-slate-600 mb-1">Tanggal Bayar Pelunasan</label>
-                  <input id="roLpjPelDate" type="text" inputmode="numeric" maxlength="10" placeholder="DD-MM-YYYY" oninput="formatRoDateInput(this)" class="w-full h-[34px] px-2.5 bg-white border border-slate-200 rounded-lg tabular-nums outline-none focus:border-brand-500" />
+                  <div class="relative flex items-center">
+                    <input id="roLpjPelDate" type="text" inputmode="numeric" maxlength="10" placeholder="DD-MM-YYYY" oninput="formatRoDateInput(this)" class="w-full h-[34px] pl-2.5 pr-8 bg-white border border-slate-200 rounded-lg tabular-nums outline-none focus:border-brand-500" />
+                    <input type="date" id="roLpjPelDatePicker" tabindex="-1" aria-hidden="true" onchange="applyRoDatePicker('roLpjPelDate', this.value)" class="sr-only" />
+                    <button type="button" onclick="openRoDatePicker('roLpjPelDate')" title="Pilih tanggal dari kalender" aria-label="Pilih tanggal bayar pelunasan" class="absolute right-1.5 w-6 h-6 rounded-md text-slate-400 hover:text-brand-700 hover:bg-brand-50 inline-flex items-center justify-center transition">
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path stroke-linecap="round" d="M16 2v4M8 2v4M3 10h18"/></svg>
+                    </button>
+                  </div>
                 </div>
                 <div class="md:col-span-4">
                   <label class="block text-[10px] font-bold text-slate-600 mb-1">Rekening Tujuan Pelunasan</label>
@@ -4377,6 +4569,7 @@
         renderHomeResume();
         renderFinanceView();
         if (typeof calculateBepSim === "function") calculateBepSim();
+        if (typeof calculateMinMemberSim === "function") calculateMinMemberSim();
         closeModal("branchBepModal");
         showToast("Target BEP masing-masing cabang berhasil disimpan.", "success");
       } catch (err) {
@@ -7662,6 +7855,27 @@
       el.value = out;
     }
 
+    function openRoDatePicker(inputId) {
+      const txtEl = document.getElementById(inputId);
+      const picker = document.getElementById(`${inputId}Picker`);
+      if (!txtEl || !picker) return;
+      const m = String(txtEl.value || "").trim().match(/^(\d{2})-(\d{2})-(\d{4})$/);
+      picker.value = m ? `${m[3]}-${m[2]}-${m[1]}` : "";
+      if (typeof picker.showPicker === "function") {
+        try { picker.showPicker(); return; } catch (_) {}
+      }
+      picker.click();
+    }
+
+    function applyRoDatePicker(inputId, isoVal) {
+      const txtEl = document.getElementById(inputId);
+      if (!txtEl || !isoVal) return;
+      const m = String(isoVal).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return;
+      txtEl.value = `${m[3]}-${m[2]}-${m[1]}`;
+      txtEl.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+
     function getTodayDMY() {
       const d = new Date();
       return `${String(d.getDate()).padStart(2, "0")}-${String(d.getMonth() + 1).padStart(2, "0")}-${d.getFullYear()}`;
@@ -9369,6 +9583,18 @@
       return /\/LPJ-/i.test(String(docNo || ""));
     }
 
+    function isRoRabDocNo(docNo) {
+      return /\/RAB-(RO|GOES|GOTO|ODV|Goes to)\//i.test(String(docNo || ""));
+    }
+
+    function isStafKeuanganCabangUser(user) {
+      if (!user) return false;
+      const role = user.role || user.roleFinal || "";
+      const div = user.divisi || "";
+      const sub = user.subDivisi || "";
+      return div === "Keuangan" && role !== "Manajemen" && sub !== "Manajer Keuangan";
+    }
+
     function isLpjDocType(docType, docNo) {
       const t = String(docType || "").toLowerCase();
       if (t === "penyelesaian" || t === "ro_lpj" || t === "lpj") return true;
@@ -9376,8 +9602,8 @@
       return isLpjDocNo(docNo);
     }
 
-    function getRabStaffTitleForPos(docPos, isLpj) {
-      if (isLpj) return "Staf Keuangan Cabang";
+    function getRabStaffTitleForPos(docPos, isLpj, docNo = "") {
+      if (isLpj || isRoRabDocNo(docNo)) return "Staf Keuangan Cabang";
       const norm = docPos && docPos !== "ALL" ? normalizeBudgetPos(docPos) : "ALL";
       if (norm === "Operasional" || norm === "Inventaris") return "GA-BOT";
       if (norm === "Member") return "Edukasi-BOT";
@@ -9385,10 +9611,10 @@
       return "GA-BOT / Komersial";
     }
 
-    function getRabSigColumns(docPos, docType = "pengajuan") {
-      const isLpj = isLpjDocType(docType);
+    function getRabSigColumns(docPos, docType = "pengajuan", docNo = "") {
+      const isLpj = isLpjDocType(docType, docNo);
       const norm = docPos && docPos !== "ALL" ? normalizeBudgetPos(docPos) : "ALL";
-      const staffTitle = getRabStaffTitleForPos(norm, isLpj);
+      const staffTitle = getRabStaffTitleForPos(norm, isLpj, docNo);
       const mgrTitle = isLpj
         ? "Manajer Keuangan"
         : norm === "Marketing" ? "Manajer Komersial"
@@ -9423,7 +9649,13 @@
         }
         return [];
       }
-      // RAB (Reguler & Rombongan): Staf Keuangan Cabang TIDAK memeriksa RAB.
+      // PATEN KHUSUS RAB ROMBONGAN: Staf Pemeriksa (bot) HANYA Staf Keuangan Cabang, bukan BOT/Komersial/Manajemen/lainnya.
+      if (isRoRabDocNo(docNo)) {
+        if (isStafKeuanganCabangUser(user)) return ["bot"];
+        if (role === "Manajemen" && (sub === "Manajer BOT" || sub === "Manajer Komersial")) return ["komersil"];
+        return [];
+      }
+      // RAB Reguler: Staf Keuangan Cabang TIDAK memeriksa RAB Reguler.
       if (role === "Manajemen") {
         if (norm === "Marketing") {
           if (sub === "Manajer Komersial") return ["komersil"];
@@ -9554,8 +9786,12 @@
       if (roleKey === "pic") return true;
       if (roleKey === "kacab") return role === "Kepala Cabang" || role === "Administrator";
       if (roleKey === "bot") {
+        // PATEN KHUSUS RAB ROMBONGAN: Staf Pemeriksa HANYA Staf Keuangan Cabang, bukan yang lain.
+        if (isRoRabDocNo(docNo)) {
+          return isStafKeuanganCabangUser(state.user);
+        }
         if (role === "Administrator") return true;
-        // Staf Keuangan Cabang HANYA memeriksa LPJ, tidak memeriksa RAB.
+        // Staf Keuangan Cabang HANYA memeriksa LPJ (serta RAB Rombongan di atas), tidak memeriksa RAB Reguler.
         if (isLpj) return div === "Keuangan";
         if (norm === "Marketing") return sub === "Marketing-Komersial";
         if (norm === "Inventaris") return sub === "GA-BOT";
@@ -9575,12 +9811,15 @@
 
     function signDocParaf(docNo, roleKey, docPos) {
       if (!getParafAllowed(roleKey, docPos, docNo)) {
+        if (isRoRabDocNo(docNo) && roleKey === "bot") {
+          return showToast("Khusus RAB Rombongan, Staf Pemeriksa hanya dapat ditandatangani oleh Staf Keuangan Cabang.", "error");
+        }
         return showToast("Anda tidak memiliki otorisasi untuk tanda tangan bagian ini.", "error");
       }
       if (!state.docParafs[docNo]) state.docParafs[docNo] = {};
       if (!canSignSlotSequentially(roleKey, state.docParafs[docNo])) {
         const nextKey = getNextRequiredSigKey(state.docParafs[docNo]);
-        const nextCol = getRabSigColumns(docPos, isLpjDocNo(docNo) ? "penyelesaian" : "pengajuan").find(c => c.key === nextKey);
+        const nextCol = getRabSigColumns(docPos, isLpjDocNo(docNo) ? "penyelesaian" : "pengajuan", docNo).find(c => c.key === nextKey);
         return showToast(`Wajib berurutan: ${nextCol ? nextCol.title : nextKey} harus menandatangani terlebih dahulu.`, "error");
       }
       const userSig = getUserDigitalSignature(state.user);
@@ -11194,6 +11433,7 @@
           calculateBepSim();
         }
       }
+      if (typeof calculateMinMemberSim === "function") calculateMinMemberSim();
 
       if (isKeuangan) renderControllerDashboard();
       else if (isHeadBranch) renderTaxChecklist();
@@ -11518,6 +11758,254 @@
           ? `Agar meraih margin ${marginPct}%, dibutuhkan tambahan omzet minimal <strong>${fmtRp(addNeeded)}</strong>.`
           : `Target margin ${marginPct}% sudah terlampaui pada level omzet saat ini.`;
         explainEl.innerHTML = `<strong class="text-slate-700">Penjelasan:</strong> Dengan omzet <strong>${fmtRp(rev)}</strong> dan beban <strong>${fmtRp(exp)}</strong>, cabang ${netDesc} dan ${bepDesc}. ${targetDesc}`;
+      }
+    }
+
+    let lastComputedMinMembers = null;
+
+    function handleMinMemDiskonInput(el) {
+      const mode = document.getElementById("minMemDiskonMode")?.value || "pct";
+      if (mode === "pct") {
+        calculateMinMemberSim();
+      } else {
+        handleRupiahInput(el, calculateMinMemberSim);
+      }
+    }
+
+    function resetMinMemberCalc() {
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      setVal("minMemProgram", "Program Reguler / Rombongan");
+      setVal("minMemHarga", "1.500.000");
+      setVal("minMemQty", "20");
+      setVal("minMemTargetPct", "50");
+      setVal("minMemTeacher", "2.000.000");
+      setVal("minMemTeacherMode", "fixed");
+      setVal("minMemSewa", "3.000.000");
+      setVal("minMemSewaMode", "fixed");
+      setVal("minMemToolkit", "150.000");
+      setVal("minMemToolkitMode", "per");
+      setVal("minMemKegiatan", "200.000");
+      setVal("minMemKegiatanMode", "per");
+      setVal("minMemDiskon", "0");
+      setVal("minMemDiskonMode", "pct");
+      calculateMinMemberSim();
+    }
+
+    function applyMinMemberToSim() {
+      if (!Number.isFinite(lastComputedMinMembers) || lastComputedMinMembers <= 0) return;
+      const qtyEl = document.getElementById("minMemQty");
+      if (qtyEl) qtyEl.value = String(lastComputedMinMembers);
+      calculateMinMemberSim();
+    }
+
+    function calculateMinMemberSim() {
+      const program = String(document.getElementById("minMemProgram")?.value || "").trim() || "Program";
+      const harga = parseNominalInput(document.getElementById("minMemHarga")?.value || "0");
+      const qty = Math.max(0, Math.round(Number(document.getElementById("minMemQty")?.value || 0)));
+      const targetPct = Math.min(95, Math.max(1, Number(document.getElementById("minMemTargetPct")?.value || 50)));
+      const t = targetPct / 100;
+
+      const getCostItem = (valId, modeId) => {
+        const val = parseNominalInput(document.getElementById(valId)?.value || "0");
+        const mode = document.getElementById(modeId)?.value || "fixed";
+        return {
+          val,
+          mode,
+          total: mode === "per" ? val * qty : val,
+          fixed: mode === "fixed" ? val : 0,
+          per: mode === "per" ? val : 0
+        };
+      };
+
+      const teacher = getCostItem("minMemTeacher", "minMemTeacherMode");
+      const sewa = getCostItem("minMemSewa", "minMemSewaMode");
+      const toolkit = getCostItem("minMemToolkit", "minMemToolkitMode");
+      const kegiatan = getCostItem("minMemKegiatan", "minMemKegiatanMode");
+
+      const diskonMode = document.getElementById("minMemDiskonMode")?.value || "pct";
+      const diskonRawStr = String(document.getElementById("minMemDiskon")?.value || "0").replace(",", ".");
+      const diskonPct = diskonMode === "pct" ? Math.min(100, Math.max(0, parseFloat(diskonRawStr) || 0)) : 0;
+      const diskonNom = diskonMode === "pct" ? 0 : parseNominalInput(diskonRawStr);
+      const diskon = {
+        total: diskonMode === "pct"
+          ? Math.round(harga * qty * (diskonPct / 100))
+          : (diskonMode === "per" ? diskonNom * qty : diskonNom),
+        fixed: diskonMode === "fixed" ? diskonNom : 0,
+        per: diskonMode === "pct" ? harga * (diskonPct / 100) : (diskonMode === "per" ? diskonNom : 0)
+      };
+
+      const estOmzet = harga * qty;
+      const estBiaya = teacher.total + sewa.total + toolkit.total + kegiatan.total + diskon.total;
+      const estLaba = estOmzet - estBiaya;
+      const marginPct = estOmzet > 0 ? (estLaba / estOmzet) * 100 : 0;
+
+      const fixedTotal = teacher.fixed + sewa.fixed + toolkit.fixed + kegiatan.fixed + diskon.fixed;
+      const varPerMem = teacher.per + sewa.per + toolkit.per + kegiatan.per + diskon.per;
+      const contribPerMem = (1 - t) * harga - varPerMem;
+
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      const setRp = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = renderRpAligned(val, { widthClass: "w-[136px]" });
+      };
+      setTxt("minMemBreakTitle", program);
+      setTxt("minMemBreakQtyBadge", `${qty} Member`);
+      setRp("minMemOutOmzet", estOmzet);
+      setRp("minMemOutTeacher", teacher.total);
+      setRp("minMemOutSewa", sewa.total);
+      setRp("minMemOutToolkit", toolkit.total);
+      setRp("minMemOutKegiatan", kegiatan.total);
+      setRp("minMemOutDiskon", diskon.total);
+      setRp("minMemOutBiaya", estBiaya);
+
+      const labaEl = document.getElementById("minMemOutLaba");
+      if (labaEl) {
+        labaEl.innerHTML = renderRpAligned(estLaba, { widthClass: "w-[136px]" });
+        labaEl.className = estLaba >= 0
+          ? (marginPct >= targetPct ? "text-xs shrink-0 text-emerald-700" : "text-xs shrink-0 text-brand-700")
+          : "text-xs shrink-0 text-rose-600";
+      }
+      const mgnEl = document.getElementById("minMemOutMargin");
+      if (mgnEl) {
+        mgnEl.textContent = `${marginPct.toFixed(1).replace(".", ",")}% (Target ≥ ${targetPct}%)`;
+        mgnEl.className = marginPct >= targetPct ? "tabular-nums text-emerald-700" : "tabular-nums text-brand-700";
+      }
+
+      window._lastMinMemCopyData = {
+        program,
+        harga,
+        qty,
+        targetPct,
+        estOmzet,
+        teacher: teacher.total,
+        sewa: sewa.total,
+        toolkit: toolkit.total,
+        kegiatan: kegiatan.total,
+        diskon: diskon.total,
+        estBiaya,
+        estLaba,
+        marginPct,
+        minMembers: null,
+        minMargin: null,
+        unreachable: false
+      };
+
+      const heroLabel = document.getElementById("minMemHeroLabel");
+      const heroVal = document.getElementById("minMemHeroValue");
+      const heroSub = document.getElementById("minMemHeroSub");
+      const heroBox = document.getElementById("minMemHeroBox");
+      const applyBtn = document.getElementById("btnApplyMinMem");
+      const expEl = document.getElementById("minMemExplainBox");
+
+      if (heroLabel) heroLabel.textContent = `Minimal Member (Target Laba ${targetPct}%)`;
+
+      if (harga <= 0) {
+        lastComputedMinMembers = null;
+        if (heroVal) heroVal.textContent = "-";
+        if (heroSub) heroSub.textContent = "Masukkan Harga Program lebih dari Rp 0.";
+        if (applyBtn) applyBtn.classList.add("hidden");
+        if (heroBox) heroBox.className = "p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3";
+        if (expEl) expEl.textContent = "Isi harga program dan komponen biaya untuk menghitung jumlah minimal member.";
+        return;
+      }
+
+      if (contribPerMem <= 0) {
+        lastComputedMinMembers = null;
+        window._lastMinMemCopyData.unreachable = true;
+        if (heroVal) {
+          heroVal.textContent = "Tidak Tercapai";
+          heroVal.className = "text-xl font-extrabold text-rose-600 mt-0.5 leading-tight";
+        }
+        const maxVar = (1 - t) * harga;
+        if (heroSub) heroSub.textContent = `Biaya variabel + diskon/member (${fmtRp(Math.round(varPerMem))}) melebihi batas ${100 - targetPct}% omzet (${fmtRp(Math.round(maxVar))}).`;
+        if (applyBtn) applyBtn.classList.add("hidden");
+        if (heroBox) heroBox.className = "p-4 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-between gap-3";
+        if (expEl) expEl.innerHTML = `<strong class="text-rose-700">Catatan:</strong> Untuk mencapai laba <strong>${targetPct}%</strong> dari omzet, total biaya per member (termasuk diskon) tidak boleh melebihi <strong>${fmtRp(Math.round(maxVar))}</strong> per member. Saat ini sebesar <strong>${fmtRp(Math.round(varPerMem))}</strong>.`;
+        return;
+      }
+
+      let minMembers = fixedTotal <= 0 ? 1 : Math.ceil(fixedTotal / contribPerMem);
+      while (minMembers < 1000000 && (harga * minMembers - (fixedTotal + varPerMem * minMembers)) < (t * harga * minMembers) - 1e-6) {
+        minMembers += 1;
+      }
+      lastComputedMinMembers = minMembers;
+
+      const minOmzet = harga * minMembers;
+      const minBiaya = fixedTotal + varPerMem * minMembers;
+      const minLaba = minOmzet - minBiaya;
+      const minMargin = minOmzet > 0 ? (minLaba / minOmzet) * 100 : 0;
+
+      window._lastMinMemCopyData.minMembers = minMembers;
+      window._lastMinMemCopyData.minMargin = minMargin;
+
+      if (heroVal) {
+        heroVal.textContent = `${minMembers} Member`;
+        heroVal.className = "text-2xl font-extrabold text-emerald-700 tabular-nums mt-0.5 leading-tight";
+      }
+      if (heroSub) heroSub.textContent = `Pada ${minMembers} member: Laba ${fmtRp(Math.round(minLaba))} (${minMargin.toFixed(1).replace(".", ",")}%) dari omzet ${fmtRp(Math.round(minOmzet))}.`;
+      if (heroBox) heroBox.className = "p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 flex items-center justify-between gap-3";
+      if (applyBtn) applyBtn.classList.toggle("hidden", qty === minMembers);
+
+      if (expEl) {
+        expEl.innerHTML = `<strong class="text-slate-700">Kesimpulan:</strong> Untuk program <strong>${escHtml(program)}</strong> dengan biaya tetap <strong>${fmtRp(Math.round(fixedTotal))}</strong> dan biaya variabel+diskon <strong>${fmtRp(Math.round(varPerMem))}/member</strong>, dibutuhkan minimal <strong>${minMembers} member</strong> agar estimasi laba mencapai minimal <strong>${targetPct}%</strong> dari estimasi omzet (target margin tercapai <strong>${minMargin.toFixed(1).replace(".", ",")}%</strong>).`;
+      }
+    }
+
+    function copyMinMemberBreakdown() {
+      const d = window._lastMinMemCopyData;
+      if (!d) return showToast("Belum ada rincian perhitungan untuk disalin.", "error");
+      const fmtSignedRp = (v) => (v < 0 ? `-${fmtRp(Math.abs(v))}` : fmtRp(v));
+      const padLabel = (lbl) => lbl.padEnd(16, " ");
+      const hasilLine = d.harga <= 0
+        ? "Hasil Akhir: Harga program belum diisi."
+        : (d.unreachable
+            ? `Hasil Akhir: Target laba ${d.targetPct}% tidak tercapai (biaya variabel + diskon melebihi batas).`
+            : `Hasil Akhir: Minimal ${d.minMembers} Member untuk mencapai target laba ≥ ${d.targetPct}% dari estimasi omzet (${d.minMargin.toFixed(1).replace(".", ",")}%).`);
+      const text = [
+        `Kalkulasi Minimal Member`,
+        `Program: ${d.program}`,
+        `Simulasi: ${d.qty} Member | Harga: ${fmtRp(d.harga)}`,
+        ``,
+        `${padLabel("Estimasi Omzet")}: ${fmtRp(d.estOmzet)}`,
+        `${padLabel("  Teacher")}: ${fmtRp(d.teacher)}`,
+        `${padLabel("  Sewa Gedung")}: ${fmtRp(d.sewa)}`,
+        `${padLabel("  Toolkit")}: ${fmtRp(d.toolkit)}`,
+        `${padLabel("  Biaya Kegiatan")}: ${fmtRp(d.kegiatan)}`,
+        `${padLabel("  Diskon")}: ${fmtRp(d.diskon)}`,
+        `${padLabel("Estimasi Biaya")}: ${fmtRp(d.estBiaya)}`,
+        `${padLabel("Estimasi Laba")}: ${fmtSignedRp(d.estLaba)} (${d.marginPct.toFixed(1).replace(".", ",")}%)`,
+        ``,
+        hasilLine
+      ].join("\n");
+
+      const markCopied = () => {
+        const lbl = document.getElementById("btnCopyMinMemLabel");
+        if (lbl) {
+          lbl.textContent = "Disalin";
+          setTimeout(() => { lbl.textContent = "Salin"; }, 1600);
+        }
+        showToast("Rincian perhitungan berhasil disalin.", "success");
+      };
+
+      const fallbackCopy = () => {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        if (ok) markCopied();
+        else showToast("Gagal menyalin otomatis. Silakan salin manual.", "error");
+      };
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(text).then(markCopied).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
       }
     }
 
@@ -12200,6 +12688,16 @@
         resTbody.innerHTML = branches.map(br => {
           const bRabs = scopedRabs.filter(r => r.Cabang === br);
           const bLpjs = scopedLpjs.filter(l => l.Cabang === br);
+          const lpjByRabNo = new Map();
+          bLpjs.forEach(l => { if (l.rabNo) lpjByRabNo.set(l.rabNo, l); });
+          const getRabSiswaOnly = (r) => {
+            const pSiswa = Number(r?.payload?.partisipan?.siswa ?? r?.payload?.pendapatan?.siswaQty ?? 0);
+            return Number.isFinite(pSiswa) && pSiswa > 0 ? Math.round(pSiswa) : 0;
+          };
+          const sumSiswaRab = bRabs.reduce((s, r) => s + getRabSiswaOnly(r), 0);
+          const sumSiswaLpj = bLpjs.reduce((s, l) => s + getRoLpjSiswaOnly(l), 0);
+          const sumSiswaDisplay = bLpjs.reduce((s, l) => s + getRoLpjSiswaOnly(l), 0)
+            + bRabs.filter(r => !lpjByRabNo.has(r.rabNo)).reduce((s, r) => s + getRabSiswaOnly(r), 0);
           const sumRev = bRabs.reduce((s, r) => s + Number(r.totalPendapatan || 0), 0);
           const sumCost = bRabs.reduce((s, r) => s + Number(r.totalAnggaran || 0), 0);
           const sumProf = bRabs.reduce((s, r) => s + Number(r.estimasiLaba || 0), 0);
@@ -12207,14 +12705,25 @@
           const alerts = bRabs.filter(r => Number(r.marginPct || 0) < RO_MARGIN_MIN_PCT).length
             + bLpjs.filter(l => Number(l.marginPct || 0) < RO_MARGIN_MIN_PCT).length;
           const pend = bRabs.filter(r => r.status === "Submit").length;
+          const rabHoverClass = bRabs.length > 0
+            ? "cursor-pointer underline decoration-dotted decoration-brand-400 underline-offset-2 text-brand-700 hover:bg-brand-50 px-2 py-0.5 rounded-md transition"
+            : "cursor-default text-slate-500 px-2 py-0.5";
+          const lpjHoverClass = bLpjs.length > 0
+            ? "cursor-pointer underline decoration-dotted decoration-brand-400 underline-offset-2 text-brand-700 hover:bg-brand-50 px-2 py-0.5 rounded-md transition"
+            : "cursor-default text-slate-500 px-2 py-0.5";
           return `
             <tr class="hover:bg-slate-50">
               <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold border" style="${getBranchBadgeStyle(br)}">${escHtml(br)}</span></td>
-              <td class="py-2.5 px-3 text-center tabular-nums font-semibold">${bRabs.length}</td>
+              <td class="py-2.5 px-3 text-center tabular-nums font-semibold">
+                <span class="${rabHoverClass}" tabindex="0" onmouseenter="showRoResumeHoverList(event, '${escHtml(br)}', 'rab')" onmouseleave="hideRoResumeHoverList()" onfocus="showRoResumeHoverList(event, '${escHtml(br)}', 'rab')" onblur="hideRoResumeHoverList()">${bRabs.length}</span>
+              </td>
+              <td class="py-2.5 px-3 text-center tabular-nums font-semibold text-slate-800" title="Siswa tanpa pendamping — RAB: ${sumSiswaRab} siswa • LPJ: ${sumSiswaLpj} siswa">${sumSiswaDisplay}</td>
               <td class="py-2.5 px-3 min-w-[125px]">${renderRpAligned(sumRev, { printMode: true })}</td>
               <td class="py-2.5 px-3 min-w-[125px]">${renderRpAligned(sumCost, { printMode: true })}</td>
               <td class="py-2.5 px-3 font-bold min-w-[125px] ${sumProf < 0 ? "text-brand-700" : "text-slate-800"}">${renderRpAligned(sumProf, { printMode: true, signed: sumProf < 0 })}</td>
-              <td class="py-2.5 px-3 text-center tabular-nums font-semibold">${bLpjs.length}</td>
+              <td class="py-2.5 px-3 text-center tabular-nums font-semibold">
+                <span class="${lpjHoverClass}" tabindex="0" onmouseenter="showRoResumeHoverList(event, '${escHtml(br)}', 'lpj')" onmouseleave="hideRoResumeHoverList()" onfocus="showRoResumeHoverList(event, '${escHtml(br)}', 'lpj')" onblur="hideRoResumeHoverList()">${bLpjs.length}</span>
+              </td>
               <td class="py-2.5 px-3 font-bold min-w-[125px] ${sumLpjProf < 0 ? "text-brand-700" : "text-slate-800"}">${renderRpAligned(sumLpjProf, { printMode: true, signed: sumLpjProf < 0 })}</td>
               <td class="py-2.5 px-3 text-center tabular-nums">${alerts > 0 ? `<span class="px-2 py-0.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 font-bold text-[10px]">${alerts}</span>` : `<span class="text-slate-400">0</span>`}</td>
               <td class="py-2.5 px-3 text-center tabular-nums">${pend > 0 ? `<span class="px-2 py-0.5 rounded-full bg-[#F2EAE4] text-[#5C493C] font-bold text-[10px]">${pend}</span>` : `<span class="text-slate-400">0</span>`}</td>
@@ -12224,6 +12733,66 @@
       }
       updateHomeRombonganStats();
     }
+
+    function showRoResumeHoverList(ev, branch, kind) {
+      const pop = document.getElementById("roHoverListPopover");
+      if (!pop || !ev?.currentTarget) return;
+      const isLpj = kind === "lpj";
+      const rows = isLpj
+        ? getRoScopedLpjs().filter(l => l.Cabang === branch)
+        : getRoScopedRabs().filter(r => r.Cabang === branch);
+      const title = `${isLpj ? "Daftar LPJ" : "Daftar RAB"} RO — ${branch} (${rows.length})`;
+      const bodyHtml = rows.length
+        ? `<ol class="space-y-1.5 max-h-56 overflow-y-auto pr-0.5">
+            ${rows.map((item, idx) => {
+              const name = item.namaLembaga || item.picRo || "-";
+              const docNo = isLpj ? (item.lpjNo || "-") : (item.rabNo || "-");
+              const siswa = isLpj
+                ? getRoLpjSiswaOnly(item)
+                : Number(item?.payload?.partisipan?.siswa ?? item?.payload?.pendapatan?.siswaQty ?? 0);
+              const badge = isLpj
+                ? (item.checkedKeuangan ? "Terverifikasi" : "Menunggu")
+                : (item.status || "Pending");
+              return `
+                <li class="flex items-start justify-between gap-2 pb-1.5 border-b border-slate-100 last:border-b-0 last:pb-0">
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-bold text-slate-800 leading-snug break-words">${idx + 1}. ${escHtml(name)}</div>
+                    <div class="text-[9.5px] text-slate-500 tabular-nums leading-tight mt-0.5">${escHtml(docNo)} • ${siswa} siswa</div>
+                  </div>
+                  <span class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-[9px] font-semibold text-slate-600 whitespace-nowrap shrink-0">${escHtml(badge)}</span>
+                </li>`;
+            }).join("")}
+          </ol>`
+        : `<p class="text-[11px] text-slate-400 italic py-1">Belum ada dokumen ${isLpj ? "LPJ" : "RAB"} Rombongan.</p>`;
+
+      pop.innerHTML = `
+        <div class="px-3 py-2 border-b border-slate-200 bg-[#FAF8F6]">
+          <p class="text-[10.5px] font-extrabold uppercase tracking-wider text-slate-800">${escHtml(title)}</p>
+        </div>
+        <div class="p-3">${bodyHtml}</div>`;
+      pop.classList.remove("hidden");
+
+      const rect = ev.currentTarget.getBoundingClientRect();
+      const popW = Math.min(320, window.innerWidth - 24);
+      pop.style.width = `${popW}px`;
+      const popH = pop.offsetHeight || 160;
+      let left = rect.left + rect.width / 2 - popW / 2;
+      left = Math.max(12, Math.min(left, window.innerWidth - popW - 12));
+      let top = rect.bottom + 8;
+      if (top + popH > window.innerHeight - 12) {
+        top = Math.max(12, rect.top - popH - 8);
+      }
+      pop.style.left = `${left}px`;
+      pop.style.top = `${top}px`;
+    }
+
+    function hideRoResumeHoverList() {
+      const pop = document.getElementById("roHoverListPopover");
+      if (pop) pop.classList.add("hidden");
+    }
+
+    window.addEventListener("scroll", hideRoResumeHoverList, { passive: true, capture: true });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideRoResumeHoverList(); });
 
     // --------------------- MODAL FORM RAB ROMBONGAN ---------------------
     function renderRoFasilitasCheckboxes(selectedList) {
@@ -14026,7 +14595,7 @@
       const cols = [
         { key: "pic",      role: "Disusun Oleh",   title: "PIC Rombongan" },
         { key: "kacab",    role: "Diketahui Oleh", title: "Kepala Cabang" },
-        { key: "bot",      role: "Staf Pemeriksa", title: isLpj ? "Staf Keuangan Cabang" : "GA-BOT / Komersial" },
+        { key: "bot",      role: "Staf Pemeriksa", title: "Staf Keuangan Cabang" },
         { key: "komersil", role: "Disetujui Oleh", title: isLpj ? "Manajer Keuangan" : "Manajer Cabang" },
         { key: "dirut",    role: "Mengesahkan",    title: "Direktur Utama", wetOnly: true }
       ];
@@ -14083,5 +14652,6 @@
       `;
     }
   </script>
+  <div id="roHoverListPopover" class="hidden fixed z-[80] bg-white rounded-xl border border-slate-200 shadow-xl overflow-hidden pointer-events-none no-print"></div>
 </body>
 </html>
