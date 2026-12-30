@@ -188,6 +188,10 @@
       #printDocumentArea th, #printDocumentArea td { word-wrap: break-word; overflow-wrap: anywhere; vertical-align: top; }
       #printDocumentArea thead { display: table-header-group; }
       #printDocumentArea tr, #printDocumentArea .sig-grid, #printDocumentArea .disbursement-box { break-inside: avoid; page-break-inside: avoid; }
+      body.printing-simple-resume #mainApp,
+      body.printing-simple-resume #authScreen { display: none !important; }
+      body.printing-simple-resume #printDocumentArea { display: block !important; position: static !important; }
+      body.printing-simple-resume #printDocumentArea table { table-layout: auto; width: 100%; border-collapse: collapse; }
       @page { size: 215mm 330mm portrait; margin: 10mm 10mm 10mm 30mm; }
     }
   </style>
@@ -271,7 +275,7 @@
           <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-3.5">
             <div>
               <label class="block text-[11px] font-semibold text-slate-600 mb-1">User Code</label>
-              <input type="text" id="loginNik" required placeholder="Contoh: ADM-KEU atau SITI-YGY" class="w-full px-3 py-2 text-xs bg-white border border-brand-200 rounded-xl focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 outline-none transition uppercase font-semibold tracking-wide" />
+              <input type="text" id="loginNik" required placeholder="Contoh: ADM-KEU atau SITI-DIY" class="w-full px-3 py-2 text-xs bg-white border border-brand-200 rounded-xl focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 outline-none transition uppercase font-semibold tracking-wide" />
             </div>
 
             <div>
@@ -777,8 +781,9 @@
               <button id="btnEditFinance" onclick="openFinanceEditor()" title="Input / Edit Keuangan" aria-label="Input / Edit Keuangan" class="hidden p-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl transition active:scale-95 inline-flex items-center justify-center">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
               </button>
-              <button onclick="window.print()" title="Cetak PDF F4" aria-label="Cetak PDF F4" class="p-2 bg-brand-100/80 hover:bg-brand-200/70 text-brand-700 border border-brand-200 rounded-xl transition active:scale-95 inline-flex items-center justify-center">
+              <button type="button" onclick="openSimpleFinanceResumePrint()" title="Unduh Resume Data Simpel (Tanpa Grafik)" aria-label="Unduh Resume Data Simpel" class="px-2.5 py-2 bg-brand-100/80 hover:bg-brand-200/70 text-brand-700 border border-brand-200 rounded-xl transition active:scale-95 inline-flex items-center gap-1.5 text-[11px] font-bold">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg>
+                <span class="hidden sm:inline">Unduh Resume</span>
               </button>
             </div>
           </div>
@@ -2342,6 +2347,11 @@
           </div>
         </div>
 
+        <div id="rabBranchUnitNotice" class="hidden shrink-0 flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-50 border border-amber-300/90 text-amber-900 text-[11px] leading-snug">
+          <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+          <div><strong class="font-bold">Info Khusus Makassar &amp; Jogja:</strong> Mohon isi kolom <span class="font-semibold underline decoration-amber-400">Keterangan Item</span> dengan informasi item ini digunakan untuk <strong>cabang atau unit mana</strong>.</div>
+        </div>
+
         <div class="flex-1 min-h-[200px] sm:min-h-[240px] max-h-[48vh] overflow-auto border border-brand-200/80 rounded-xl bg-white">
           <table class="w-full text-left border-collapse text-[11px] min-w-[860px]">
             <thead class="sticky top-0 z-10 bg-amber-50 border-b border-brand-200 text-[9.5px] font-bold uppercase text-slate-700">
@@ -2412,6 +2422,48 @@
     </div>
   </div>
 
+  <!-- MODAL CATATAN REVISI ITEM RAB (TRACKING & UNLOCK PER ITEM) -->
+  <div id="rabRevisionModal" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-[60] flex items-center justify-center p-3 no-print">
+    <div class="bg-surface-card rounded-2xl max-w-md w-full p-4 shadow-2xl border border-brand-200 animate-fade-up space-y-3">
+      <div class="flex items-start justify-between gap-2 pb-2 border-b border-brand-100">
+        <div class="min-w-0">
+          <h3 id="rabRevModalTitle" class="font-display font-bold text-sm text-slate-800">Minta Revisi Item RAB</h3>
+          <p id="rabRevModalSub" class="text-[11px] text-slate-500 mt-0.5 truncate">-</p>
+        </div>
+        <button type="button" onclick="closeModal('rabRevisionModal')" class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-brand-100 text-slate-500 shrink-0" title="Tutup">✕</button>
+      </div>
+      <div id="rabRevItemCard" class="p-2.5 rounded-xl bg-[#FAF8F6] border border-slate-200 text-[11px] space-y-0.5">
+        <div id="rabRevItemName" class="font-bold text-slate-800">-</div>
+        <div id="rabRevItemMeta" class="text-slate-500 tabular-nums">-</div>
+      </div>
+      <div id="rabRevPrevNoteBox" class="hidden p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[10.5px] text-amber-900 space-y-0.5">
+        <div class="font-bold uppercase tracking-wider text-[9px] text-amber-700">Catatan Revisi Sebelumnya</div>
+        <div id="rabRevPrevNoteText">-</div>
+      </div>
+      <form onsubmit="confirmRabItemRevision(event)" class="space-y-2.5 text-xs">
+        <input type="hidden" id="rabRevItemId" />
+        <div>
+          <label class="block text-[10.5px] font-bold text-slate-700 mb-1">Apa yang perlu direvisi? <span class="text-rose-600">*</span></label>
+          <textarea id="rabRevNoteInput" rows="3" required maxlength="450" placeholder="Tulis catatan revisi singkat dan jelas agar tim cabang langsung paham..." class="w-full px-3 py-2 text-xs bg-white border border-brand-200 rounded-xl outline-none focus:border-brand-600 resize-none"></textarea>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="applyRabRevChip('Cek harga pasar')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-brand-50 text-slate-600 hover:text-brand-700 border border-slate-200 text-[10px] font-semibold transition">Cek harga pasar</button>
+          <button type="button" onclick="applyRabRevChip('Lampirkan pembanding')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-brand-50 text-slate-600 hover:text-brand-700 border border-slate-200 text-[10px] font-semibold transition">Lampirkan pembanding</button>
+          <button type="button" onclick="applyRabRevChip('Ganti vendor')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-brand-50 text-slate-600 hover:text-brand-700 border border-slate-200 text-[10px] font-semibold transition">Ganti vendor</button>
+          <button type="button" onclick="applyRabRevChip('Sesuaikan qty')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-brand-50 text-slate-600 hover:text-brand-700 border border-slate-200 text-[10px] font-semibold transition">Sesuaikan qty</button>
+          <button type="button" onclick="applyRabRevChip('Lengkapi keterangan')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-brand-50 text-slate-600 hover:text-brand-700 border border-slate-200 text-[10px] font-semibold transition">Lengkapi keterangan</button>
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-brand-100">
+          <span class="text-[10px] text-slate-500">Item akan dibuka &amp; berstatus <strong>Revision</strong>.</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="closeModal('rabRevisionModal')" class="px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-100 rounded-lg font-semibold">Batal</button>
+            <button type="submit" class="px-3.5 py-1.5 text-xs bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-lg transition active:scale-95">Kirim Revisi</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL BUAT / EDIT DOKUMEN PENYELESAIAN / LPJ (MULTI-ITEM, 1 JENIS TERKUNCI) -->
   <div id="rabSettlementModal" class="hidden fixed inset-0 bg-slate-900/35 backdrop-blur-xs z-50 flex items-center justify-center p-2 sm:p-3 no-print">
     <div class="bg-surface-card rounded-2xl max-w-6xl w-full p-3 sm:p-4 shadow-2xl border border-brand-200 animate-fade-up max-h-[94vh] flex flex-col overflow-y-auto">
@@ -2451,6 +2503,11 @@
             <label class="block text-[10px] font-semibold text-slate-600 mb-0.5">PIC / Team (1 Dokumen)</label>
             <input type="text" id="lpjFormPic" required placeholder="Nama penanggung jawab" class="w-full px-2.5 py-1 bg-white border border-brand-200 rounded-lg outline-none focus:border-brand-500 text-[11px]" />
           </div>
+        </div>
+
+        <div id="lpjBranchUnitNotice" class="hidden shrink-0 flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-50 border border-amber-300/90 text-amber-900 text-[11px] leading-snug">
+          <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+          <div><strong class="font-bold">Info Khusus Makassar &amp; Jogja:</strong> Mohon isi kolom <span class="font-semibold underline decoration-amber-400">Keterangan Item</span> dengan informasi item ini digunakan untuk <strong>cabang atau unit mana</strong>.</div>
         </div>
 
         <div class="flex-1 min-h-[200px] sm:min-h-[240px] max-h-[48vh] overflow-auto border border-brand-200/80 rounded-xl bg-white">
@@ -2554,6 +2611,10 @@
             <p class="font-bold text-xs">Peringatan Margin di Bawah 40%</p>
             <p id="roRabMarginWarnText" class="text-[11px] text-brand-700 mt-0.5">Estimasi laba saat ini kurang dari ambang minimal 40%. Tinjau biaya fasilitas atau biaya program sebelum mengajukan.</p>
           </div>
+        </div>
+        <div id="roRabBranchUnitNotice" class="hidden rounded-xl border border-amber-300/90 bg-amber-50 px-3.5 py-2 flex items-center gap-2 text-amber-900 text-[11px] leading-snug">
+          <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+          <div><strong class="font-bold">Info Khusus Makassar &amp; Jogja:</strong> Mohon cantumkan di keterangan/catatan bahwa item ini digunakan untuk <strong>cabang atau unit mana</strong>.</div>
         </div>
 
         <!-- HEADER & PEMBAYARAN -->
@@ -2889,6 +2950,10 @@
           <div id="roLpjMarginWarn" class="hidden rounded-xl border border-brand-300 bg-brand-50 px-3.5 py-2.5 flex items-start gap-2.5 text-brand-800">
             <svg class="w-4 h-4 text-brand-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
             <p id="roLpjMarginWarnText" class="text-[11px] font-semibold">Peringatan: Realisasi margin di bawah 40% atau biaya melebihi pagu RAB.</p>
+          </div>
+          <div id="roLpjBranchUnitNotice" class="hidden rounded-xl border border-amber-300/90 bg-amber-50 px-3.5 py-2 flex items-center gap-2 text-amber-900 text-[11px] leading-snug">
+            <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+            <div><strong class="font-bold">Info Khusus Makassar &amp; Jogja:</strong> Mohon cantumkan di keterangan/catatan bahwa item ini digunakan untuk <strong>cabang atau unit mana</strong>.</div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -3463,18 +3528,31 @@
     const USER_CODE_BRANCH_MAP = {
       "Semua Cabang": "ALL",
       "Bogor": "BGR",
-      "Yogya": "YGY",
-      "Yogyakarta": "YGY",
+      "Bandung": "BDG",
+      "Jogja": "DIY",
+      "Yogya": "DIY",
+      "Yogyakarta": "DIY",
       "Lampung": "LPG",
+      "Serang": "SRG",
       "Medan": "MDN",
       "Makassar": "MKS",
-      "Bekasi": "BKS",
-      "Semarang": "SMG",
       "Surabaya": "SBY",
+      "Semarang": "SMG",
+      "Bekasi": "BKS",
       "Solo": "SLO",
-      "Bandung": "BDG",
       "Pare": "PRE"
     };
+
+    function isBranchUnitNoteRequired(cabang) {
+      const c = String(cabang || "").trim().toLowerCase();
+      return c === "makassar" || c === "mks" || c === "jogja" || c === "yogya" || c === "yogyakarta" || c === "diy";
+    }
+
+    function syncBranchUnitNotice(elId, cabang) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.classList.toggle("hidden", !isBranchUnitNoteRequired(cabang));
+    }
 
     function getUserCodeBranchSuffix(cabang) {
       const clean = String(cabang || "").trim();
@@ -3569,12 +3647,12 @@
       { nik: "MKT-KMR",  password: "kmr123",   namaLengkap: "Staf Marketing-Komersial",  divisi: "Komersil", subDivisi: "Marketing-Komersial", roleDiajukan: "Manajemen",     roleFinal: "Manajemen",     cabang: "Semua Cabang", statusAkun: "Aktif" },
       { nik: "KCB-BGR",  password: "kcb123",   namaLengkap: "Kepala Cabang Bogor",       divisi: "Cabang",   subDivisi: "",                    roleDiajukan: "Kepala Cabang", roleFinal: "Kepala Cabang", cabang: "Bogor",        statusAkun: "Aktif" },
       { nik: "STF-BGR",  password: "stf123",   namaLengkap: "Staf Cabang Bogor",         divisi: "Cabang",   subDivisi: "",                    roleDiajukan: "Staf Cabang",   roleFinal: "Staf Cabang",   cabang: "Bogor",        statusAkun: "Aktif" },
-      { nik: "SITI-YGY", password: "stf123",   namaLengkap: "Siti Aminah (Baru)",        divisi: "Cabang",   subDivisi: "",                    roleDiajukan: "Staf Cabang",   roleFinal: "Staf Cabang",   cabang: "Yogya",        statusAkun: "Pending" }
+      { nik: "SITI-DIY", password: "stf123",   namaLengkap: "Siti Aminah (Baru)",        divisi: "Cabang",   subDivisi: "",                    roleDiajukan: "Staf Cabang",   roleFinal: "Staf Cabang",   cabang: "Yogya",        statusAkun: "Pending" }
     ];
 
     let demoAuditLogs = [
       { Timestamp: "17/12/2026 09:15:00", NIK: "ADM-KEU",  Nama_Lengkap: "Administrator Keuangan", Role: "Keuangan / Administrator", Aktivitas: "Login Dashboard", Status: "Berhasil" },
-      { Timestamp: "17/12/2026 09:30:12", NIK: "SITI-YGY", Nama_Lengkap: "Siti Aminah (Baru)",     Role: "Cabang / Staf Cabang",     Aktivitas: "Pendaftaran Akun Baru", Status: "Pending" }
+      { Timestamp: "17/12/2026 09:30:12", NIK: "SITI-DIY", Nama_Lengkap: "Siti Aminah (Baru)",     Role: "Cabang / Staf Cabang",     Aktivitas: "Pendaftaran Akun Baru", Status: "Pending" }
     ];
 
     const MONTH_NAMES = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
@@ -4345,7 +4423,8 @@
           pic: String(r.pic || ""),
           vendor: String(r.vendor || ""),
           itemNote: String(r.itemNote || ""),
-          catatanMgmt: String(r.catatanMgmt || ""),
+          catatanMgmt: String(r.catatanMgmt || r.catatan || ""),
+          revisionMeta: String(r.revisionMeta || ""),
           bankName: String(r.bankName || ""),
           bankAccount: String(r.bankAccount || ""),
           bankHolder: String(r.bankHolder || ""),
@@ -4907,9 +4986,11 @@
       const role = String(user.role || user.roleFinal || "");
       const div = String(user.divisi || "");
       const sub = String(user.subDivisi || "");
+      // Akses hingga Laba Bersih: hanya Keuangan, Manajer, Kepala Cabang, dan Administrator. Staf lain dikunci.
       if (role === "Administrator") return true;
+      if (div === "Keuangan") return true;
+      if (role === "Kepala Cabang") return true;
       if (sub === "Manajer BOT" || sub === "Manajer Komersial" || sub === "Manajer Keuangan") return true;
-      if (div === "Keuangan" && role === "Manajemen") return true;
       if (/^manajer\b/i.test(sub)) return true;
       return false;
     }
@@ -5319,6 +5400,9 @@
 
     function switchMainTab(tab) {
       const allowed = getAllowedMainTabs();
+      if (tab === "finance" && !allowed.includes("finance")) {
+        showToast("Akses Laporan Keuangan & Laba Bersih dikunci khusus Keuangan, Manajer, dan Kepala Cabang.", "error");
+      }
       const targetTab = allowed.includes(tab) ? tab : "launcher";
       document.querySelectorAll(".main-view").forEach(el => el.classList.add("hidden"));
       const viewEl = document.getElementById(`view-${targetTab}`);
@@ -6287,7 +6371,7 @@
     }
 
     function populateBranchFilters() {
-      const isSingleBranch = state.user.divisi === "Cabang" && state.user.cabang !== "Semua Cabang";
+      const isSingleBranch = (state.user.divisi === "Cabang" || state.user.divisi === "Keuangan") && state.user.cabang && state.user.cabang !== "Semua Cabang";
       const options = isSingleBranch
         ? `<option value="${state.user.cabang}">${state.user.cabang}</option>`
         : `<option value="ALL">Semua Cabang (Konsolidasi)</option>` + CABANG_LIST.map(c => `<option value="${c}">${c}</option>`).join("");
@@ -6658,7 +6742,8 @@
 
     function renderFinanceView() {
       if (!canViewFinanceReport()) return;
-      const selected = document.getElementById("finBranchFilter").value;
+      const isSingleBranchFin = (state.user?.divisi === "Cabang" || state.user?.divisi === "Keuangan") && state.user?.cabang && state.user.cabang !== "Semua Cabang";
+      const selected = isSingleBranchFin ? state.user.cabang : (document.getElementById("finBranchFilter").value || "ALL");
       const activeVal = getActiveFinancePeriodValue();
       const months = getPeriodMonths(state.finPeriodMode, activeVal);
       const monthCount = months.length;
@@ -6950,6 +7035,234 @@
           <td class="py-2.5 px-4 text-center whitespace-nowrap">${totFinBadge}</td>
           <td class="py-2.5 px-4 no-print"></td>
         </tr>`;
+    }
+
+    function buildSimpleFinanceResumeHtml() {
+      const isSingleBranchFin = (state.user?.divisi === "Cabang" || state.user?.divisi === "Keuangan") && state.user?.cabang && state.user.cabang !== "Semua Cabang";
+      const selected = isSingleBranchFin ? state.user.cabang : (document.getElementById("finBranchFilter")?.value || "ALL");
+      const activeVal = getActiveFinancePeriodValue();
+      const months = getPeriodMonths(state.finPeriodMode, activeVal);
+      const monthCount = months.length;
+      const periodLabel = getPeriodDisplayLabel(state.finPeriodMode, activeVal, state.finYear);
+      const scopeLabel = selected === "ALL" ? "Konsolidasi Seluruh Cabang" : `Cabang ${selected}`;
+
+      const yearRows = (state.financeData || []).filter(r => Number(r.Tahun) === Number(state.finYear));
+      const periodRowsAll = yearRows.filter(r => months.includes(Number(r.Bulan)));
+      const scopedRaw = selected === "ALL" ? periodRowsAll : periodRowsAll.filter(r => r.Cabang === selected);
+      const rows = aggregateFinanceByBranch(scopedRaw);
+
+      const reg = rows.reduce((s, r) => s + Number(r.Pendapatan_Reguler || 0), 0);
+      const rom = rows.reduce((s, r) => s + Number(r.Pendapatan_Rombongan || 0), 0);
+      const rev = reg + rom;
+      const exp = rows.reduce((s, r) => s + Number(r.Total_Beban || 0), 0);
+      const net = rev - exp;
+      const margin = rev > 0 ? ((net / rev) * 100).toFixed(2) : "0.00";
+      const expRatio = rev > 0 ? ((exp / rev) * 100).toFixed(1) : "0.0";
+      const bepTarget = sumBranchesBep(rows.length ? rows.map(r => r.Cabang) : (selected === "ALL" ? CABANG_LIST : [selected]), monthCount);
+      const bepStatus = !rows.length ? "KOSONG" : (rev >= bepTarget ? "DI ATAS BEP" : "DI BAWAH BEP");
+      const avgMoM = rows.length ? (rows.reduce((s, r) => s + Number(r.MoM_Persen || 0), 0) / rows.length).toFixed(1) : "0.0";
+      const avgYoY = rows.length ? (rows.reduce((s, r) => s + Number(r.YoY_Persen || 0), 0) / rows.length).toFixed(1) : "0.0";
+
+      const branchList = selected === "ALL" ? CABANG_LIST : [selected];
+      let bSumReg = 0, bSumRom = 0, bSumRev = 0, bSumExp = 0, bSumNet = 0;
+      const branchRowsHtml = branchList.map(br => {
+        const bRec = rows.find(r => r.Cabang === br);
+        const brReg = Number(bRec?.Pendapatan_Reguler || 0);
+        const brRom = Number(bRec?.Pendapatan_Rombongan || 0);
+        const brRev = brReg + brRom;
+        const brExp = Number(bRec?.Total_Beban || 0);
+        const brNet = brRev - brExp;
+        const brMargin = brRev > 0 ? ((brNet / brRev) * 100).toFixed(1) : "0.0";
+        const brBep = getBranchBep(br) * monthCount;
+        const brStatus = !bRec ? "Kosong" : (brRev >= brBep ? "Di Atas BEP" : "Di Bawah BEP");
+        bSumReg += brReg; bSumRom += brRom; bSumRev += brRev; bSumExp += brExp; bSumNet += brNet;
+        return `
+          <tr>
+            <td style="border:1px solid #cbd5e1;padding:5px 7px;font-weight:600;">${escHtml(br)}</td>
+            <td style="border:1px solid #cbd5e1;padding:5px 7px;text-align:right;">${renderRpAligned(brReg, { printMode: true })}</td>
+            <td style="border:1px solid #cbd5e1;padding:5px 7px;text-align:right;">${renderRpAligned(brRom, { printMode: true })}</td>
+            <td style="border:1px solid #cbd5e1;padding:5px 7px;text-align:right;font-weight:600;">${renderRpAligned(brRev, { printMode: true })}</td>
+            <td style="border:1px solid #cbd5e1;padding:5px 7px;text-align:right;">${renderRpAligned(brExp, { printMode: true })}</td>
+            <td style="border:1px solid #cbd5e1;padding:5px 7px;text-align:right;font-weight:700;">${renderRpAligned(brNet, { printMode: true })}</td>
+            <td style="border:1px solid #cbd5e1;padding:5px 7px;text-align:right;font-variant-numeric:tabular-nums;">${brMargin}%</td>
+            <td style="border:1px solid #cbd5e1;padding:5px 7px;text-align:center;">${brStatus}</td>
+          </tr>`;
+      }).join("");
+      const bTotMargin = bSumRev > 0 ? ((bSumNet / bSumRev) * 100).toFixed(1) : "0.0";
+
+      // Rekap periodik sesuai tab aktif
+      const tab = state.finRecapTab || "bulanan";
+      const year = Number(state.finYear);
+      const scopeRowsAllYears = selected === "ALL" ? (state.financeData || []) : (state.financeData || []).filter(r => r.Cabang === selected);
+      let recapEntries = [];
+      if (tab === "bulanan") {
+        recapEntries = MONTH_NAMES.map((mn, i) => ({
+          label: `${mn} ${year}`, monthCount: 1,
+          rows: scopeRowsAllYears.filter(r => Number(r.Tahun) === year && Number(r.Bulan) === i)
+        }));
+      } else if (tab === "kuartal") {
+        recapEntries = QUARTER_DEFS.map(q => ({
+          label: `${q.label} ${year}`, monthCount: 3,
+          rows: scopeRowsAllYears.filter(r => Number(r.Tahun) === year && q.months.includes(Number(r.Bulan)))
+        }));
+      } else if (tab === "semester") {
+        recapEntries = SEMESTER_DEFS.map(s => ({
+          label: `${s.label} ${year}`, monthCount: 6,
+          rows: scopeRowsAllYears.filter(r => Number(r.Tahun) === year && s.months.includes(Number(r.Bulan)))
+        }));
+      } else {
+        recapEntries = getAvailableYears(false).map(y => ({
+          label: `Tahun ${y} (Jan-Des)`, monthCount: 12,
+          rows: scopeRowsAllYears.filter(r => Number(r.Tahun) === y)
+        }));
+      }
+      let rSumRev = 0, rSumExp = 0, rSumNet = 0;
+      const recapRowsHtml = recapEntries.map(en => {
+        const er = en.rows.reduce((s, r) => s + Number(r.Pendapatan_Reguler || 0) + Number(r.Pendapatan_Rombongan || 0), 0);
+        const ee = en.rows.reduce((s, r) => s + Number(r.Total_Beban || 0), 0);
+        const enet = er - ee;
+        const em = er > 0 ? ((enet / er) * 100).toFixed(1) : "0.0";
+        const brs = Array.from(new Set(en.rows.map(r => r.Cabang))).filter(Boolean);
+        const ebep = sumBranchesBep(brs.length ? brs : branchList, en.monthCount);
+        const est = !en.rows.length ? "Kosong" : (er >= ebep ? "Di Atas BEP" : "Di Bawah BEP");
+        rSumRev += er; rSumExp += ee; rSumNet += enet;
+        return `
+          <tr>
+            <td style="border:1px solid #cbd5e1;padding:4px 7px;">${escHtml(en.label)}</td>
+            <td style="border:1px solid #cbd5e1;padding:4px 7px;text-align:right;">${renderRpAligned(er, { printMode: true })}</td>
+            <td style="border:1px solid #cbd5e1;padding:4px 7px;text-align:right;">${renderRpAligned(ee, { printMode: true })}</td>
+            <td style="border:1px solid #cbd5e1;padding:4px 7px;text-align:right;font-weight:600;">${renderRpAligned(enet, { printMode: true })}</td>
+            <td style="border:1px solid #cbd5e1;padding:4px 7px;text-align:right;font-variant-numeric:tabular-nums;">${em}%</td>
+            <td style="border:1px solid #cbd5e1;padding:4px 7px;text-align:center;">${est}</td>
+          </tr>`;
+      }).join("");
+      const rTotMargin = rSumRev > 0 ? ((rSumNet / rSumRev) * 100).toFixed(1) : "0.0";
+      const notes = rows.map(r => r.Catatan ? `${r.Cabang}: ${r.Catatan}` : "").filter(Boolean);
+
+      return `
+        <div style="font-family:Arial,Helvetica,sans-serif;color:#0f172a;font-size:10.5px;line-height:1.4;background:#fff;">
+          <div style="border-bottom:2px solid #0f172a;padding-bottom:8px;margin-bottom:12px;">
+            <div style="font-size:14px;font-weight:800;letter-spacing:0.3px;">RESUME LAPORAN KEUANGAN</div>
+            <div style="font-size:10px;color:#475569;margin-top:2px;">PT Kampung Inggris Language Center • Divisi Akuntansi, Keuangan &amp; Pajak</div>
+            <div style="font-size:10px;margin-top:6px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+              <span><strong>Periode:</strong> ${escHtml(periodLabel)} (${monthCount} Bulan)</span>
+              <span><strong>Cakupan:</strong> ${escHtml(scopeLabel)}</span>
+              <span><strong>Dicetak:</strong> ${escHtml(formatNowStamp())} WIB</span>
+            </div>
+          </div>
+
+          <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;margin-bottom:5px;letter-spacing:0.4px;">1. Ringkasan Utama</div>
+          <table style="width:100%;border-collapse:collapse;margin-bottom:14px;font-size:10px;">
+            <tbody>
+              <tr>
+                <td style="border:1px solid #cbd5e1;padding:5px 8px;background:#f8fafc;width:28%;">Pendapatan Reguler</td>
+                <td style="border:1px solid #cbd5e1;padding:5px 8px;width:22%;">${renderRpAligned(reg, { printMode: true })}</td>
+                <td style="border:1px solid #cbd5e1;padding:5px 8px;background:#f8fafc;width:28%;">Total Beban Operasional</td>
+                <td style="border:1px solid #cbd5e1;padding:5px 8px;width:22%;">${renderRpAligned(exp, { printMode: true })}</td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #cbd5e1;padding:5px 8px;background:#f8fafc;">Pendapatan Rombongan</td>
+                <td style="border:1px solid #cbd5e1;padding:5px 8px;">${renderRpAligned(rom, { printMode: true })}</td>
+                <td style="border:1px solid #cbd5e1;padding:5px 8px;background:#f8fafc;">Rasio Beban terhadap Pendapatan</td>
+                <td style="border:1px solid #cbd5e1;padding:5px 8px;text-align:right;font-variant-numeric:tabular-nums;">${expRatio}%</td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #cbd5e1;padding:5px 8px;background:#f1f5f9;font-weight:700;">Total Pendapatan</td>
+                <td style="border:1px solid #cbd5e1;padding:5px 8px;font-weight:700;">${renderRpAligned(rev, { printMode: true })}</td>
+                <td style="border:1px solid #cbd5e1;padding:5px 8px;background:#f1f5f9;font-weight:700;">Laba / Rugi Bersih</td>
+                <td style="border:1px solid #cbd5e1;padding:5px 8px;font-weight:700;">${renderRpAligned(net, { printMode: true })}</td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #cbd5e1;padding:5px 8px;background:#f8fafc;">Ambang BEP (${monthCount} Bln)</td>
+                <td style="border:1px solid #cbd5e1;padding:5px 8px;">${renderRpAligned(bepTarget, { printMode: true })}</td>
+                <td style="border:1px solid #cbd5e1;padding:5px 8px;background:#f8fafc;">Margin Laba / Rugi</td>
+                <td style="border:1px solid #cbd5e1;padding:5px 8px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums;">${margin}%</td>
+              </tr>
+              <tr>
+                <td style="border:1px solid #cbd5e1;padding:5px 8px;background:#f8fafc;">Status BEP</td>
+                <td style="border:1px solid #cbd5e1;padding:5px 8px;font-weight:700;">${bepStatus}</td>
+                <td style="border:1px solid #cbd5e1;padding:5px 8px;background:#f8fafc;">Tren Rata-Rata (MoM / YoY)</td>
+                <td style="border:1px solid #cbd5e1;padding:5px 8px;text-align:right;font-variant-numeric:tabular-nums;">${avgMoM}% / ${avgYoY}%</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;margin-bottom:5px;letter-spacing:0.4px;">2. Rincian Per Cabang (${escHtml(periodLabel)})</div>
+          <table style="width:100%;border-collapse:collapse;margin-bottom:14px;font-size:9.5px;">
+            <thead>
+              <tr style="background:#f1f5f9;">
+                <th style="border:1px solid #94a3b8;padding:5px 7px;text-align:left;">Cabang</th>
+                <th style="border:1px solid #94a3b8;padding:5px 7px;text-align:right;">Pend. Reguler</th>
+                <th style="border:1px solid #94a3b8;padding:5px 7px;text-align:right;">Pend. Rombongan</th>
+                <th style="border:1px solid #94a3b8;padding:5px 7px;text-align:right;">Total Pendapatan</th>
+                <th style="border:1px solid #94a3b8;padding:5px 7px;text-align:right;">Total Beban</th>
+                <th style="border:1px solid #94a3b8;padding:5px 7px;text-align:right;">Laba / Rugi</th>
+                <th style="border:1px solid #94a3b8;padding:5px 7px;text-align:right;">Margin</th>
+                <th style="border:1px solid #94a3b8;padding:5px 7px;text-align:center;">Status BEP</th>
+              </tr>
+            </thead>
+            <tbody>${branchRowsHtml}</tbody>
+            <tfoot>
+              <tr style="background:#f1f5f9;font-weight:700;">
+                <td style="border:1px solid #94a3b8;padding:5px 7px;">TOTAL</td>
+                <td style="border:1px solid #94a3b8;padding:5px 7px;">${renderRpAligned(bSumReg, { printMode: true })}</td>
+                <td style="border:1px solid #94a3b8;padding:5px 7px;">${renderRpAligned(bSumRom, { printMode: true })}</td>
+                <td style="border:1px solid #94a3b8;padding:5px 7px;">${renderRpAligned(bSumRev, { printMode: true })}</td>
+                <td style="border:1px solid #94a3b8;padding:5px 7px;">${renderRpAligned(bSumExp, { printMode: true })}</td>
+                <td style="border:1px solid #94a3b8;padding:5px 7px;">${renderRpAligned(bSumNet, { printMode: true })}</td>
+                <td style="border:1px solid #94a3b8;padding:5px 7px;text-align:right;font-variant-numeric:tabular-nums;">${bTotMargin}%</td>
+                <td style="border:1px solid #94a3b8;padding:5px 7px;text-align:center;">${bepStatus}</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;margin-bottom:5px;letter-spacing:0.4px;">3. Rekap Periodik (${escHtml(tab.charAt(0).toUpperCase() + tab.slice(1))}${tab === "tahunan" ? "" : " " + year})</div>
+          <table style="width:100%;border-collapse:collapse;margin-bottom:10px;font-size:9.5px;">
+            <thead>
+              <tr style="background:#f1f5f9;">
+                <th style="border:1px solid #94a3b8;padding:5px 7px;text-align:left;">Periode</th>
+                <th style="border:1px solid #94a3b8;padding:5px 7px;text-align:right;">Total Pendapatan</th>
+                <th style="border:1px solid #94a3b8;padding:5px 7px;text-align:right;">Total Beban</th>
+                <th style="border:1px solid #94a3b8;padding:5px 7px;text-align:right;">Laba / Rugi</th>
+                <th style="border:1px solid #94a3b8;padding:5px 7px;text-align:right;">Margin</th>
+                <th style="border:1px solid #94a3b8;padding:5px 7px;text-align:center;">Status BEP</th>
+              </tr>
+            </thead>
+            <tbody>${recapRowsHtml}</tbody>
+            <tfoot>
+              <tr style="background:#f1f5f9;font-weight:700;">
+                <td style="border:1px solid #94a3b8;padding:5px 7px;">TOTAL</td>
+                <td style="border:1px solid #94a3b8;padding:5px 7px;">${renderRpAligned(rSumRev, { printMode: true })}</td>
+                <td style="border:1px solid #94a3b8;padding:5px 7px;">${renderRpAligned(rSumExp, { printMode: true })}</td>
+                <td style="border:1px solid #94a3b8;padding:5px 7px;">${renderRpAligned(rSumNet, { printMode: true })}</td>
+                <td style="border:1px solid #94a3b8;padding:5px 7px;text-align:right;font-variant-numeric:tabular-nums;">${rTotMargin}%</td>
+                <td style="border:1px solid #94a3b8;padding:5px 7px;text-align:center;">-</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          ${notes.length ? `<div style="font-size:9.5px;border-top:1px solid #cbd5e1;padding-top:6px;margin-top:8px;"><strong>Catatan Cabang:</strong><br/>${notes.map(n => escHtml(n)).join("<br/>")}</div>` : ""}
+          <div style="margin-top:14px;padding-top:6px;border-top:1px solid #cbd5e1;display:flex;justify-content:space-between;font-size:8.5px;color:#64748b;">
+            <span>Dicetak oleh: ${escHtml(state.user?.namaLengkap || "-")} (${escHtml(state.user?.nik || "-")})</span>
+            <span>Data ringkas tanpa grafik • KILC Finance Hub</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function openSimpleFinanceResumePrint() {
+      if (!canViewFinanceReport()) {
+        return showToast("Akses Resume Laporan Keuangan dikunci khusus Keuangan, Manajer, dan Kepala Cabang.", "error");
+      }
+      const area = document.getElementById("printDocumentArea");
+      if (!area) return;
+      area.innerHTML = buildSimpleFinanceResumeHtml();
+      document.body.classList.add("printing-simple-resume");
+      const cleanup = () => document.body.classList.remove("printing-simple-resume");
+      setTimeout(() => {
+        window.print();
+        setTimeout(cleanup, 1200);
+      }, 60);
     }
 
     // ===================================================================
@@ -7783,8 +8096,9 @@
     function getBranchDocCode(selected) {
       if (!selected || selected === "ALL") return "ALL";
       const map = {
-        Bogor: "BGR", Bandung: "BDG", Surabaya: "SBY", Bekasi: "BKS",
-        Lampung: "LPG", Makassar: "MKS", Medan: "MDN", Yogyakarta: "YGY", Pare: "PRE"
+        Bogor: "BGR", Bandung: "BDG", Jogja: "DIY", Yogya: "DIY", Yogyakarta: "DIY",
+        Lampung: "LPG", Serang: "SRG", Medan: "MDN", Makassar: "MKS",
+        Surabaya: "SBY", Semarang: "SMG", Bekasi: "BKS", Solo: "SLO", Pare: "PRE"
       };
       return map[selected] || String(selected).replace(/[^A-Za-z]/g, "").slice(0, 3).toUpperCase();
     }
@@ -8072,7 +8386,8 @@
       const filtered = baseRows.filter(p => {
         if (catFilter !== "ALL" && p.Pos_Anggaran !== catFilter) return false;
         if (stFilter !== "ALL" && p.status !== stFilter) return false;
-        if (q && !`${p.rabNo} ${p.deskripsi} ${p.pic} ${p.vendor} ${p.itemNote || ""} ${p.Cabang} ${p.Pos_Anggaran}`.toLowerCase().includes(q)) return false;
+        const rm = parseRabRevMeta(p.revisionMeta);
+        if (q && !`${p.rabNo} ${p.deskripsi} ${p.pic} ${p.vendor} ${p.itemNote || ""} ${p.catatanMgmt || ""} ${rm.lastNote || ""} ${p.Cabang} ${p.Pos_Anggaran}`.toLowerCase().includes(q)) return false;
         return true;
       });
 
@@ -8121,7 +8436,7 @@
         const isCollapsed = state.rabCollapsed.has(rabNo);
         const canSubmitGrp = items.some(i => i.status === "Pending" || i.status === "Revision");
         const allApproved = items.every(i => i.status === "Approved");
-        const canEditDoc = isMgmt || isBudgetFinanceUser() || !allApproved;
+        const canEditDoc = !allApproved;
         const samePic = items.every(i => i.pic === head.pic);
         const syncedLpj = syncLpjNoFromRabNo(rabNo);
         const effectivePosForSig = hasOnlyMemberFromOps ? "Member" : docPos;
@@ -8132,6 +8447,7 @@
         const autoApproveSlots = getAutoSignSlotsForUser(state.user, effectivePosForSig, "approve", rabNo);
         const canAutoApprove = Boolean(nextSigKey && autoApproveSlots.includes(nextSigKey) && !parafMapGrp[nextSigKey]);
         const waitingSeqLabel = (nextSigKey && !canAutoApprove) ? `Menunggu: ${nextSigMeta ? nextSigMeta.title : nextSigKey}` : "";
+        const docInsightHtml = renderRabDocInsightBarHtml(items);
 
         const groupHeader = `
           <tr class="${docMeta.headerCls}">
@@ -8148,13 +8464,14 @@
                   <span class="px-1.5 py-0.5 rounded bg-white border border-slate-300 font-bold text-slate-800 tabular-nums">Subtotal: ${fmtRp(grpTotal)}</span>
                   <span class="px-1 py-0.5 rounded border text-[9px] font-bold tabular-nums ${signedCount === RAB_SIG_ORDER.length ? "bg-[#EDF1EE] text-[#3F5246] border-[#CBD5CE]" : "bg-white text-slate-600 border-slate-200"}" title="Progres Tanda Tangan Digital RAB (Dirut: Tanda Tangan Basah)">${signedCount}/${RAB_SIG_ORDER.length} TTD</span>
                   ${waitingSeqLabel ? `<span class="px-1 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-[9px] font-semibold" title="Urutan persetujuan wajib berurutan dari kiri ke kanan">${escHtml(waitingSeqLabel)}</span>` : ""}
+                  ${docInsightHtml}
                   ${head.bankName || head.bankAccount ? `<span class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-[9px] font-semibold text-slate-600 tabular-nums truncate max-w-[260px]" title="Pencairan: ${escHtml(head.bankName || "-")} ${escHtml(head.bankAccount || "")} ${escHtml(head.bankHolder || "")}">Pencairan: ${escHtml(head.bankName || "-")}${head.bankAccount ? ` • ${escHtml(head.bankAccount)}` : ""}${head.bankHolder ? ` a.n. ${escHtml(head.bankHolder)}` : ""}</span>` : ""}
                   <span class="hidden 2xl:inline-block text-[9.5px] text-slate-400 tabular-nums">Sinkron LPJ: ${escHtml(syncedLpj)}</span>
                 </div>
                 <div class="flex items-center gap-1 no-print shrink-0">
                   <button type="button" onclick="toggleProposalGroup('${escHtml(rabNo)}')" title="${isCollapsed ? "Tampilkan Detail" : "Sembunyikan Detail"}" aria-label="${isCollapsed ? "Tampilkan Detail" : "Sembunyikan Detail"}" class="p-1 bg-white/90 hover:bg-slate-100 text-slate-600 border border-slate-200 rounded-lg transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${isCollapsed ? `<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>` : `<path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>`}</svg></button>
-                  ${canEditDoc && !hasOnlyMemberFromOps ? `<button type="button" onclick="openProposalModal('${escHtml(rabNo)}', true)" title="Tambah Item / Edit RAB" aria-label="Tambah Item / Edit RAB" class="p-1 bg-white hover:bg-brand-100 text-brand-700 border border-brand-200 rounded-lg transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button>` : ""}
-                  ${canSubmitGrp ? `<button type="button" onclick="submitProposalDoc('${escHtml(rabNo)}')" title="Submit & TTD Otomatis RAB" aria-label="Submit RAB" class="p-1 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>` : ""}
+                  ${canEditDoc && !hasOnlyMemberFromOps ? `<button type="button" onclick="openProposalModal('${escHtml(rabNo)}', true)" title="Tambah Item / Edit RAB (item Approved tetap terkunci)" aria-label="Tambah Item / Edit RAB" class="p-1 bg-white hover:bg-brand-100 text-brand-700 border border-brand-200 rounded-lg transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button>` : ""}
+                  ${canSubmitGrp ? `<button type="button" onclick="submitProposalDoc('${escHtml(rabNo)}')" title="Submit / Submit Ulang & TTD Otomatis RAB" aria-label="Submit RAB" class="p-1 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>` : ""}
                   ${canAutoApprove ? `<button type="button" onclick="approveProposalDoc('${escHtml(rabNo)}')" title="Setuju & Tanda Tangan Otomatis" aria-label="Setuju & TTD Otomatis" class="p-1 bg-[#EDF1EE] hover:bg-[#5C7063] text-[#3F5246] hover:text-white border border-[#CBD5CE] rounded-lg transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg></button>` : ""}
                   <button type="button" onclick="openBudgetPrintPreview('pengajuan', '${escHtml(rabNo)}')" title="Cetak RAB (F4)" aria-label="Cetak RAB" class="p-1 bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 rounded-lg transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg></button>
                 </div>
@@ -8167,15 +8484,20 @@
 
         const itemRows = items.map((p, idx) => {
           const lineTotal = p.qty * p.harga;
-          const canEditRow = isMgmt || isBudgetFinanceUser() || p.status !== "Approved";
+          const isApprovedLocked = p.status === "Approved";
+          const canEditRow = !isApprovedLocked;
+          const rm = parseRabRevMeta(p.revisionMeta);
+          const revInsightHtml = renderRabItemRevisionBadgeHtml(p, rm);
           const catBadge = p.isListrikMember
             ? `<div class="flex flex-col gap-0.5"><span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#EDF1EE] text-[#3F5246] border border-[#CBD5CE] text-center">MEM</span><span class="text-[8.5px] font-bold text-[#3F5246] leading-tight">Listrik</span></div>`
             : `<span class="inline-block px-1.5 py-0.5 rounded text-[9.5px] font-bold break-words ${getCategoryPillClass(p.Pos_Anggaran)}">${escHtml(p.Pos_Anggaran === "Member" ? "MEM" : p.Pos_Anggaran)}</span>`;
 
           const noteCell = isMgmt
-            ? `<input type="text" value="${escHtml(p.catatanMgmt || "")}" onchange="updateProposalMgmtField('${p.id}', 'catatanMgmt', this.value)" placeholder="Catatan..." class="w-full px-1.5 py-1 text-[10px] bg-white border border-amber-200 rounded-md outline-none focus:border-brand-500" />`
+            ? (isApprovedLocked
+                ? `<div class="space-y-0.5"><span class="text-[10px] text-slate-600 break-words">${escHtml(p.catatanMgmt || "Disetujui & terkunci")}</span><div class="text-[9px] text-emerald-700 font-semibold">Terkunci</div></div>`
+                : `<input type="text" value="${escHtml(p.catatanMgmt || "")}" onchange="updateProposalMgmtField('${p.id}', 'catatanMgmt', this.value)" placeholder="Catatan..." class="w-full px-1.5 py-1 text-[10px] bg-white border border-amber-200 rounded-md outline-none focus:border-brand-500" />`)
             : (p.catatanMgmt
-                ? `<span class="text-[10px] text-slate-600 break-words">${escHtml(p.catatanMgmt)}</span>`
+                ? `<span class="text-[10px] text-slate-700 break-words">${escHtml(p.catatanMgmt)}</span>`
                 : `<span class="text-[10px] text-slate-300 italic">—</span>`);
 
           const statusCell = isMgmt
@@ -8184,24 +8506,45 @@
                </select>`
             : `<span class="inline-block px-1.5 py-0.5 text-[9.5px] font-bold rounded-full border ${getRabStatusBadgeClass(p.status)}">${escHtml(p.status)}</span>`;
 
-          const actionCell = canEditRow
-            ? `<div class="inline-flex items-center gap-0.5">
-                 ${!hasOnlyMemberFromOps ? `<button type="button" onclick="openProposalModal('${escHtml(p.rabNo)}')" title="Edit Item" aria-label="Edit Item" class="p-1 bg-brand-50 hover:bg-brand-600 text-brand-700 hover:text-white rounded-md transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button>` : ""}
-                 <button type="button" onclick="deleteProposalItem('${p.id}')" title="Hapus Item" aria-label="Hapus Item" class="p-1 bg-slate-100 hover:bg-rose-600 text-slate-600 hover:text-white rounded-md transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
-               </div>`
-            : `<span class="inline-flex items-center justify-center p-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200" title="Terkunci"><svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg></span>`;
+          const revCycleIconSvg = `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4a8 8 0 0 1 6.7 3.63l1.7-1.7a.5.5 0 0 1 .85.35v5.22a.5.5 0 0 1-.5.5h-5.22a.5.5 0 0 1-.35-.85l1.8-1.8A5.75 5.75 0 0 0 6.3 11.2a.75.75 0 0 1-1.48-.24A8 8 0 0 1 12 4Zm7.18 8.8a.75.75 0 0 1 .75.75A8 8 0 0 1 5.3 16.37l-1.7 1.7a.5.5 0 0 1-.85-.35V12.5a.5.5 0 0 1 .5-.5h5.22a.5.5 0 0 1 .35.85l-1.8 1.8a5.75 5.75 0 0 0 10.68-1.85.75.75 0 0 1 1.48 0Z"/></svg>`;
+          const accCheckIconSvg = `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>`;
+          let actionCell = "";
+          if (isApprovedLocked) {
+            actionCell = isMgmt
+              ? `<div class="inline-flex items-center gap-1">
+                   <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[9px] font-bold" title="Item sudah disetujui &amp; dikunci permanen"><svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg><span>Lock</span></span>
+                   <button type="button" onclick="openRabRevisionModal('${p.id}')" title="Buka kunci &amp; minta revisi item ini" aria-label="Revisi Item" class="p-1 rounded-md bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 transition inline-flex items-center justify-center">${revCycleIconSvg}</button>
+                 </div>`
+              : `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-[9px] font-bold" title="Disetujui &amp; terkunci — tidak dapat diedit"><svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg><span>Lock</span></span>`;
+          } else {
+            actionCell = `<div class="inline-flex items-center gap-0.5 flex-wrap justify-end">
+              ${isMgmt ? `<button type="button" onclick="quickApproveRabItem('${p.id}')" title="Setujui &amp; Kunci Item Ini (ACC)" aria-label="ACC Item" class="p-1 rounded-md bg-emerald-50 hover:bg-emerald-600 text-emerald-600 hover:text-white border border-emerald-200 transition inline-flex items-center justify-center">${accCheckIconSvg}</button>` : ""}
+              ${isMgmt ? `<button type="button" onclick="openRabRevisionModal('${p.id}')" title="Minta Revisi dengan Catatan" aria-label="Revisi Item" class="p-1 rounded-md bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 transition inline-flex items-center justify-center">${revCycleIconSvg}</button>` : ""}
+              ${canEditRow && !hasOnlyMemberFromOps ? `<button type="button" onclick="openProposalModal('${escHtml(p.rabNo)}')" title="Edit Item" aria-label="Edit Item" class="p-1 bg-brand-50 hover:bg-brand-600 text-brand-700 hover:text-white rounded-md transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button>` : ""}
+              ${canEditRow ? `<button type="button" onclick="deleteProposalItem('${p.id}')" title="Hapus Item" aria-label="Hapus Item" class="p-1 bg-slate-100 hover:bg-rose-600 text-slate-600 hover:text-white rounded-md transition inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>` : ""}
+            </div>`;
+          }
+
+          const rowTone = p.isListrikMember
+            ? "bg-emerald-50/35 hover:bg-emerald-50/60"
+            : (rm.state === "needs_fix" && p.status === "Revision"
+                ? "bg-rose-50/40 hover:bg-rose-50/70"
+                : (rm.state === "resubmitted" && p.status === "Submit"
+                    ? "bg-sky-50/40 hover:bg-sky-50/70"
+                    : "hover:bg-surface-muted/45"));
 
           const picCell = samePic
             ? (idx === 0 ? `<td rowspan="${items.length}" class="py-2 px-1.5 text-center font-semibold text-slate-800 align-middle bg-amber-50/25 border-x border-brand-100/70 break-words text-[10.5px] leading-snug">${escHtml(head.pic)}</td>` : "")
             : `<td class="py-2 px-1.5 text-slate-700 break-words text-[10.5px] leading-snug">${escHtml(p.pic)}</td>`;
 
           return `
-            <tr class="${p.isListrikMember ? "bg-emerald-50/35 hover:bg-emerald-50/60" : "hover:bg-surface-muted/45"} transition align-top">
+            <tr class="${rowTone} transition align-top">
               <td class="py-2 px-1 text-center font-semibold text-slate-500 tabular-nums">${idx + 1}</td>
               <td class="py-2 px-1 break-words">${catBadge}</td>
               <td class="py-2 px-1.5 break-words leading-snug">
                 <div class="font-semibold text-slate-800">${escHtml(p.deskripsi)}</div>
                 ${p.itemNote ? `<div class="text-[9.5px] text-slate-500 mt-0.5">${escHtml(p.itemNote)}</div>` : ""}
+                ${revInsightHtml}
               </td>
               <td class="py-2 px-1 text-center tabular-nums font-semibold text-slate-700">${p.qty}</td>
               <td class="py-2 px-1.5 text-right text-[10.5px]">${renderRpAligned(p.harga, { widthClass: "w-full" })}</td>
@@ -8230,6 +8573,236 @@
     // State draft baris modal multi-item RAB (terkunci 1 jenis anggaran)
     let rabDraftRows = [];
 
+    // ---------------- RAB ITEM REVISION TRACKING & LOCK HELPERS ----------------
+    function parseRabRevMeta(raw) {
+      if (!raw) return {};
+      if (typeof raw === "object") return raw;
+      try {
+        const parsed = JSON.parse(String(raw));
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function stringifyRabRevMeta(meta) {
+      if (!meta || typeof meta !== "object" || !Object.keys(meta).length) return "";
+      const s = JSON.stringify(meta);
+      return s.length <= 2000 ? s : JSON.stringify({
+        revCount: Number(meta.revCount || 0),
+        state: String(meta.state || ""),
+        lastNote: String(meta.lastNote || "").slice(0, 260),
+        lastBy: String(meta.lastBy || "").slice(0, 60),
+        lastAt: String(meta.lastAt || "").slice(0, 30),
+        changedFields: Array.isArray(meta.changedFields) ? meta.changedFields.slice(0, 6) : [],
+        diffLines: Array.isArray(meta.diffLines) ? meta.diffLines.slice(0, 4).map(x => String(x).slice(0, 100)) : [],
+        resubmittedAt: String(meta.resubmittedAt || "").slice(0, 30),
+        resubmittedBy: String(meta.resubmittedBy || "").slice(0, 60),
+        locked: Boolean(meta.locked)
+      });
+    }
+
+    function buildRabItemSnapshot(p) {
+      return {
+        deskripsi: String(p?.deskripsi || "").trim(),
+        qty: Math.max(1, Number(p?.qty || 1)),
+        harga: Math.max(0, Number(p?.harga || 0)),
+        vendor: String(p?.vendor || "").trim(),
+        itemNote: String(p?.itemNote || "").trim()
+      };
+    }
+
+    function computeRabItemDiff(prevSnap, currSnap) {
+      if (!prevSnap || typeof prevSnap !== "object") return { changedFields: [], diffLines: [] };
+      const changedFields = [];
+      const diffLines = [];
+      const prevD = String(prevSnap.deskripsi || "").trim();
+      const currD = String(currSnap.deskripsi || "").trim();
+      if (prevD !== currD) {
+        changedFields.push("Deskripsi");
+        diffLines.push(`Item: ${prevD || "-"} → ${currD || "-"}`);
+      }
+      const prevQ = Number(prevSnap.qty || 0);
+      const currQ = Number(currSnap.qty || 0);
+      if (prevQ !== currQ) {
+        changedFields.push("Qty");
+        diffLines.push(`Qty: ${prevQ} → ${currQ}`);
+      }
+      const prevH = Number(prevSnap.harga || 0);
+      const currH = Number(currSnap.harga || 0);
+      if (prevH !== currH) {
+        changedFields.push("Harga");
+        diffLines.push(`Harga: ${fmtRp(prevH)} → ${fmtRp(currH)}`);
+      }
+      const prevV = String(prevSnap.vendor || "").trim();
+      const currV = String(currSnap.vendor || "").trim();
+      if (prevV !== currV) {
+        changedFields.push("Vendor");
+        diffLines.push(`Vendor: ${prevV || "-"} → ${currV || "-"}`);
+      }
+      const prevN = String(prevSnap.itemNote || "").trim();
+      const currN = String(currSnap.itemNote || "").trim();
+      if (prevN !== currN) {
+        changedFields.push("Keterangan");
+        diffLines.push(`Ket: ${prevN || "-"} → ${currN || "-"}`);
+      }
+      return { changedFields, diffLines };
+    }
+
+    function renderRabDocInsightBarHtml(items) {
+      let needFix = 0, resubmitted = 0, locked = 0;
+      (items || []).forEach(p => {
+        const rm = parseRabRevMeta(p.revisionMeta);
+        if (p.status === "Approved") locked++;
+        else if (p.status === "Revision" || rm.state === "needs_fix") needFix++;
+        else if (p.status === "Submit" && rm.state === "resubmitted") resubmitted++;
+      });
+      const chips = [];
+      if (needFix > 0) chips.push(`<span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 text-[9px] font-bold">● ${needFix} perlu revisi</span>`);
+      if (resubmitted > 0) chips.push(`<span class="px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 text-[9px] font-bold">● ${resubmitted} sudah direvisi (cek ulang)</span>`);
+      if (locked > 0 && (needFix > 0 || resubmitted > 0)) chips.push(`<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[9px] font-bold">${locked} terkunci</span>`);
+      return chips.join("");
+    }
+
+    function renderRabItemRevisionBadgeHtml(p, rm) {
+      const rev = rm || parseRabRevMeta(p.revisionMeta);
+      if (!rev.revCount && !rev.state) return "";
+      if (rev.state === "needs_fix" && p.status === "Revision") {
+        return `<div class="mt-1 p-1.5 rounded-lg bg-rose-50 border border-rose-200 text-[9.5px] leading-snug space-y-0.5">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="px-1.5 py-0.2 rounded bg-rose-600 text-white font-bold text-[8.5px]">REVISI #${rev.revCount || 1}</span>
+            <span class="text-rose-700 font-semibold">${escHtml(rev.lastBy || "Pemeriksa")}</span>
+          </div>
+          ${rev.lastNote ? `<div class="text-rose-900 font-medium">${escHtml(rev.lastNote)}</div>` : ""}
+        </div>`;
+      }
+      if (rev.state === "resubmitted" && (p.status === "Submit" || p.status === "Pending")) {
+        const diffHtml = Array.isArray(rev.diffLines) && rev.diffLines.length
+          ? `<div class="flex flex-wrap gap-1 mt-0.5">${rev.diffLines.map(line => `<span class="px-1.5 py-0.2 rounded bg-white border border-sky-200 text-sky-900 font-semibold text-[8.5px] tabular-nums">${escHtml(line)}</span>`).join("")}</div>`
+          : `<div class="text-[8.5px] text-amber-700 font-semibold mt-0.5">Belum ada perubahan nilai dari versi sebelumnya</div>`;
+        return `<div class="mt-1 p-1.5 rounded-lg bg-sky-50 border border-sky-200 text-[9.5px] leading-snug space-y-0.5">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="px-1.5 py-0.2 rounded bg-sky-600 text-white font-bold text-[8.5px]">SUDAH DIREVISI #${rev.revCount || 1}</span>
+            <span class="text-sky-800 font-semibold">Cek ulang perubahan</span>
+          </div>
+          ${rev.lastNote ? `<div class="text-slate-600 italic">Catatan lalu: "${escHtml(rev.lastNote)}"</div>` : ""}
+          ${diffHtml}
+        </div>`;
+      }
+      if (rev.state === "resolved" && p.status === "Approved") {
+        return `<div class="mt-0.5"><span class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-slate-100 border border-slate-200 text-slate-600 text-[8.5px] font-semibold">Revisi #${rev.revCount || 1} selesai • terkunci</span></div>`;
+      }
+      return "";
+    }
+
+    function openRabRevisionModal(itemId) {
+      if (!isBudgetManagementUser()) {
+        return showToast("Hanya Manajer / Staf Pemeriksa yang dapat meminta revisi item.", "error");
+      }
+      const item = state.proposals.find(p => p.id === itemId);
+      if (!item) return;
+      const rm = parseRabRevMeta(item.revisionMeta);
+      const isUnlocking = item.status === "Approved";
+      document.getElementById("rabRevItemId").value = item.id;
+      document.getElementById("rabRevModalTitle").textContent = isUnlocking ? "Buka Kunci & Revisi Item RAB" : "Minta Revisi Item RAB";
+      document.getElementById("rabRevModalSub").textContent = `${item.rabNo} • ${item.Cabang}`;
+      document.getElementById("rabRevItemName").textContent = item.deskripsi;
+      document.getElementById("rabRevItemMeta").textContent = `${item.qty} × ${fmtRp(item.harga)} = ${fmtRp(item.qty * item.harga)} • Vendor: ${item.vendor || "-"}`;
+      const prevBox = document.getElementById("rabRevPrevNoteBox");
+      const prevTxt = document.getElementById("rabRevPrevNoteText");
+      if (rm.lastNote) {
+        prevBox?.classList.remove("hidden");
+        if (prevTxt) prevTxt.textContent = `"${rm.lastNote}" — ${rm.lastBy || "Pemeriksa"}${rm.lastAt ? ` (${rm.lastAt})` : ""}`;
+      } else {
+        prevBox?.classList.add("hidden");
+      }
+      const inp = document.getElementById("rabRevNoteInput");
+      if (inp) {
+        inp.value = item.status === "Revision" ? (item.catatanMgmt || rm.lastNote || "") : "";
+        setTimeout(() => inp.focus(), 60);
+      }
+      document.getElementById("rabRevisionModal").classList.remove("hidden");
+    }
+
+    function applyRabRevChip(text) {
+      const inp = document.getElementById("rabRevNoteInput");
+      if (!inp) return;
+      const cur = inp.value.trim();
+      if (!cur) inp.value = text;
+      else if (!cur.toLowerCase().includes(text.toLowerCase())) inp.value = `${cur}; ${text}`;
+      inp.focus();
+    }
+
+    function confirmRabItemRevision(e) {
+      e.preventDefault();
+      if (!isBudgetManagementUser()) return;
+      const id = document.getElementById("rabRevItemId").value;
+      const note = document.getElementById("rabRevNoteInput").value.trim();
+      if (!note) return showToast("Catatan revisi wajib diisi.", "error");
+      const item = state.proposals.find(p => p.id === id);
+      if (!item) return;
+      const oldMeta = parseRabRevMeta(item.revisionMeta);
+      const nextMeta = {
+        revCount: Number(oldMeta.revCount || 0) + 1,
+        state: "needs_fix",
+        lastNote: note.slice(0, 400),
+        lastBy: String(state.user?.namaLengkap || state.user?.subDivisi || "Pemeriksa").slice(0, 80),
+        lastAt: formatNowStamp(),
+        prevSnapshot: buildRabItemSnapshot(item),
+        changedFields: [],
+        diffLines: [],
+        locked: false
+      };
+      const updated = {
+        ...item,
+        status: "Revision",
+        catatanMgmt: note.slice(0, 480),
+        revisionMeta: stringifyRabRevMeta(nextMeta),
+        updatedAt: formatNowStamp()
+      };
+      persistProposalChange(updated, "upsert");
+      closeModal("rabRevisionModal");
+      updateBudgetSubBadges();
+      renderProposalView();
+      emitActivityNotif({
+        title: `Revisi Item RAB #${nextMeta.revCount} (${updated.Cabang})`,
+        message: `${state.user.namaLengkap} meminta revisi "${updated.deskripsi}" pada ${updated.rabNo}: ${note}`,
+        category: "warning",
+        docPos: updated.isListrikMember ? "Member" : (updated.docPos || extractDocPosFromNo(updated.rabNo) || normalizeBudgetPos(updated.Pos_Anggaran)),
+        cabang: updated.Cabang,
+        targetTab: "budget",
+        targetSubTab: "pengajuan",
+        refDocNo: updated.rabNo
+      });
+      showToast(`Item "${updated.deskripsi}" ditandai Revision #${nextMeta.revCount}.`, "info");
+    }
+
+    function quickApproveRabItem(itemId) {
+      if (!isBudgetManagementUser()) return;
+      const item = state.proposals.find(p => p.id === itemId);
+      if (!item || item.status === "Approved") return;
+      const oldMeta = parseRabRevMeta(item.revisionMeta);
+      const nextMeta = oldMeta.revCount
+        ? { ...oldMeta, state: "resolved", resolvedAt: formatNowStamp(), resolvedBy: String(state.user?.namaLengkap || "Manajer").slice(0, 80), locked: true }
+        : { state: "resolved", locked: true };
+      const updated = {
+        ...item,
+        status: "Approved",
+        revisionMeta: stringifyRabRevMeta(nextMeta),
+        updatedAt: formatNowStamp()
+      };
+      persistProposalChange(updated, "upsert");
+      const docPos = updated.docPos || extractDocPosFromNo(updated.rabNo) || normalizeBudgetPos(updated.Pos_Anggaran);
+      const allInDoc = state.proposals.filter(p => p.rabNo === updated.rabNo);
+      if (allInDoc.length && allInDoc.every(p => p.status === "Approved")) {
+        const effPos = allInDoc.every(p => p.isListrikMember) && docPos === "Operasional" ? "Member" : docPos;
+        autoSignRabDoc(updated.rabNo, effPos, "approve", true);
+      }
+      updateBudgetSubBadges();
+      renderProposalView();
+      showToast(`Item "${updated.deskripsi}" disetujui & dikunci.`, "success");
+    }
+
     function syncProposalModalBadges(docPos) {
       const meta = getBudgetPosMeta(docPos);
       const posBadge = document.getElementById("rabFormDocPosBadge");
@@ -8246,13 +8819,14 @@
     function onProposalHeaderMetaChange() {
       const editDocNo = document.getElementById("rabEditDocNo")?.value;
       const badge = document.getElementById("rabFormDocNoBadge");
+      const cbg = isBudgetBranchUser() ? state.user.cabang : (document.getElementById("rabFormCabang")?.value || "");
+      syncBranchUnitNotice("rabBranchUnitNotice", cbg);
       if (!badge) return;
       if (editDocNo) {
         badge.textContent = editDocNo;
         updateProposalModalTotal();
         return;
       }
-      const cbg = isBudgetBranchUser() ? state.user.cabang : document.getElementById("rabFormCabang").value;
       const m = Number(document.getElementById("rabFormMonth").value);
       const y = Number(document.getElementById("rabFormYear").value);
       const docPos = normalizeBudgetPos(document.getElementById("rabFormDocPos")?.value || getAllowedBudgetPos()[0]);
@@ -8303,15 +8877,17 @@
           itemNote: p.itemNote || "",
           status: p.status,
           catatanMgmt: p.catatanMgmt || "",
+          revisionMeta: p.revisionMeta || "",
           createdBy: p.createdBy || state.user.nik,
-          locked: (!isMgmt && !isBudgetFinanceUser() && p.status === "Approved") || !allowedPos.includes(p.Pos_Anggaran)
+          // Paten: item yang sudah Approved selalu terkunci di modal (harus klik Revisi eksplisit untuk membuka).
+          locked: p.status === "Approved" || !allowedPos.includes(p.Pos_Anggaran)
         }));
         if (appendBlankRow) {
           const last = rabDraftRows[rabDraftRows.length - 1];
           rabDraftRows.push({
             id: "", Pos_Anggaran: docPos, isListrikMember: false, deskripsi: "",
             qty: 1, harga: 0, vendor: last ? last.vendor : "", itemNote: "",
-            status: "Pending", catatanMgmt: "", createdBy: state.user.nik, locked: false
+            status: "Pending", catatanMgmt: "", revisionMeta: "", createdBy: state.user.nik, locked: false
           });
         }
       } else {
@@ -8384,10 +8960,22 @@
             </td>
             <td class="py-1 px-1.5 text-center">
               ${row.locked
-                ? `<span class="inline-block px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[9px] font-bold whitespace-nowrap">Lock</span>`
+                ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[9px] font-bold whitespace-nowrap" title="Sudah disetujui &amp; dikunci — tidak dapat diedit">Lock</span>`
                 : `<button type="button" onclick="removeProposalDraftRow(${idx})" class="w-6 h-6 inline-flex items-center justify-center rounded-md bg-slate-100 hover:bg-rose-600 text-slate-500 hover:text-white text-[11px] font-bold transition" title="Hapus baris">✕</button>`}
             </td>
           </tr>
+          ${(() => {
+            const rm = parseRabRevMeta(row.revisionMeta);
+            if (!rm.revCount || (rm.state !== "needs_fix" && rm.state !== "resubmitted")) return "";
+            const isFix = rm.state === "needs_fix";
+            return `<tr class="${isFix ? "bg-rose-50/70" : "bg-sky-50/60"}">
+              <td colspan="9" class="py-1 px-2.5 text-[10px] border-t ${isFix ? "border-rose-200/70 text-rose-900" : "border-sky-200/70 text-sky-900"}">
+                <strong class="uppercase text-[9px] px-1.5 py-0.2 rounded ${isFix ? "bg-rose-600 text-white" : "bg-sky-600 text-white"} mr-1">${isFix ? `Revisi #${rm.revCount}` : `Sudah Direvisi #${rm.revCount}`}</strong>
+                <span>${escHtml(rm.lastNote || row.catatanMgmt || "Periksa kembali item ini.")}</span>
+                ${Array.isArray(rm.diffLines) && rm.diffLines.length ? `<span class="ml-2 text-slate-600 font-semibold">${escHtml(rm.diffLines.join(" • "))}</span>` : ""}
+              </td>
+            </tr>`;
+          })()}
         `;
       }).join("");
       updateProposalModalTotal();
@@ -8562,7 +9150,7 @@
       const allowedPos = getAllowedBudgetPos();
       const keptIds = new Set(rabDraftRows.map(r => r.id).filter(Boolean));
       if (editDocNo) {
-        const removed = state.proposals.filter(p => p.rabNo === editDocNo && !keptIds.has(p.id) && (isMgmt || isBudgetFinanceUser() || p.status !== "Approved") && allowedPos.includes(p.Pos_Anggaran));
+        const removed = state.proposals.filter(p => p.rabNo === editDocNo && !keptIds.has(p.id) && p.status !== "Approved" && allowedPos.includes(p.Pos_Anggaran));
         removed.forEach(rem => persistProposalChange(rem, "delete"));
       }
 
@@ -8573,6 +9161,48 @@
           return;
         }
         const eff = getEffectiveItemPos(docPos, row.deskripsi, row.isListrikMember);
+        const existingItem = row.id ? state.proposals.find(p => p.id === row.id) : null;
+        const oldMeta = parseRabRevMeta(row.revisionMeta || existingItem?.revisionMeta);
+        const nextSnap = buildRabItemSnapshot({
+          deskripsi: row.deskripsi,
+          qty: row.qty,
+          harga: row.harga,
+          vendor: row.vendor,
+          itemNote: row.itemNote
+        });
+        let nextStatus = isMgmt ? mgmtStatus : (row.status || "Pending");
+        let nextMeta = { ...oldMeta };
+        // Saat item berstatus Revision diedit & disimpan ulang, otomatis hitung diff & tandai siap cek ulang (resubmitted).
+        if (!isMgmt && (row.status === "Revision" || oldMeta.state === "needs_fix")) {
+          const diff = computeRabItemDiff(oldMeta.prevSnapshot || (existingItem ? buildRabItemSnapshot(existingItem) : null), nextSnap);
+          nextMeta = {
+            ...oldMeta,
+            revCount: Number(oldMeta.revCount || 1),
+            state: "resubmitted",
+            changedFields: diff.changedFields,
+            diffLines: diff.diffLines,
+            resubmittedAt: nowStamp,
+            resubmittedBy: String(state.user?.namaLengkap || state.user?.nik || "Cabang").slice(0, 80),
+            locked: false
+          };
+          nextStatus = "Submit";
+        } else if (isMgmt && nextStatus === "Approved") {
+          nextMeta = oldMeta.revCount
+            ? { ...oldMeta, state: "resolved", resolvedAt: nowStamp, resolvedBy: String(state.user?.namaLengkap || "Manajer").slice(0, 80), locked: true }
+            : { state: "resolved", locked: true };
+        } else if (isMgmt && nextStatus === "Revision") {
+          nextMeta = {
+            ...oldMeta,
+            revCount: Number(oldMeta.revCount || 0) + 1,
+            state: "needs_fix",
+            lastNote: String(mgmtNote || oldMeta.lastNote || "").slice(0, 400),
+            lastBy: String(state.user?.namaLengkap || state.user?.subDivisi || "Pemeriksa").slice(0, 80),
+            lastAt: nowStamp,
+            prevSnapshot: existingItem ? buildRabItemSnapshot(existingItem) : nextSnap,
+            locked: false
+          };
+        }
+
         const record = {
           id: row.id || `RAB-${Tahun}${String(Bulan + 1).padStart(2, "0")}-${String(Date.now() + idx).slice(-5)}-${String(idx).padStart(3, "0")}`,
           rabNo,
@@ -8582,17 +9212,18 @@
           Pos_Anggaran: eff.Pos_Anggaran,
           Bulan,
           Tahun,
-          deskripsi: String(row.deskripsi || "").trim(),
-          qty: Math.max(1, Number(row.qty || 1)),
-          harga: Math.max(0, Number(row.harga || 0)),
+          deskripsi: nextSnap.deskripsi,
+          qty: nextSnap.qty,
+          harga: nextSnap.harga,
           pic,
-          vendor: String(row.vendor || "").trim(),
-          itemNote: String(row.itemNote || "").trim(),
+          vendor: nextSnap.vendor,
+          itemNote: nextSnap.itemNote,
           catatanMgmt: isMgmt ? mgmtNote : (row.catatanMgmt || ""),
+          revisionMeta: stringifyRabRevMeta(nextMeta),
           bankName,
           bankAccount,
           bankHolder,
-          status: isMgmt ? mgmtStatus : (row.status || "Pending"),
+          status: nextStatus,
           createdBy: row.createdBy || state.user.nik,
           updatedAt: nowStamp,
           sortOrder: idx
@@ -8648,7 +9279,11 @@
       if (isBudgetManagementUser()) {
         items.forEach(p => {
           if (p.status !== "Approved") {
-            persistProposalChange({ ...p, status: "Approved", updatedAt: formatNowStamp() }, "upsert");
+            const oldMeta = parseRabRevMeta(p.revisionMeta);
+            const nextMeta = oldMeta.revCount
+              ? { ...oldMeta, state: "resolved", resolvedAt: formatNowStamp(), resolvedBy: String(state.user?.namaLengkap || "Manajer").slice(0, 80), locked: true }
+              : { state: "resolved", locked: true };
+            persistProposalChange({ ...p, status: "Approved", revisionMeta: stringifyRabRevMeta(nextMeta), updatedAt: formatNowStamp() }, "upsert");
           }
         });
       }
@@ -8674,7 +9309,30 @@
       const item = state.proposals.find(p => p.id === id);
       if (!item) return;
       if (field === "status" && !RAB_STATUS_LIST.includes(val)) return;
-      const updated = { ...item, [field]: String(val || "").trim(), updatedAt: formatNowStamp() };
+      // Saat mengubah status menjadi Revision, arahkan ke modal catatan revisi agar alasan & snapshot selalu terekam.
+      if (field === "status" && val === "Revision") {
+        renderProposalView();
+        openRabRevisionModal(id);
+        return;
+      }
+      if (field === "catatanMgmt" && item.status === "Approved") {
+        return showToast("Item Approved terkunci. Klik tombol Revisi untuk membuka kunci.", "info");
+      }
+      const oldMeta = parseRabRevMeta(item.revisionMeta);
+      let nextMeta = oldMeta;
+      if (field === "status" && val === "Approved") {
+        nextMeta = oldMeta.revCount
+          ? { ...oldMeta, state: "resolved", resolvedAt: formatNowStamp(), resolvedBy: String(state.user?.namaLengkap || "Manajer").slice(0, 80), locked: true }
+          : { state: "resolved", locked: true };
+      } else if (field === "status" && item.status === "Approved" && val !== "Approved") {
+        nextMeta = { ...oldMeta, state: oldMeta.state || "", locked: false };
+      }
+      const updated = {
+        ...item,
+        [field]: String(val || "").trim(),
+        revisionMeta: stringifyRabRevMeta(nextMeta),
+        updatedAt: formatNowStamp()
+      };
       persistProposalChange(updated, "upsert");
       if (field === "status" && updated.status === "Approved") {
         const docPos = updated.docPos || extractDocPosFromNo(updated.rabNo) || normalizeBudgetPos(updated.Pos_Anggaran);
@@ -8693,14 +9351,14 @@
         targetSubTab: "pengajuan",
         refDocNo: updated.rabNo
       });
-      showToast(field === "status" ? `Status RAB diubah menjadi ${updated.status}${updated.status === "Approved" ? " & TTD otomatis tercatat." : "."}` : "Catatan Manajemen tersimpan.", "success");
+      showToast(field === "status" ? `Status RAB diubah menjadi ${updated.status}${updated.status === "Approved" ? " & terkunci." : "."}` : "Catatan Manajemen tersimpan.", "success");
     }
 
     function deleteProposalItem(id) {
       const item = state.proposals.find(p => p.id === id);
       if (!item) return;
-      if (!isBudgetManagementUser() && !isBudgetFinanceUser() && item.status === "Approved") {
-        return showToast("Item RAB Approved tidak dapat dihapus.", "error");
+      if (item.status === "Approved") {
+        return showToast("Item RAB Approved sudah terkunci dan tidak dapat dihapus. Klik Revisi jika perlu membuka kunci.", "error");
       }
       persistProposalChange(item, "delete");
       updateBudgetSubBadges();
@@ -8708,17 +9366,38 @@
       showToast("Item RAB dihapus.", "info");
     }
 
+    function markRabItemResubmittedOnSubmit(p, nowStamp) {
+      const oldMeta = parseRabRevMeta(p.revisionMeta);
+      if (p.status === "Revision" || oldMeta.state === "needs_fix") {
+        const diff = computeRabItemDiff(oldMeta.prevSnapshot, buildRabItemSnapshot(p));
+        const nextMeta = {
+          ...oldMeta,
+          revCount: Number(oldMeta.revCount || 1),
+          state: "resubmitted",
+          changedFields: diff.changedFields,
+          diffLines: diff.diffLines,
+          resubmittedAt: nowStamp,
+          resubmittedBy: String(state.user?.namaLengkap || state.user?.nik || "Cabang").slice(0, 80),
+          locked: false
+        };
+        return stringifyRabRevMeta(nextMeta);
+      }
+      return p.revisionMeta || "";
+    }
+
     function submitProposalDoc(rabNo) {
       const targets = state.proposals.filter(p => p.rabNo === rabNo && (p.status === "Pending" || p.status === "Revision"));
       if (!targets.length) return showToast("Seluruh item pada RAB ini sudah disubmit / disetujui.", "info");
-      targets.forEach(p => persistProposalChange({ ...p, status: "Submit", updatedAt: formatNowStamp() }, "upsert"));
+      const nowStamp = formatNowStamp();
+      const resubmittedCount = targets.filter(p => p.status === "Revision" || parseRabRevMeta(p.revisionMeta).state === "needs_fix").length;
+      targets.forEach(p => persistProposalChange({ ...p, status: "Submit", revisionMeta: markRabItemResubmittedOnSubmit(p, nowStamp), updatedAt: nowStamp }, "upsert"));
       const docPos = targets[0].docPos || extractDocPosFromNo(rabNo) || normalizeBudgetPos(targets[0].Pos_Anggaran);
       autoSignRabDoc(rabNo, docPos, "submit", true);
       updateBudgetSubBadges();
       renderProposalView();
       emitActivityNotif({
-        title: `Submit RAB (${targets[0].Cabang})`,
-        message: `${state.user.namaLengkap} mengirim ${rabNo} (${targets.length} item) untuk diperiksa.`,
+        title: `${resubmittedCount > 0 ? "Submit Ulang Revisi" : "Submit"} RAB (${targets[0].Cabang})`,
+        message: `${state.user.namaLengkap} mengirim ${rabNo} (${targets.length} item${resubmittedCount > 0 ? `, ${resubmittedCount} hasil revisi` : ""}) untuk diperiksa.`,
         category: "rab",
         docPos,
         cabang: targets[0].Cabang,
@@ -8726,15 +9405,16 @@
         targetSubTab: "pengajuan",
         refDocNo: rabNo
       });
-      showToast(`${rabNo} (${targets.length} item) disubmit & ditandatangani otomatis.`, "success");
+      showToast(`${rabNo} (${targets.length} item) disubmit${resubmittedCount > 0 ? ` • ${resubmittedCount} item revisi ditandai Cek Ulang` : ""}.`, "success");
     }
 
     function submitAllPendingProposals() {
       const pending = getScopedProposalsForActivePeriod().filter(p => p.status === "Pending" || p.status === "Revision");
       if (!pending.length) return showToast("Tidak ada item Pending / Revision untuk disubmit.", "info");
+      const nowStamp = formatNowStamp();
       const touchedDocs = new Map();
       pending.forEach(p => {
-        persistProposalChange({ ...p, status: "Submit", updatedAt: formatNowStamp() }, "upsert");
+        persistProposalChange({ ...p, status: "Submit", revisionMeta: markRabItemResubmittedOnSubmit(p, nowStamp), updatedAt: nowStamp }, "upsert");
         touchedDocs.set(p.rabNo, p.docPos || extractDocPosFromNo(p.rabNo) || normalizeBudgetPos(p.Pos_Anggaran));
       });
       touchedDocs.forEach((docPos, rNo) => {
@@ -8986,12 +9666,13 @@
     function onSettlementHeaderMetaChange() {
       const editDocNo = document.getElementById("lpjEditDocNo")?.value;
       const badge = document.getElementById("lpjFormDocNoBadge");
+      const cbg = isBudgetBranchUser() ? state.user.cabang : (document.getElementById("lpjFormCabang")?.value || "");
+      syncBranchUnitNotice("lpjBranchUnitNotice", cbg);
       if (!badge) return;
       if (editDocNo) {
         badge.textContent = editDocNo;
         return;
       }
-      const cbg = isBudgetBranchUser() ? state.user.cabang : document.getElementById("lpjFormCabang").value;
       const m = Number(document.getElementById("lpjFormMonth").value);
       const y = Number(document.getElementById("lpjFormYear").value);
       const docPos = normalizeBudgetPos(document.getElementById("lpjFormDocPos")?.value || getAllowedBudgetPos()[0]);
@@ -9120,6 +9801,7 @@
         onSettlementHeaderMetaChange();
       }
 
+      syncBranchUnitNotice("lpjBranchUnitNotice", cbgEl?.value || "");
       renderSettlementDraftRows();
       document.getElementById("rabSettlementModal").classList.remove("hidden");
     }
@@ -9715,7 +10397,11 @@
       const m = String(docNo || "").match(/^KILC\/([^/]+)\//i);
       if (!m) return "Bogor";
       const raw = m[1];
-      return CABANG_LIST.find(b => b.toLowerCase() === raw.toLowerCase()) || raw;
+      const upper = raw.toUpperCase();
+      const matchedName = CABANG_LIST.find(b => b.toLowerCase() === raw.toLowerCase());
+      if (matchedName) return matchedName;
+      const reverseEntry = Object.entries(USER_CODE_BRANCH_MAP).find(([, code]) => code === upper);
+      return reverseEntry ? reverseEntry[0] : raw;
     }
 
     function autoSignRabDoc(docNo, docPos, eventType, silent) {
@@ -10316,6 +11002,7 @@
 
     window.addEventListener("afterprint", () => {
       document.body.classList.remove("printing-doc");
+      document.body.classList.remove("printing-simple-resume");
     });
 
     function switchAdminSubTab(sub) {
@@ -13047,6 +13734,7 @@
       if (!badge) return;
       const existing = editId ? (state.rombonganRabs || []).find(r => r.id === editId) : null;
       const cbg = existing ? existing.Cabang : (document.getElementById("roRabCabang")?.value || "Bogor");
+      syncBranchUnitNotice("roRabBranchUnitNotice", cbg);
       const tipeRo = document.getElementById("roRabTipeRo")?.value || "Rombongan";
       const mulai = document.getElementById("roRabMulai")?.value || "";
       const parts = parseDateDMYToParts(mulai);
@@ -13369,6 +14057,7 @@
       }
       document.getElementById("roLpjStep2")?.classList.add("hidden");
       document.getElementById("roLpjRefSummary")?.classList.add("hidden");
+      syncBranchUnitNotice("roLpjBranchUnitNotice", "");
       document.getElementById("roLpjSaveBtn").disabled = true;
       document.getElementById("roLpjDocNoBadge").textContent = "Pilih RAB dahulu";
 
@@ -13395,10 +14084,12 @@
       if (!refRab) {
         step2?.classList.add("hidden");
         refSum?.classList.add("hidden");
+        syncBranchUnitNotice("roLpjBranchUnitNotice", "");
         if (saveBtn) saveBtn.disabled = true;
         document.getElementById("roLpjDocNoBadge").textContent = "Pilih RAB dahulu";
         return;
       }
+      syncBranchUnitNotice("roLpjBranchUnitNotice", refRab.Cabang || "");
 
       const rabPayload = parseRoPayload(refRab.payloadJson);
       const rabTaxMeta = getRoRabTaxMeta(refRab);
